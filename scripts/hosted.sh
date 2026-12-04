@@ -26,6 +26,9 @@ DISK_GB=40
 DOMAIN="rigforge.khademi.tech"
 OVERLAY="$ROOT/deploy/k8s/overlays/tunnel"
 KUBECONFIG_FILE="$ROOT/tmp/kubeconfig-hosted"
+# The containerd AppArmor profile with the fix for Ubuntu 26.04 (see the file).
+APPARMOR_PROFILE="$ROOT/deploy/hosted/cri-containerd.apparmor.d"
+APPARMOR_PROFILE_VM="/etc/apparmor.d/cri-containerd.apparmor.d"
 # Lima forwards the VM's listening ports to the host, so the cluster's
 # ingress (Traefik on 80) answers here. cloudflared sends the public traffic
 # to the same address, so the local check below covers the same path.
@@ -81,6 +84,22 @@ write_inputs() {
   [ -f "$OVERLAY/issuer-key.pem" ] || openssl genrsa -out "$OVERLAY/issuer-key.pem" 2048 2>/dev/null
 }
 
+# The containerd inside k3s loads an AppArmor profile for containers that,
+# on the VM's Ubuntu 26.04, denies the processes of a container every signal
+# to each other (deploy/hosted/cri-containerd.apparmor.d explains). Keep the
+# fixed profile installed in the VM: apparmor.service loads it at boot before
+# k3s, and containerd keeps a profile that is already loaded. Replacing it
+# also fixes the containers that are already running. The VM's unattended
+# upgrades installed the kernel that brought this, and the next "up" after a
+# reboot was the first to run on it.
+vm_apparmor() {
+  if limactl shell "$VM" sudo cmp -s "$APPARMOR_PROFILE_VM" - <"$APPARMOR_PROFILE" 2>/dev/null; then
+    return 0
+  fi
+  echo "installing the fixed containerd AppArmor profile in the VM"
+  limactl shell "$VM" sudo sh -c "cat >'$APPARMOR_PROFILE_VM' && apparmor_parser -r '$APPARMOR_PROFILE_VM'" <"$APPARMOR_PROFILE"
+}
+
 up() {
   echo "==> 1/4 VM"
   case "$(vm_state)" in
@@ -93,6 +112,7 @@ up() {
     ;;
   *) limactl start "$VM" ;;
   esac
+  vm_apparmor
   mkdir -p "$(dirname "$KUBECONFIG_FILE")"
   (umask 077 && limactl shell "$VM" sudo cat /etc/rancher/k3s/k3s.yaml >"$KUBECONFIG_FILE")
   for _ in $(seq 1 60); do

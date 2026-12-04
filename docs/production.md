@@ -59,6 +59,16 @@ One-time setup, with the tunnel shared by every app hosted on the machine
 answers on the forwarded port, whether cloudflared is running and whether the
 public URL responds.
 
+The VM runs Ubuntu 26.04, and the containerd inside k3s loads an AppArmor
+profile for containers that, on this Ubuntu, denies the processes of a
+container every signal to each other
+([containerd#14485](https://github.com/containerd/containerd/issues/14485);
+fixed in containerd 2.3.8, which k3s has not shipped yet,
+[k3s#15079](https://github.com/k3s-io/k3s/issues/15079)). Postgres then never
+starts and the api is restarted by its probes. `up` installs the fixed profile,
+[`deploy/hosted/cri-containerd.apparmor.d`](../deploy/hosted/cri-containerd.apparmor.d),
+in the VM; the file says when it can go.
+
 The VPS path below is the always-on alternative.
 
 ## What is already there
