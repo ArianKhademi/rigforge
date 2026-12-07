@@ -1,0 +1,68 @@
+# The OpenTelemetry Collector for the local stack: everything the api and
+# worker emit goes here, and only here, so swapping a backend never touches
+# application config.
+#
+#   traces  -> Tempo
+#   traces  -> spanmetrics -> Prometheus (request and stage latency histograms
+#              derived from the spans, labelled per docs/conventions.md)
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch: {}
+  # Prometheus labels per docs/conventions.md: the resource attributes become
+  # service_name, deployment_environment, k8s_namespace, k8s_pod, and the
+  # span attribute app.stage becomes app_stage. Done here, explicitly, so the
+  # label names are the convention's and not the exporter's normalisation.
+  transform/labels:
+    error_mode: ignore
+    metric_statements:
+      - context: datapoint
+        statements:
+          - set(attributes["service_name"], resource.attributes["service.name"])
+          - delete_key(attributes, "service.name")
+          - set(attributes["deployment_environment"], resource.attributes["deployment.environment"])
+          - set(attributes["k8s_namespace"], resource.attributes["k8s.namespace.name"]) where resource.attributes["k8s.namespace.name"] != nil
+          - set(attributes["k8s_pod"], resource.attributes["k8s.pod.name"]) where resource.attributes["k8s.pod.name"] != nil
+          - set(attributes["app_stage"], attributes["app.stage"]) where attributes["app.stage"] != nil
+          - delete_key(attributes, "app.stage")
+          - set(attributes["outcome"], attributes["rigforge.outcome"]) where attributes["rigforge.outcome"] != nil
+          - delete_key(attributes, "rigforge.outcome")
+
+connectors:
+  # One histogram per span name and app.stage. Only bounded attributes are
+  # dimensions: job ids stay on the spans, never on a metric.
+  spanmetrics:
+    histogram:
+      unit: s
+      explicit:
+        buckets: [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 20, 40, 80, 160]
+    dimensions:
+      - name: app.stage
+      - name: rigforge.outcome
+    resource_metrics_key_attributes: [service.name, deployment.environment]
+    metrics_flush_interval: 5s
+
+exporters:
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+  prometheus:
+    endpoint: 0.0.0.0:8889
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp/tempo, spanmetrics]
+    metrics:
+      receivers: [spanmetrics]
+      processors: [transform/labels]
+      exporters: [prometheus]

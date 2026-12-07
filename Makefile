@@ -41,6 +41,22 @@ infra: ## Start only postgres, redis and minio (for tests and native development
 down: ## Stop the docker-compose stack (keeps volumes)
 	$(COMPOSE) down
 
+# ---- observability (optional; see deploy/observability/compose.yml) ------------
+
+OBS := $(COMPOSE) -f docker-compose.yml -f deploy/observability/compose.yml
+
+.PHONY: obs-up
+obs-up: ## The stack plus OTel Collector, Tempo, Prometheus, Grafana (http://localhost:3000)
+	RIGFORGE_VERSION=$$(git rev-parse --short HEAD) $(OBS) up -d --build --wait
+
+.PHONY: obs-down
+obs-down: ## Stop the stack started by obs-up (keeps volumes)
+	$(OBS) down
+
+.PHONY: obs-load
+obs-load: ## Load and fault run against obs-up (scripts/obs_load.py; writes tmp/obs/)
+	worker/.venv/bin/python scripts/obs_load.py
+
 # ---- one-time setup -----------------------------------------------------------
 
 .PHONY: setup

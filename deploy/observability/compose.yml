@@ -1,0 +1,85 @@
+# The local observability stack, layered on top of the app's compose file:
+#
+#   docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d --build --wait
+#
+# (`make obs-up` runs exactly that.) Without this file nothing below exists
+# and the api and worker run with tracing off, as before.
+#
+#   api, worker --OTLP/HTTP--> otel-collector --> tempo        (traces)
+#                                             \-> spanmetrics -> prometheus
+#   grafana reads tempo and prometheus: http://localhost:3000
+#
+# toxiproxy sits between the worker and MinIO so the load script can add
+# latency or cut connections to object storage (scripts/obs_load.py).
+#
+# Every config file is baked into a small image from this directory instead
+# of bind-mounted, so the stack runs the same from any checkout location.
+
+x-otel-env: &otel-env
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  # The overhead measurement restarts the api and worker with this set to
+  # "true", everything else unchanged.
+  OTEL_SDK_DISABLED: ${OTEL_SDK_DISABLED:-false}
+  RIGFORGE_ENVIRONMENT: local
+  RIGFORGE_VERSION: ${RIGFORGE_VERSION:-dev}
+
+services:
+  api:
+    build:
+      args:
+        VERSION: ${RIGFORGE_VERSION:-dev}
+    environment:
+      <<: *otel-env
+    depends_on:
+      otel-collector: { condition: service_started }
+
+  worker:
+    environment:
+      <<: *otel-env
+      # Object storage through toxiproxy (a plain TCP proxy, so request
+      # signatures stay valid).
+      S3_ENDPOINT: http://toxiproxy:9000
+      # Short backoffs and a short visibility timeout so a fault run
+      # finishes in minutes; production keeps 60/300/900 s and 60 s.
+      JOB_BACKOFF_SECONDS: ${JOB_BACKOFF_SECONDS:-5,10,20}
+      JOB_VISIBILITY_TIMEOUT_MS: ${JOB_VISIBILITY_TIMEOUT_MS:-20000}
+    depends_on:
+      toxiproxy: { condition: service_started }
+
+  toxiproxy:
+    build: ./deploy/observability/toxiproxy
+    ports: ["8474:8474"] # control API, used by scripts/obs_load.py
+    depends_on:
+      minio: { condition: service_healthy }
+
+  otel-collector:
+    build: ./deploy/observability/collector
+    ports:
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP (native runs of the worker send here)
+    depends_on: [tempo]
+
+  tempo:
+    build: ./deploy/observability/tempo
+    # The image is distroless and runs as uid 10001; the named volume is
+    # created root-owned.
+    user: "0"
+    ports: ["3200:3200"]
+    volumes: ["tempodata:/var/tempo"]
+
+  prometheus:
+    build: ./deploy/observability/prometheus
+    ports: ["9090:9090"]
+
+  grafana:
+    build: ./deploy/observability/grafana
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    ports: ["3000:3000"]
+    depends_on: [prometheus, tempo]
+
+volumes:
+  tempodata:
