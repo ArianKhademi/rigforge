@@ -6,7 +6,8 @@ how long" is state Redis keeps for us. Everything else (retries, backoff,
 dead-lettering, reclaiming) is the ~200 lines below and fully explainable.
 
 Keys
-    jobs           stream; the api XADDs {jobId, assetId, type, attempt}
+    jobs           stream; the api XADDs {jobId, assetId, type, attempt}, plus
+                   a W3C "traceparent" when tracing is on (telemetry.py)
     workers        consumer group on that stream
     jobs:delayed   sorted set of retries waiting out their backoff, scored by
                    the unix time they become due
@@ -37,6 +38,8 @@ import time
 from dataclasses import dataclass, field
 
 import redis
+
+from . import telemetry
 
 
 @dataclass(frozen=True)
@@ -88,8 +91,15 @@ _PROMOTE_LUA = """
 local due = redis.call('ZRANGEBYSCORE', KEYS[1], '-inf', ARGV[1], 'LIMIT', 0, 100)
 for _, member in ipairs(due) do
     local job = cjson.decode(member)
-    redis.call('XADD', KEYS[2], '*',
-        'jobId', job.jobId, 'assetId', job.assetId, 'type', job.type, 'attempt', job.attempt)
+    local fields = {'jobId', job.jobId, 'assetId', job.assetId, 'type', job.type, 'attempt', job.attempt}
+    -- Trace context, if the retry was scheduled with tracing on.
+    for _, key in ipairs({'traceparent', 'tracestate'}) do
+        if job[key] then
+            table.insert(fields, key)
+            table.insert(fields, job[key])
+        end
+    end
+    redis.call('XADD', KEYS[2], '*', unpack(fields))
     redis.call('ZREM', KEYS[1], member)
 end
 return #due
@@ -120,10 +130,8 @@ class JobQueue:
 
     def enqueue(self, job_id: str, asset_id: str, job_type: str = "process_video", attempt: int = 1) -> str:
         """Add a job. The api does this in production; tests use it directly."""
-        return self.r.xadd(
-            self.cfg.stream,
-            {"jobId": job_id, "assetId": asset_id, "type": job_type, "attempt": str(attempt)},
-        )
+        fields = {"jobId": job_id, "assetId": asset_id, "type": job_type, "attempt": str(attempt)}
+        return self.r.xadd(self.cfg.stream, telemetry.inject(fields))
 
     # ---- consuming ----
 
@@ -220,10 +228,8 @@ class JobQueue:
         number is unchanged: nothing was attempted.
         """
         pipe = self.r.pipeline(transaction=True)
-        pipe.xadd(
-            self.cfg.stream,
-            {"jobId": msg.job_id, "assetId": msg.asset_id, "type": msg.type, "attempt": str(msg.attempt)},
-        )
+        fields = {"jobId": msg.job_id, "assetId": msg.asset_id, "type": msg.type, "attempt": str(msg.attempt)}
+        pipe.xadd(self.cfg.stream, _with_context(fields, msg))
         pipe.xack(self.cfg.stream, self.cfg.group, msg.id)
         pipe.xdel(self.cfg.stream, msg.id)
         pipe.execute()
@@ -239,10 +245,8 @@ class JobQueue:
         schedule = self.cfg.backoff_seconds
         delay = schedule[min(msg.attempt - 1, len(schedule) - 1)]
         retry_at = now + delay
-        member = json.dumps(
-            {"jobId": msg.job_id, "assetId": msg.asset_id, "type": msg.type, "attempt": str(msg.attempt + 1)},
-            sort_keys=True,
-        )
+        job = {"jobId": msg.job_id, "assetId": msg.asset_id, "type": msg.type, "attempt": str(msg.attempt + 1)}
+        member = json.dumps(_with_context(job, msg), sort_keys=True)
         # MULTI/EXEC: the retry is scheduled and the failed delivery removed in
         # one transaction, so the job cannot be lost or doubled between the two.
         pipe = self.r.pipeline(transaction=True)
@@ -255,18 +259,17 @@ class JobQueue:
     def dead_letter(self, msg: Message, error: str) -> None:
         """Park the job on jobs:dead with its last error for inspection."""
         pipe = self.r.pipeline(transaction=True)
-        pipe.xadd(
-            self.cfg.dead_stream,
-            {
-                "jobId": msg.job_id,
-                "assetId": msg.asset_id,
-                "type": msg.type,
-                "attempt": str(msg.attempt),
-                "error": error[:2000],
-                "failedAt": f"{time.time():.3f}",
-                "consumer": self.consumer,
-            },
-        )
+        entry = {
+            "jobId": msg.job_id,
+            "assetId": msg.asset_id,
+            "type": msg.type,
+            "attempt": str(msg.attempt),
+            "error": error[:2000],
+            "failedAt": f"{time.time():.3f}",
+            "consumer": self.consumer,
+        }
+        # The traceparent lets whoever inspects jobs:dead open the job's trace.
+        pipe.xadd(self.cfg.dead_stream, _with_context(entry, msg))
         pipe.xack(self.cfg.stream, self.cfg.group, msg.id)
         pipe.xdel(self.cfg.stream, msg.id)
         pipe.execute()
@@ -275,3 +278,15 @@ class JobQueue:
         """Move retries whose backoff has elapsed back onto the stream."""
         now = time.time() if now is None else now
         return int(self._promote(keys=[self.cfg.delayed_key, self.cfg.stream], args=[now]))
+
+
+def _with_context(fields: dict[str, str], msg: Message) -> dict[str, str]:
+    """Trace context for a message derived from msg (a retry, a hand-back, a
+    dead letter): the worker's current span if tracing is on, otherwise
+    whatever context msg itself carried, so a worker with tracing off does
+    not cut the trace of a deployment whose api has it on."""
+    telemetry.inject(fields)
+    for key in telemetry.CONTEXT_FIELDS:
+        if key not in fields and msg.fields.get(key):
+            fields[key] = msg.fields[key]
+    return fields

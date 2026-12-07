@@ -17,7 +17,10 @@ from pathlib import Path
 from typing import Protocol
 
 import redis
+from opentelemetry import trace
+from opentelemetry.trace import SpanKind
 
+from . import telemetry
 from .errors import PermanentError
 from .queue import JobQueue, Message
 
@@ -164,6 +167,52 @@ class Worker:
         return True
 
     def process(self, msg: Message) -> None:
+        """Run one message under a "process job" span that continues the
+        trace the message carries (a no-op span with tracing off)."""
+        parent = telemetry.context_from_message(msg.fields)
+        tracer = telemetry.tracer()
+        attrs = {
+            "messaging.system": "redis",
+            "messaging.destination.name": self.queue.cfg.stream,
+            "messaging.message.id": msg.id,
+            "messaging.consumer.group.name": self.queue.cfg.group,
+            "rigforge.job.id": msg.job_id,
+            "rigforge.job.attempt": msg.attempt,
+            "rigforge.job.reclaimed": msg.reclaimed,
+            "rigforge.worker": self.queue.consumer,
+        }
+        # The time the message sat in the stream, as its own span: from the
+        # XADD (the stream id is its millisecond timestamp on the Redis
+        # clock) to now. A reclaimed message waited for a visibility timeout.
+        enqueued_ns = _stream_id_ns(msg.id)
+        if enqueued_ns is not None:
+            tracer.start_span(
+                "dequeue",
+                context=parent,
+                kind=SpanKind.CONSUMER,
+                start_time=min(enqueued_ns, time.time_ns()),
+                attributes={**attrs, telemetry.STAGE: telemetry.DEQUEUE, "messaging.operation.type": "receive"},
+            ).end()
+        with tracer.start_as_current_span(
+            "process job",
+            context=parent,
+            kind=SpanKind.CONSUMER,
+            attributes={**attrs, "messaging.operation.type": "process"},
+        ) as span:
+            outcome = self._process(msg)
+            span.set_attribute("rigforge.outcome", outcome)
+
+    def _settle(self, outcome: str, action: Callable[[], object]) -> str:
+        """Run the queue transition that ends a message under a span."""
+        with telemetry.tracer().start_as_current_span(
+            outcome, attributes={telemetry.STAGE: telemetry.SETTLE, "rigforge.outcome": outcome}
+        ):
+            action()
+        return outcome
+
+    def _process(self, msg: Message) -> str:
+        """Process msg; returns the outcome (success, retry, dead_letter,
+        duplicate or dropped)."""
         job = self.store.load(msg.job_id)
 
         # Idempotency guards. A message can be delivered more than once (see
@@ -171,18 +220,15 @@ class Worker:
         if job is None:
             # The asset was deleted while the job was queued.
             log.info("job %s no longer exists; dropping message", msg.job_id)
-            self.queue.ack(msg)
-            return
+            return self._settle("dropped", lambda: self.queue.ack(msg))
         if job.status == DONE:
             # A previous delivery finished the work but died before acking.
             log.info("job %s already done; acking duplicate delivery", msg.job_id)
-            self.queue.ack(msg)
-            return
+            return self._settle("duplicate", lambda: self.queue.ack(msg))
         if job.status == FAILED:
             # A previous delivery marked the row failed but died before the
             # message reached the dead-letter stream. Finish that move.
-            self.queue.dead_letter(msg, job.error or "failed")
-            return
+            return self._settle("dead_letter", lambda: self.queue.dead_letter(msg, job.error or "failed"))
 
         log.info("job %s attempt %d starting%s", msg.job_id, msg.attempt, " (reclaimed)" if msg.reclaimed else "")
         self.store.begin_attempt(msg.job_id, msg.attempt)
@@ -194,38 +240,49 @@ class Worker:
             if self.store.set_stage(msg.job_id, status, percent) is False:
                 raise JobGone(msg.job_id)
 
+        span = trace.get_current_span()
         try:
             with Heartbeat(self.queue, msg, self.heartbeat_interval, on_beat=self._mark_alive):
                 metadata = self.handler(job, progress)
         except JobGone:
             log.info("job %s was deleted while running; stopping", msg.job_id)
-            self.queue.ack(msg)
+            return self._settle("dropped", lambda: self.queue.ack(msg))
         except Exception as exc:
+            telemetry.record_error(span, exc)
             # Whatever went wrong, it does not matter if the job itself is
             # gone: deleting an asset removes its source object, so a running
             # job then fails with "source object does not exist". That is a
             # cancelled job, not a failure worth a dead-letter entry.
             if self.store.load(msg.job_id) is None:
                 log.info("job %s was deleted while running (%s); dropping", msg.job_id, type(exc).__name__)
-                self.queue.ack(msg)
-            elif isinstance(exc, PermanentError):
+                return self._settle("dropped", lambda: self.queue.ack(msg))
+            if isinstance(exc, PermanentError):
                 # Retrying cannot help. Row first, then queue: if we die in
                 # between, the FAILED guard above completes the move on redelivery.
                 log.warning("job %s failed permanently: %s", msg.job_id, exc)
-                self.store.fail(msg.job_id, str(exc))
-                self.queue.dead_letter(msg, str(exc))
-            else:
-                error = f"{type(exc).__name__}: {exc}"
-                log.exception("job %s attempt %d failed", msg.job_id, msg.attempt)
-                if msg.attempt >= self.queue.cfg.max_attempts:
-                    self.store.fail(msg.job_id, error)
-                    self.queue.dead_letter(msg, error)
-                else:
-                    decision = self.queue.retry(msg, error)
-                    self.store.schedule_retry(msg.job_id, decision.next_attempt, decision.retry_at, error)
-        else:
-            # Row first, then ack: if we die in between, the DONE guard above
-            # acks the redelivered message without redoing the work.
-            self.store.complete(msg.job_id, metadata)
-            self.queue.ack(msg)
-            log.info("job %s done", msg.job_id)
+                reason = str(exc)
+                self.store.fail(msg.job_id, reason)
+                return self._settle("dead_letter", lambda: self.queue.dead_letter(msg, reason))
+            error = f"{type(exc).__name__}: {exc}"
+            log.exception("job %s attempt %d failed", msg.job_id, msg.attempt)
+            if msg.attempt >= self.queue.cfg.max_attempts:
+                self.store.fail(msg.job_id, error)
+                return self._settle("dead_letter", lambda: self.queue.dead_letter(msg, error))
+
+            def retry() -> None:
+                decision = self.queue.retry(msg, error)
+                self.store.schedule_retry(msg.job_id, decision.next_attempt, decision.retry_at, error)
+
+            return self._settle("retry", retry)
+        # Row first, then ack: if we die in between, the DONE guard above
+        # acks the redelivered message without redoing the work.
+        self.store.complete(msg.job_id, metadata)
+        self._settle("success", lambda: self.queue.ack(msg))
+        log.info("job %s done", msg.job_id)
+        return "success"
+
+
+def _stream_id_ns(entry_id: str) -> int | None:
+    """The XADD time of a stream entry ("1717171717171-0") in nanoseconds."""
+    millis, _, _ = entry_id.partition("-")
+    return int(millis) * 1_000_000 if millis.isdigit() else None
