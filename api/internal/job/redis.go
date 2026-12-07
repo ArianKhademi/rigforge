@@ -5,8 +5,13 @@ import (
 	"strconv"
 
 	"github.com/redis/go-redis/v9"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/propagation"
+	"go.opentelemetry.io/otel/trace"
 
 	"github.com/ArianKhademi/rigforge/api/internal/store"
+	"github.com/ArianKhademi/rigforge/api/internal/telemetry"
 )
 
 const (
@@ -24,17 +29,46 @@ type RedisQueue struct {
 }
 
 func (q *RedisQueue) Enqueue(ctx context.Context, j *store.Job) error {
-	// The message is deliberately tiny: ids only. The worker reads everything
-	// else from the job row, so a message can never go stale.
-	return q.Client.XAdd(ctx, &redis.XAddArgs{
-		Stream: Stream,
-		Values: map[string]any{
-			"jobId":   j.ID,
-			"assetId": j.AssetID,
-			"type":    j.Type,
-			"attempt": strconv.Itoa(j.Attempt),
-		},
-	}).Err()
+	ctx, span := telemetry.Tracer().Start(ctx, "jobs publish",
+		trace.WithSpanKind(trace.SpanKindProducer),
+		trace.WithAttributes(
+			attribute.String("messaging.system", "redis"),
+			attribute.String("messaging.operation.type", "send"),
+			attribute.String("messaging.destination.name", Stream),
+			attribute.String("rigforge.job.id", j.ID),
+			attribute.Int("rigforge.job.attempt", j.Attempt),
+			telemetry.StageKey.String(telemetry.StageEnqueue),
+		))
+	defer span.End()
+	values := messageValues(ctx, j)
+	id, err := q.Client.XAdd(ctx, &redis.XAddArgs{Stream: Stream, Values: values}).Result()
+	if err != nil {
+		telemetry.RecordError(span, err)
+		return err
+	}
+	span.SetAttributes(attribute.String("messaging.message.id", id))
+	return nil
+}
+
+// messageValues is the stream entry for a job. The message is deliberately
+// tiny: ids only. The worker reads everything else from the job row, so a
+// message can never go stale. With tracing on, the W3C trace context of ctx
+// rides along as a "traceparent" field so the worker's spans join the trace
+// of the request that created the job; with tracing off no propagator is
+// installed and the field is never written.
+func messageValues(ctx context.Context, j *store.Job) map[string]any {
+	values := map[string]any{
+		"jobId":   j.ID,
+		"assetId": j.AssetID,
+		"type":    j.Type,
+		"attempt": strconv.Itoa(j.Attempt),
+	}
+	carrier := propagation.MapCarrier{}
+	otel.GetTextMapPropagator().Inject(ctx, carrier)
+	for k, v := range carrier {
+		values[k] = v
+	}
+	return values
 }
 
 // RedisEvents subscribes to a job's pub/sub channel.
