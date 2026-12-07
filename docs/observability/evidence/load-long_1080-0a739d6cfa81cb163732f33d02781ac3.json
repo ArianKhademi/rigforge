@@ -1,0 +1,3926 @@
+{
+ "batches": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "local"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "a5c88641-c5ca-4729-a367-8f630a822b19"
+      }
+     },
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-loadgen"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "rigforge.obs_load"
+     },
+     "spans": [
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "3TjhGjl8br4=",
+       "name": "upload and process",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674473400925000",
+       "endTimeUnixNano": "1796674508837232000",
+       "attributes": [
+        {
+         "key": "rigforge.clip",
+         "value": {
+          "stringValue": "long_1080"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "PHwNOCoXtR8=",
+       "parentSpanId": "3TjhGjl8br4=",
+       "name": "upload",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674473400960000",
+       "endTimeUnixNano": "1796674473446525000",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "jGDnDtrEh8w=",
+       "parentSpanId": "PHwNOCoXtR8=",
+       "name": "PUT part",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473409701000",
+       "endTimeUnixNano": "1796674473438838000",
+       "attributes": [
+        {
+         "key": "aws.s3.part_number",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "rigforge.bytes",
+         "value": {
+          "intValue": "5131949"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "local"
+      }
+     },
+     {
+      "key": "service.version",
+      "value": {
+       "stringValue": "af3f5c3"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-api"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin",
+      "version": "0.73.0"
+     },
+     "spans": [
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "tVmDk69AnUA=",
+       "parentSpanId": "PHwNOCoXtR8=",
+       "name": "POST /api/uploads",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674473401335386",
+       "endTimeUnixNano": "1796674473404356386",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "46146"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "134"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "201"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "lxdv4NUMKIY=",
+       "parentSpanId": "PHwNOCoXtR8=",
+       "name": "POST /api/uploads/:id/parts",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674473405775136",
+       "endTimeUnixNano": "1796674473406296469",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "46154"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "622"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads/51ed784e-78b3-4e84-97ff-8b9419d61cf5/parts"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads/:id/parts"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "4J0ihG5RT18=",
+       "parentSpanId": "PHwNOCoXtR8=",
+       "name": "PUT /api/uploads/:id/parts/:n",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674473439440219",
+       "endTimeUnixNano": "1796674473440118427",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "46166"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "101"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "PUT"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads/51ed784e-78b3-4e84-97ff-8b9419d61cf5/parts/1"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads/:id/parts/:n"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "1aKqe+cTju0=",
+       "parentSpanId": "PHwNOCoXtR8=",
+       "name": "POST /api/uploads/:id/complete",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674473441470511",
+       "endTimeUnixNano": "1796674473445224386",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "46168"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "97"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "201"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads/51ed784e-78b3-4e84-97ff-8b9419d61cf5/complete"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads/:id/complete"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "2fJYuil68VA=",
+       "parentSpanId": "3TjhGjl8br4=",
+       "name": "GET /api/jobs/:id/events",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674473447060719",
+       "endTimeUnixNano": "1796674508835796402",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "46182"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "28147"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "GET"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/jobs/6c2c3b32-fcfa-41c8-91ad-c48fcc0b79a1/events"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/jobs/:id/events"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    },
+    {
+     "scope": {
+      "name": "github.com/ArianKhademi/rigforge/api"
+     },
+     "spans": [
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "jMLZgqDlBLI=",
+       "parentSpanId": "tVmDk69AnUA=",
+       "name": "s3 CreateMultipartUpload",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473401459261",
+       "endTimeUnixNano": "1796674473403836719",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "CreateMultipartUpload"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/6f5bb92a-f0a8-42fc-88cc-5e47138dca66/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "Xk8J/rxs3XE=",
+       "parentSpanId": "tVmDk69AnUA=",
+       "name": "postgres INSERT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473403853636",
+       "endTimeUnixNano": "1796674473404315011",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tINSERT INTO uploads (id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\t\t\tpart_count, object_key, s3_upload_id, status)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)\n\t\tRETURNING created_at, updated_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "Bf7PQ2srHAo=",
+       "parentSpanId": "lxdv4NUMKIY=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473405828552",
+       "endTimeUnixNano": "1796674473405951552",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "BxRw36KMw78=",
+       "parentSpanId": "lxdv4NUMKIY=",
+       "name": "s3 PresignUploadPart",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473405975094",
+       "endTimeUnixNano": "1796674473406257177",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "PresignUploadPart"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/6f5bb92a-f0a8-42fc-88cc-5e47138dca66/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        },
+        {
+         "key": "aws.s3.part_number",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "DLzw2ZZS92E=",
+       "parentSpanId": "4J0ihG5RT18=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473439511469",
+       "endTimeUnixNano": "1796674473439652594",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "bDHN88cNUlI=",
+       "parentSpanId": "4J0ihG5RT18=",
+       "name": "postgres WITH",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473439677927",
+       "endTimeUnixNano": "1796674473440080927",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tWITH touched AS (\n\t\t\tUPDATE uploads SET updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'\n\t\t\tRETURNING id\n\t\t)\n\t\tINSERT INTO upload_parts (upload_id, part_number, etag)\n\t\tSELECT id, $2, $3 FROM touched\n\t\tON CONFLICT (upload_id, part_number) DO UPDATE SET\n\t\t\tetag = EXCLUDED.etag,\n\t\t\trecorded_at = CASE WHEN upload_parts.etag = EXCLUDED.etag\n\t\t\t\tTHEN upload_parts.recorded_at ELSE now() END\n\t\tRETURNING part_number, etag, recorded_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "aKTzNYUKs5E=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473441514677",
+       "endTimeUnixNano": "1796674473441577177",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "U9mfPVhHt6s=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473441593386",
+       "endTimeUnixNano": "1796674473441661052",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tSELECT part_number, etag, recorded_at FROM upload_parts\n\t\tWHERE upload_id = $1 ORDER BY part_number"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "hoxh2NlhjM8=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "s3 CompleteMultipartUpload",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473441665177",
+       "endTimeUnixNano": "1796674473443510219",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "CompleteMultipartUpload"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/6f5bb92a-f0a8-42fc-88cc-5e47138dca66/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        },
+        {
+         "key": "rigforge.parts",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "gGY1oYVqDQs=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "s3 HeadObject",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473443516552",
+       "endTimeUnixNano": "1796674473444060386",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "HeadObject"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/6f5bb92a-f0a8-42fc-88cc-5e47138dca66/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        },
+        {
+         "key": "rigforge.object.size",
+         "value": {
+          "intValue": "5131949"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "7l5o4MO6N2E=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "postgres BEGIN",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473444075136",
+       "endTimeUnixNano": "1796674473444137886",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "begin"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "P8pakm7LX3o=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "postgres UPDATE",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473444141094",
+       "endTimeUnixNano": "1796674473444254552",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\t\tUPDATE uploads SET status = 'completed', updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "Hy0FtpZUZL0=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "postgres INSERT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473444261302",
+       "endTimeUnixNano": "1796674473444349344",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\t\tINSERT INTO assets (id, user_id, name, source_key, source_size, content_type, status)\n\t\t\tVALUES ($1, $2, $3, $4, $5, $6, $7)\n\t\t\tRETURNING created_at, updated_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "p2VE8UYE8Dg=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "postgres INSERT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473444352511",
+       "endTimeUnixNano": "1796674473444489386",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tINSERT INTO jobs (id, asset_id, user_id, type, character_id, status, attempt, max_attempts)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n\t\tRETURNING created_at, updated_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "qlE2fGoCNm8=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "postgres COMMIT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473444494594",
+       "endTimeUnixNano": "1796674473444650469",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "commit"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "QKRQgh/j4BI=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "jobs publish",
+       "kind": "SPAN_KIND_PRODUCER",
+       "startTimeUnixNano": "1796674473444660636",
+       "endTimeUnixNano": "1796674473444958136",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "send"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "6c2c3b32-fcfa-41c8-91ad-c48fcc0b79a1"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "enqueue"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674473444-0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "bgf9h075bic=",
+       "parentSpanId": "1aKqe+cTju0=",
+       "name": "postgres UPDATE",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473444971177",
+       "endTimeUnixNano": "1796674473445181677",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "UPDATE jobs SET enqueued_at = now() WHERE id = $1 AND enqueued_at IS NULL"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "gER7koHvOik=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473447132761",
+       "endTimeUnixNano": "1796674473447234928",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "vuyIwg+8xs0=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473448066052",
+       "endTimeUnixNano": "1796674473448121261",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "pC8t6t3UOwM=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674473985049678",
+       "endTimeUnixNano": "1796674473985256387",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "UdVcdi4s1V8=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674474984311345",
+       "endTimeUnixNano": "1796674474984449678",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "RHEEvFNvPyk=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674475079625261",
+       "endTimeUnixNano": "1796674475079773011",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "5nkV/OZ5XSA=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674475598540928",
+       "endTimeUnixNano": "1796674475598712095",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "KdUZZKPSyiQ=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674476118651804",
+       "endTimeUnixNano": "1796674476118858929",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "wFOU8449KH8=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674476635334512",
+       "endTimeUnixNano": "1796674476635543679",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "zsYrJqwe3Tw=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674477159591429",
+       "endTimeUnixNano": "1796674477159994845",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "hyKrKg4l4Lg=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674477676993721",
+       "endTimeUnixNano": "1796674477677166471",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "M0w5T7oy/Qk=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674478193885930",
+       "endTimeUnixNano": "1796674478194047513",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "KLNHpuylcu4=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674478448873221",
+       "endTimeUnixNano": "1796674478449128430",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "qnBkMPG170M=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674478711153888",
+       "endTimeUnixNano": "1796674478711357888",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "X3m7Qv7iI2A=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674479229192180",
+       "endTimeUnixNano": "1796674479229347846",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "tAPuZ9/pi+o=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674479746562014",
+       "endTimeUnixNano": "1796674479746700639",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "VTQ4XaxgWWE=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674480266292541",
+       "endTimeUnixNano": "1796674480266464583",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "D3RQOxEgQHc=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674480783742125",
+       "endTimeUnixNano": "1796674480783899083",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "ubSMQdq8HT0=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674481302260750",
+       "endTimeUnixNano": "1796674481302456917",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "4x3Ms11FevQ=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674481825397709",
+       "endTimeUnixNano": "1796674481825598750",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "Ze98L5OPrJA=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674482343244917",
+       "endTimeUnixNano": "1796674482343413167",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "VgyI3n848zM=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674482861652626",
+       "endTimeUnixNano": "1796674482861762876",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "J5ZYZSu2J38=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674483379651543",
+       "endTimeUnixNano": "1796674483379830459",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "4gcW6KBrAlM=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674483449034209",
+       "endTimeUnixNano": "1796674483449267876",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "dJOwflo7RCs=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674483896824418",
+       "endTimeUnixNano": "1796674483896990335",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "X+GBKMoceM8=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674484412205460",
+       "endTimeUnixNano": "1796674484412306751",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "nFEowzI10b8=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674484929547168",
+       "endTimeUnixNano": "1796674484929669918",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "LiHtvgk3SoM=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674485517296794",
+       "endTimeUnixNano": "1796674485518513794",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "PWqabSG75sA=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674486054903044",
+       "endTimeUnixNano": "1796674486055118585",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "DWmXSrtW/z4=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674486566052794",
+       "endTimeUnixNano": "1796674486566239378",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "BbPecrj4crk=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674487104246419",
+       "endTimeUnixNano": "1796674487104510211",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "dxj/YK1+Tbc=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674487627800586",
+       "endTimeUnixNano": "1796674487627991294",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "VZN09tEXre8=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674488155448712",
+       "endTimeUnixNano": "1796674488155673421",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "R08m1FvFCB4=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674488449227670",
+       "endTimeUnixNano": "1796674488449504545",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "QIUbuoTLIkc=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674488676637754",
+       "endTimeUnixNano": "1796674488676830463",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "7M/KM4pfbnc=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674489194778170",
+       "endTimeUnixNano": "1796674489194926920",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "yrxKyY6AeiE=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674489714755921",
+       "endTimeUnixNano": "1796674489714935129",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "2wncz6y6xRQ=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674490233269588",
+       "endTimeUnixNano": "1796674490233402672",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "QMAkh5/8DGM=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674490753152505",
+       "endTimeUnixNano": "1796674490753333713",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "MgEu+TfMNzY=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674491284524046",
+       "endTimeUnixNano": "1796674491284708171",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "7InKPdVcwkw=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674491809562422",
+       "endTimeUnixNano": "1796674491809868131",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "LZP4rFhgRv4=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674492351228297",
+       "endTimeUnixNano": "1796674492351403797",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "QU1qTVCC4ns=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674492870486672",
+       "endTimeUnixNano": "1796674492870637964",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "CBH8RBfe5jA=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674493389877172",
+       "endTimeUnixNano": "1796674493390054672",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "gXZBONGWVco=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674493448771297",
+       "endTimeUnixNano": "1796674493448974839",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "9K+PM61ADYM=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674493918204839",
+       "endTimeUnixNano": "1796674493918506422",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "RG0RVcHeAr8=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674494432692131",
+       "endTimeUnixNano": "1796674494432871839",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "37Ooaw0yL4o=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674494969012965",
+       "endTimeUnixNano": "1796674494969233631",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "9jtVgH40Y3g=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674495520622923",
+       "endTimeUnixNano": "1796674495520895465",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "m8EQiA0xomY=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674496028522049",
+       "endTimeUnixNano": "1796674496028809008",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "RjTB0fxPEUU=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674496542999049",
+       "endTimeUnixNano": "1796674496543231174",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "27jYlTyTOmk=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674497048226549",
+       "endTimeUnixNano": "1796674497048496841",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "t7148Ls0TSU=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674497584453633",
+       "endTimeUnixNano": "1796674497584684216",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "pvUFuTWDcvU=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674498104542258",
+       "endTimeUnixNano": "1796674498104733425",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "NjecOiH1jkE=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674498449063758",
+       "endTimeUnixNano": "1796674498449293758",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "+RMxKOBwkuw=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674498623693383",
+       "endTimeUnixNano": "1796674498623843800",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "ycLPrwwHMTw=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674499142274884",
+       "endTimeUnixNano": "1796674499142381301",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "TeG3r4CmvrI=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674499666230134",
+       "endTimeUnixNano": "1796674499666417134",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "s/WhhwyS/SQ=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674500194007551",
+       "endTimeUnixNano": "1796674500194666301",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "HsCqGw3Mx7k=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674500719501509",
+       "endTimeUnixNano": "1796674500719612718",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "zLyOVg+s8+Q=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674501247970176",
+       "endTimeUnixNano": "1796674501248188593",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "u6E5x42E1PY=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674501767022718",
+       "endTimeUnixNano": "1796674501767194718",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "IpkTFM36ODc=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674502291368052",
+       "endTimeUnixNano": "1796674502291533802",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "3qsf4Ry5hXg=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674502827283385",
+       "endTimeUnixNano": "1796674502827461302",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "BrWCNymJ8l0=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674503347137094",
+       "endTimeUnixNano": "1796674503347336719",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "Ofmj48kIW/s=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674503448578177",
+       "endTimeUnixNano": "1796674503448778011",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "O4e4N40eeLU=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674503873013302",
+       "endTimeUnixNano": "1796674503873200719",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "wvz+g9OWRaQ=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674504394201553",
+       "endTimeUnixNano": "1796674504394369137",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "LzKsb1FgYIY=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674504912411011",
+       "endTimeUnixNano": "1796674504912598761",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "hkZSVC7ICwE=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674505430345637",
+       "endTimeUnixNano": "1796674505430497637",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "kXQ9J1IBCGQ=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674505948570970",
+       "endTimeUnixNano": "1796674505948741178",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "Z/Va4bZ6XP0=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674506469388887",
+       "endTimeUnixNano": "1796674506469607720",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "Jxh8pv91+2k=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674506990458012",
+       "endTimeUnixNano": "1796674506990619929",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "CVWzRjT8Wg4=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674507512343971",
+       "endTimeUnixNano": "1796674507512518262",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "0SezDK0yPEk=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674508028337513",
+       "endTimeUnixNano": "1796674508028588763",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "mNuY3B+nOMM=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674508449264180",
+       "endTimeUnixNano": "1796674508449526555",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "veyqmpaJw4I=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674508545522513",
+       "endTimeUnixNano": "1796674508545666930",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "y/6SBHAzHzw=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674508786081055",
+       "endTimeUnixNano": "1796674508786247930",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "bBpF6LzhZYY=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674508810666346",
+       "endTimeUnixNano": "1796674508810796179",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "ckPhKgFbn8Y=",
+       "parentSpanId": "2fJYuil68VA=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674508835759680",
+       "endTimeUnixNano": "1796674508835901514",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "local"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "98b1aa91-cff6-41fc-a90d-4cc24da07737"
+      }
+     },
+     {
+      "key": "service.version",
+      "value": {
+       "stringValue": "af3f5c3"
+      }
+     },
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-worker"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "rigforge_worker"
+     },
+     "spans": [
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "ekGY5fzhM1A=",
+       "parentSpanId": "QKRQgh/j4BI=",
+       "name": "dequeue",
+       "kind": "SPAN_KIND_CONSUMER",
+       "startTimeUnixNano": "1796674473444000000",
+       "endTimeUnixNano": "1796674473445368969",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674473444-0"
+         }
+        },
+        {
+         "key": "messaging.consumer.group.name",
+         "value": {
+          "stringValue": "workers"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "6c2c3b32-fcfa-41c8-91ad-c48fcc0b79a1"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "rigforge.job.reclaimed",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "rigforge.worker",
+         "value": {
+          "stringValue": "a99097d975dd-1"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "dequeue"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "receive"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "aCe9wlQFEPs=",
+       "parentSpanId": "QKRQgh/j4BI=",
+       "name": "process job",
+       "kind": "SPAN_KIND_CONSUMER",
+       "startTimeUnixNano": "1796674473445402386",
+       "endTimeUnixNano": "1796674508836683138",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674473444-0"
+         }
+        },
+        {
+         "key": "messaging.consumer.group.name",
+         "value": {
+          "stringValue": "workers"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "6c2c3b32-fcfa-41c8-91ad-c48fcc0b79a1"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "rigforge.job.reclaimed",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "rigforge.worker",
+         "value": {
+          "stringValue": "a99097d975dd-1"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "process"
+         }
+        },
+        {
+         "key": "rigforge.outcome",
+         "value": {
+          "stringValue": "success"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "LOKhtLqL0JE=",
+       "parentSpanId": "aCe9wlQFEPs=",
+       "name": "download source",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674473447051636",
+       "endTimeUnixNano": "1796674473456186219",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "download"
+         }
+        },
+        {
+         "key": "rigforge.source.bytes",
+         "value": {
+          "intValue": "5131949"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "HKQbdZNQ14o=",
+       "parentSpanId": "aCe9wlQFEPs=",
+       "name": "transcode",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674473456268886",
+       "endTimeUnixNano": "1796674475078653886",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "transcode"
+         }
+        },
+        {
+         "key": "rigforge.video.width",
+         "value": {
+          "intValue": "1080"
+         }
+        },
+        {
+         "key": "rigforge.video.height",
+         "value": {
+          "intValue": "1080"
+         }
+        },
+        {
+         "key": "rigforge.video.duration_s",
+         "value": {
+          "doubleValue": 20.8208
+         }
+        },
+        {
+         "key": "rigforge.video.frames",
+         "value": {
+          "intValue": "624"
+         }
+        },
+        {
+         "key": "rigforge.video.bytes",
+         "value": {
+          "intValue": "5131949"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "WIx8KmFFueM=",
+       "parentSpanId": "aCe9wlQFEPs=",
+       "name": "extract pose",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674475079655095",
+       "endTimeUnixNano": "1796674508784965221",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "pose"
+         }
+        },
+        {
+         "key": "rigforge.pose.frames",
+         "value": {
+          "intValue": "625"
+         }
+        },
+        {
+         "key": "rigforge.pose.detected_frames",
+         "value": {
+          "intValue": "625"
+         }
+        },
+        {
+         "key": "rigforge.pose.width",
+         "value": {
+          "intValue": "720"
+         }
+        },
+        {
+         "key": "rigforge.pose.height",
+         "value": {
+          "intValue": "720"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "iNEaVL0RpS0=",
+       "parentSpanId": "aCe9wlQFEPs=",
+       "name": "retarget",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674508786290638",
+       "endTimeUnixNano": "1796674508793992013",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "retarget"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "B+tJSO6UcL8=",
+       "parentSpanId": "aCe9wlQFEPs=",
+       "name": "export gltf",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674508794072721",
+       "endTimeUnixNano": "1796674508809913346",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "export"
+         }
+        },
+        {
+         "key": "rigforge.glb.bytes",
+         "value": {
+          "intValue": "736636"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "DtxHvGX+BTo=",
+       "parentSpanId": "aCe9wlQFEPs=",
+       "name": "upload outputs",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674508810031388",
+       "endTimeUnixNano": "1796674508833459513",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload_outputs"
+         }
+        },
+        {
+         "key": "rigforge.outputs.bytes",
+         "value": {
+          "intValue": "1487506"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "CnOdbPqByxY3MvM9Angaww==",
+       "spanId": "bvOtEz7JV9U=",
+       "parentSpanId": "aCe9wlQFEPs=",
+       "name": "success",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674508835883638",
+       "endTimeUnixNano": "1796674508836555013",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "settle"
+         }
+        },
+        {
+         "key": "rigforge.outcome",
+         "value": {
+          "stringValue": "success"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,911 @@
+{
+ "batches": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "local"
+      }
+     },
+     {
+      "key": "service.version",
+      "value": {
+       "stringValue": "af3f5c3"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-api"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin",
+      "version": "0.73.0"
+     },
+     "spans": [
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "hIwzoeo3xA8=",
+       "name": "POST /api/uploads/:id/complete",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674219591603254",
+       "endTimeUnixNano": "1796674219599895170",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "34878"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "curl/8.7.1"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "97"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "201"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads/e4417767-1387-4a07-a320-b64fe9fa5ffb/complete"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads/:id/complete"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    },
+    {
+     "scope": {
+      "name": "github.com/ArianKhademi/rigforge/api"
+     },
+     "spans": [
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "/hB6rZwUnUI=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219591670754",
+       "endTimeUnixNano": "1796674219591938754",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "mUL4j8bmvQw=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219591989337",
+       "endTimeUnixNano": "1796674219592242878",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tSELECT part_number, etag, recorded_at FROM upload_parts\n\t\tWHERE upload_id = $1 ORDER BY part_number"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "8yoJ0liGPxI=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "s3 CompleteMultipartUpload",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219592264296",
+       "endTimeUnixNano": "1796674219596660755",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "CompleteMultipartUpload"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/3bf96e47-8d85-4b76-b3fa-0b5b8e028a6b/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        },
+        {
+         "key": "rigforge.parts",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "+AmiilNDvYA=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "s3 HeadObject",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219596677046",
+       "endTimeUnixNano": "1796674219597644630",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "HeadObject"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/3bf96e47-8d85-4b76-b3fa-0b5b8e028a6b/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        },
+        {
+         "key": "rigforge.object.size",
+         "value": {
+          "intValue": "589156"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "IC6lIi5OSyQ=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "postgres BEGIN",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219597676962",
+       "endTimeUnixNano": "1796674219597823462",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "begin"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "KdtP/PteZb4=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "postgres UPDATE",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219597843587",
+       "endTimeUnixNano": "1796674219598132129",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\t\tUPDATE uploads SET status = 'completed', updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "2z8Iy315JuE=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "postgres INSERT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219598152046",
+       "endTimeUnixNano": "1796674219598386421",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\t\tINSERT INTO assets (id, user_id, name, source_key, source_size, content_type, status)\n\t\t\tVALUES ($1, $2, $3, $4, $5, $6, $7)\n\t\t\tRETURNING created_at, updated_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "BGXVo+yTlaI=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "postgres INSERT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219598400921",
+       "endTimeUnixNano": "1796674219598702630",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tINSERT INTO jobs (id, asset_id, user_id, type, character_id, status, attempt, max_attempts)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n\t\tRETURNING created_at, updated_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "/vqLu12tL1I=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "postgres COMMIT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219598716254",
+       "endTimeUnixNano": "1796674219598970337",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "commit"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "RYC/P6dn4GY=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "jobs publish",
+       "kind": "SPAN_KIND_PRODUCER",
+       "startTimeUnixNano": "1796674219598979046",
+       "endTimeUnixNano": "1796674219599284171",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "send"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "4a97ea9a-ea6e-49b3-9eff-25a92258c2c7"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "enqueue"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674219599-0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "joK8RIkjxcM=",
+       "parentSpanId": "hIwzoeo3xA8=",
+       "name": "postgres UPDATE",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674219599294296",
+       "endTimeUnixNano": "1796674219599856213",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "UPDATE jobs SET enqueued_at = now() WHERE id = $1 AND enqueued_at IS NULL"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "local"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "158f1786-510f-42b9-94df-56a768974999"
+      }
+     },
+     {
+      "key": "service.version",
+      "value": {
+       "stringValue": "af3f5c3"
+      }
+     },
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-worker"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "rigforge_worker"
+     },
+     "spans": [
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "VS0cMfxiDog=",
+       "parentSpanId": "RYC/P6dn4GY=",
+       "name": "dequeue",
+       "kind": "SPAN_KIND_CONSUMER",
+       "startTimeUnixNano": "1796674219599000000",
+       "endTimeUnixNano": "1796674219599832921",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674219599-0"
+         }
+        },
+        {
+         "key": "messaging.consumer.group.name",
+         "value": {
+          "stringValue": "workers"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "4a97ea9a-ea6e-49b3-9eff-25a92258c2c7"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "rigforge.job.reclaimed",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "rigforge.worker",
+         "value": {
+          "stringValue": "9c3496b58158-1"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "dequeue"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "receive"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "HAfCx6yUUjM=",
+       "parentSpanId": "RYC/P6dn4GY=",
+       "name": "process job",
+       "kind": "SPAN_KIND_CONSUMER",
+       "startTimeUnixNano": "1796674219599888254",
+       "endTimeUnixNano": "1796674228114569841",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674219599-0"
+         }
+        },
+        {
+         "key": "messaging.consumer.group.name",
+         "value": {
+          "stringValue": "workers"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "4a97ea9a-ea6e-49b3-9eff-25a92258c2c7"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "rigforge.job.reclaimed",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "rigforge.worker",
+         "value": {
+          "stringValue": "9c3496b58158-1"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "process"
+         }
+        },
+        {
+         "key": "rigforge.outcome",
+         "value": {
+          "stringValue": "success"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "VZBGpdImWuY=",
+       "parentSpanId": "HAfCx6yUUjM=",
+       "name": "download source",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674219601992671",
+       "endTimeUnixNano": "1796674219608297171",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "download"
+         }
+        },
+        {
+         "key": "rigforge.source.bytes",
+         "value": {
+          "intValue": "589156"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "kKw/pScKVHY=",
+       "parentSpanId": "HAfCx6yUUjM=",
+       "name": "transcode",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674219608418337",
+       "endTimeUnixNano": "1796674219974844546",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "transcode"
+         }
+        },
+        {
+         "key": "rigforge.video.width",
+         "value": {
+          "intValue": "720"
+         }
+        },
+        {
+         "key": "rigforge.video.height",
+         "value": {
+          "intValue": "720"
+         }
+        },
+        {
+         "key": "rigforge.video.duration_s",
+         "value": {
+          "doubleValue": 5.205
+         }
+        },
+        {
+         "key": "rigforge.video.frames",
+         "value": {
+          "intValue": "156"
+         }
+        },
+        {
+         "key": "rigforge.video.bytes",
+         "value": {
+          "intValue": "589156"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "8udYLvpAkEU=",
+       "parentSpanId": "HAfCx6yUUjM=",
+       "name": "extract pose",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674219975714504",
+       "endTimeUnixNano": "1796674228084685258",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "pose"
+         }
+        },
+        {
+         "key": "rigforge.pose.frames",
+         "value": {
+          "intValue": "156"
+         }
+        },
+        {
+         "key": "rigforge.pose.detected_frames",
+         "value": {
+          "intValue": "156"
+         }
+        },
+        {
+         "key": "rigforge.pose.width",
+         "value": {
+          "intValue": "720"
+         }
+        },
+        {
+         "key": "rigforge.pose.height",
+         "value": {
+          "intValue": "720"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "FC2lJSeqXMA=",
+       "parentSpanId": "HAfCx6yUUjM=",
+       "name": "retarget",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674228085501091",
+       "endTimeUnixNano": "1796674228091007050",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "retarget"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "Dhkjsdi2mr8=",
+       "parentSpanId": "HAfCx6yUUjM=",
+       "name": "export gltf",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674228091060883",
+       "endTimeUnixNano": "1796674228097116550",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "export"
+         }
+        },
+        {
+         "key": "rigforge.glb.bytes",
+         "value": {
+          "intValue": "601544"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "cOFrCYZp/cQ=",
+       "parentSpanId": "HAfCx6yUUjM=",
+       "name": "upload outputs",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674228097167216",
+       "endTimeUnixNano": "1796674228113164008",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload_outputs"
+         }
+        },
+        {
+         "key": "rigforge.outputs.bytes",
+         "value": {
+          "intValue": "803190"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "OLdc8fDa+LeorHKae5mimw==",
+       "spanId": "MjyeMQrqGVs=",
+       "parentSpanId": "HAfCx6yUUjM=",
+       "name": "success",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674228114353966",
+       "endTimeUnixNano": "1796674228114522591",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "settle"
+         }
+        },
+        {
+         "key": "rigforge.outcome",
+         "value": {
+          "stringValue": "success"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

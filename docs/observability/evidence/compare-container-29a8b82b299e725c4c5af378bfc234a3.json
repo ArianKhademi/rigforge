@@ -1,0 +1,216 @@
+{
+ "batches": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "development"
+      }
+     },
+     {
+      "key": "rigforge.runtime",
+      "value": {
+       "stringValue": "container"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "0867c03d-1de1-493c-a055-070c643f3091"
+      }
+     },
+     {
+      "key": "service.version",
+      "value": {
+       "stringValue": "dev"
+      }
+     },
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-worker-cli"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "rigforge_worker"
+     },
+     "spans": [
+      {
+       "traceId": "Kai4KymeclxMWvN4v8I0ow==",
+       "spanId": "rTeZKE1FanM=",
+       "name": "run local",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674835132514886",
+       "endTimeUnixNano": "1796674843954963835",
+       "attributes": [
+        {
+         "key": "rigforge.source",
+         "value": {
+          "stringValue": "power_jump.mp4"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "Kai4KymeclxMWvN4v8I0ow==",
+       "spanId": "NJhKumFzNnE=",
+       "parentSpanId": "rTeZKE1FanM=",
+       "name": "transcode",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674835132586720",
+       "endTimeUnixNano": "1796674835459413470",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "transcode"
+         }
+        },
+        {
+         "key": "rigforge.video.width",
+         "value": {
+          "intValue": "720"
+         }
+        },
+        {
+         "key": "rigforge.video.height",
+         "value": {
+          "intValue": "720"
+         }
+        },
+        {
+         "key": "rigforge.video.duration_s",
+         "value": {
+          "doubleValue": 5.205
+         }
+        },
+        {
+         "key": "rigforge.video.frames",
+         "value": {
+          "intValue": "156"
+         }
+        },
+        {
+         "key": "rigforge.video.bytes",
+         "value": {
+          "intValue": "589156"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "Kai4KymeclxMWvN4v8I0ow==",
+       "spanId": "xTKlyNZXTlM=",
+       "parentSpanId": "rTeZKE1FanM=",
+       "name": "extract pose",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674835459502553",
+       "endTimeUnixNano": "1796674843944109293",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "pose"
+         }
+        },
+        {
+         "key": "rigforge.pose.frames",
+         "value": {
+          "intValue": "156"
+         }
+        },
+        {
+         "key": "rigforge.pose.detected_frames",
+         "value": {
+          "intValue": "156"
+         }
+        },
+        {
+         "key": "rigforge.pose.width",
+         "value": {
+          "intValue": "720"
+         }
+        },
+        {
+         "key": "rigforge.pose.height",
+         "value": {
+          "intValue": "720"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "Kai4KymeclxMWvN4v8I0ow==",
+       "spanId": "8yzpnePbQgQ=",
+       "parentSpanId": "rTeZKE1FanM=",
+       "name": "retarget",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674843944195335",
+       "endTimeUnixNano": "1796674843949124251",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "retarget"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "Kai4KymeclxMWvN4v8I0ow==",
+       "spanId": "BTLeN/xchAI=",
+       "parentSpanId": "rTeZKE1FanM=",
+       "name": "export gltf",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674843949178543",
+       "endTimeUnixNano": "1796674843954944960",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "export"
+         }
+        },
+        {
+         "key": "rigforge.glb.bytes",
+         "value": {
+          "intValue": "601544"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
