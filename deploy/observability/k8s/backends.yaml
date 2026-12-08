@@ -340,9 +340,16 @@ spec:
         - name: grafana
           image: grafana/grafana:13.0.14
           env:
+            # Anyone who can reach Grafana (it has no Ingress; port-forward
+            # only) can look at dashboards, but changing anything needs the
+            # admin login, whose password lives in a Secret created by
+            # scripts/grafana_admin.sh, never in this repository.
             - { name: GF_AUTH_ANONYMOUS_ENABLED, value: "true" }
-            - { name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Admin }
-            - { name: GF_AUTH_DISABLE_LOGIN_FORM, value: "true" }
+            - { name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer }
+            - name: GF_SECURITY_ADMIN_USER
+              valueFrom: { secretKeyRef: { name: grafana-admin, key: admin-user } }
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: grafana-admin, key: admin-password } }
             - { name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH, value: /var/lib/grafana/dashboards/overview.json }
           ports:
             - containerPort: 3000

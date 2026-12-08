@@ -8,6 +8,10 @@
 // scrolls inside the page, so a long trace needs a tall viewport rather
 // than FULL_PAGE=1.
 //
+// Anonymous visitors are Viewers, which is enough for dashboards; Explore
+// (the explore:trace: form) needs a login: set GRAFANA_ADMIN_PASSWORD (and
+// GRAFANA_ADMIN_USER if it is not "admin") and the page signs in with basic auth.
+//
 // Writes docs/observability/img/<name>.png. Needs `make obs-up`.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -44,7 +48,10 @@ if (args.length < 2 || args.length % 2) {
 }
 const browser = await chromium.launch();
 const height = Number(process.env.HEIGHT ?? 1000);
-const page = await browser.newPage({ viewport: { width: 1600, height }, colorScheme: "dark" });
+const login = process.env.GRAFANA_ADMIN_PASSWORD
+  ? { httpCredentials: { username: process.env.GRAFANA_ADMIN_USER ?? "admin", password: process.env.GRAFANA_ADMIN_PASSWORD } }
+  : {};
+const page = await browser.newPage({ viewport: { width: 1600, height }, colorScheme: "dark", ...login });
 for (let i = 0; i < args.length; i += 2) {
   const [name, spec] = [args[i], args[i + 1]];
   await page.goto(target(spec), { waitUntil: "networkidle" });

@@ -54,6 +54,7 @@ status() {
   echo "Rigforge is running at $URL"
   if k get namespace observability >/dev/null 2>&1; then
     echo "Grafana: kubectl --context $CONTEXT -n observability port-forward svc/grafana 3001:3000"
+    echo "  (anonymous visitors can view; admin password: scripts/grafana_admin.sh explains how to read it)"
   fi
 }
 
@@ -111,6 +112,7 @@ for _ in $(seq 1 60); do
   sleep 2
 done
 if [ "$VARIANT" != kind ]; then
+  "$ROOT/scripts/grafana_admin.sh" --context "$CONTEXT"
   k apply -k "$ROOT/deploy/observability"
 fi
 if [ "$VARIANT" = kind-autoscaling ]; then

@@ -153,6 +153,7 @@ up() {
   local app="$OVERLAY"
   case "$obs" in
   full)
+    "$ROOT/scripts/grafana_admin.sh"
     k apply -k "$ROOT/deploy/observability"
     app="$ROOT/deploy/k8s/overlays/tunnel-observability"
     ;;

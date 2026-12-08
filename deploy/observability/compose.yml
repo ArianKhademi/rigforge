@@ -127,10 +127,14 @@ services:
   grafana:
     build: ./deploy/observability/grafana
     environment:
+      # Anonymous visitors can view; editing needs the admin login. Set
+      # GRAFANA_ADMIN_PASSWORD to choose the password; without it Grafana
+      # starts with admin/admin and asks for a new one at the first login.
       GF_AUTH_ANONYMOUS_ENABLED: "true"
-      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
-      GF_AUTH_DISABLE_LOGIN_FORM: "true"
-    ports: ["3000:3000"]
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    # Loopback only: the stack is for this machine.
+    ports: ["127.0.0.1:3000:3000"]
     depends_on: [prometheus, tempo, loki, pyroscope]
 
 volumes:
