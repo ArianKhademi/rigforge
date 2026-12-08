@@ -66,7 +66,7 @@ Raw outputs used here:
 | 4 | Each fault shows up as a retry, error or dead letter | **PARTIAL** | a, b, c: yes; d (Redis restart): not in traces at all |
 | 5 | Latency varies; min/median/p95 per stage | **PASS** | table below |
 | 6 | The native vs container gap sits in specific spans | **PASS** | entirely in `extract pose`: 3.982 s vs 8.479 s median |
-| 7 | Tracing overhead < 5% (median e2e, on vs off) | **PASS, noise-limited** | on 9.172 s vs off 9.776 s median (−6.18%); noise is larger than the effect |
+| 7 | Tracing overhead < 5% (median e2e, on vs off) | **PASS** | re-measured on a clean VM, 20 jobs each: on 8.969 s vs off 9.077 s median (−1.19%); 95% interval for the difference −0.277 to +0.238 s, permutation p = 0.52: no measurable overhead, and at most +2.6% |
 
 ### 1. One trace from upload to export
 
@@ -131,6 +131,16 @@ slowest span only changed under faults: `download source` (25.51 s) in the
 S3-reset trace, and `transcode` / `download` for the corrupt inputs, which
 fail in milliseconds. For valid input the answer is one stage, every time,
 so this criterion fails as written.
+
+This is the pipeline's design, not a gap in the instrumentation. Pose
+inference is a CPU-bound ML model run once per frame, so its cost is set by
+the frame count. Every other stage is I/O or arithmetic on a few kilobytes
+of landmarks. That leaves little for the slowest span to vary with across
+inputs. What this pipeline offers observability is fault detection
+(criterion 4 and the Phase 2 alerts), the async boundary that one trace
+spans across Redis (criteria 1 and 2), and the container-gap investigation
+([docs/observability/container-gap.md](docs/observability/container-gap.md)).
+It does not offer a different bottleneck per input.
 
 ### 4. Faults
 
@@ -205,9 +215,30 @@ accordingly and ran one warm-up job first.
 
 The medians put tracing on 6.18% *faster*. That is noise, not a speed-up:
 the off samples ranged 8.66–15.06 s, a spread far wider than any plausible
-span-export cost. The defensible statement is that overhead is below what
-this setup can measure. The criterion passes, but the run cannot put a number
-on the overhead. Off-run minimum vs on-run minimum is 8.663 s vs 8.885 s.
+span-export cost. Off-run minimum vs on-run minimum is 8.663 s vs 8.885 s.
+That first run could not put a number on the overhead, so it was repeated.
+
+**Re-measured (2026-12-08, clean VM).** Same clip and method, but 8
+alternating blocks of 5 (20 jobs per side), on a VM with nothing else
+running. Profiling was off in both blocks (`PYROSCOPE_SERVER_ADDRESS=`), so
+the only difference is `OTEL_SDK_DISABLED`: traces, metrics and log export
+together. The run also tests the difference against noise by resampling
+the measured jobs: a bootstrap 95% interval for median(on) − median(off), and
+a permutation test
+([evidence/phase3/overhead-20261208-015550.json](docs/observability/evidence/phase3/overhead-20261208-015550.json)):
+
+| | n | min (s) | median (s) | middle half (s) | max (s) |
+| --- | --- | --- | --- | --- | --- |
+| OTEL off | 20 | 8.631 | 9.077 | 8.865–9.248 | 10.289 |
+| OTEL on | 20 | 8.523 | 8.969 | 8.802–9.230 | 9.801 |
+
+Median difference on − off: −0.108 s (−1.19%). 95% interval: −0.277 s to
++0.238 s. Permutation p = 0.52. **The difference is not distinguishable
+from noise.** The interval bounds the overhead at +0.238 s, which is +2.6%
+of the off median, at 95% confidence. That is under the 5% criterion, so it
+passes on a measured bound rather than on "too noisy to tell". With a
+clean VM the spread fell from 6.4 s (Phase 1, off) to 1.7 s, which is what
+made the bound tight enough to state.
 
 ## Verdict: THICK ENOUGH
 
@@ -222,7 +253,8 @@ reasons traces alone are not enough. A killed process loses its buffered
 spans, an SDK retries inside one span, and an infrastructure restart that
 produces no failed request leaves no trace at all. Each is something
 metrics, logs or profiles should catch, which is what Phase 2 is for. Seven
-criteria: five pass (one of them noise-limited), one partial, one fail.
+criteria: five pass (one of them noise-limited), one partial, one fail. (After
+Phase 2 and the clean-VM re-measurement: six pass, one fail; see below.)
 
 Real problems the traces exposed:
 
@@ -315,3 +347,28 @@ What Phase 2 did not fix:
   the reset case took 14.74 s before the app-level retry, against 25.51 s
   in Phase 1.
 - Traces can still be read before every exporter has flushed.
+
+## Follow-up before merging (2026-12-08)
+
+Three open items from above were closed on a clean VM: the other project's
+cluster stopped, 12.3 GiB available
+([evidence/phase3/vm-state.txt](docs/observability/evidence/phase3/vm-state.txt)).
+
+- **Criterion 6, root cause.** The native vs container gap is the M4's SME2
+  matrix unit. Natively, MediaPipe's XNNPACK uses it through KleidiAI
+  kernels. Docker Desktop's Linux kernel is built without SVE/SME, so the
+  container falls back to NEON. Hiding SME from a native process reproduces
+  the container's speed: 51.1–51.5 vs 49.8–50.5 ms per frame, 5 runs each.
+  Details, profiles and what production machines would see:
+  [container-gap.md](docs/observability/container-gap.md#root-cause-sme2).
+- **Criterion 7, measured.** No measurable tracing overhead: −1.19%, 95%
+  interval −0.277 to +0.238 s, p = 0.52, 20 jobs per side (section 7 above).
+- **"SDK retries hide inside one span" (problem 4).** The worker now
+  records botocore's attempts on the stage span (`rigforge.s3.attempts`,
+  `rigforge.s3.retries`, `rigforge.s3.max_attempt`) and adds an
+  `s3.attempt_failed` event per failed attempt
+  ([docs/conventions.md](docs/conventions.md)). Covered by a test against a
+  local S3 stand-in that answers 503; not yet seen in a fault run.
+
+Verdict after the follow-up: six of seven criteria pass. Criterion 3 still
+fails as written, for the reason given under it.

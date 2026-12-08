@@ -1,0 +1,31 @@
+# VM state at start of round-3 window, 2026-12-08T06:41:22Z
+## docker version
+engine 29.10.1
+## docker info
+cpus 10 mem 14636032000
+## running containers
+rigforge-postgres-1	Up 2 hours (healthy)
+rigforge-redis-1	Up 2 hours (healthy)
+rigforge-minio-1	Up 2 hours (healthy)
+supabase_db_Resolve	Up 3 hours (healthy)
+supabase_rest_Resolve	Up 3 hours
+supabase_inbucket_Resolve	Up 3 hours (healthy)
+supabase_auth_Resolve	Up 3 hours (healthy)
+supabase_kong_Resolve	Up 3 hours (healthy)
+splatbox-web-1	Up 3 hours
+splatbox-api-1	Up 3 hours
+splatbox-worker-1	Up 3 hours
+splatbox-redis-1	Up 3 hours (healthy)
+## free -m (VM)
+               total        used        free      shared  buff/cache   available
+Mem:           13958        1375        8954           6        3868       12582
+Swap:           1023         442         581
+## loadavg
+3.11 12.92 14.69 1/610 90036
+## host
+Apple M4
+ 1:41  up 1 day, 11:05, 1 user, load averages: 6.46 9.88 11.80
+# VM state at end of round-3 window, 2026-12-08T07:03:27Z
+               total        used        free      shared  buff/cache   available
+Mem:           13958        3652        1664          14        8889       10305
+Swap:           1023         425         598
