@@ -1,0 +1,832 @@
+{
+  "mode": "cpulimit",
+  "version": "76e1a4d",
+  "image": "rigforge-worker",
+  "runs": 5,
+  "limits": [
+    "none",
+    "1",
+    "1.5",
+    "2",
+    "3"
+  ],
+  "summary": {
+    "none": {
+      "total_s": 9.144,
+      "extracting_s": 8.763,
+      "cpu_s": 13.185,
+      "throttled_periods": 0,
+      "throttled_s": 0.0,
+      "extracting_range_s": [
+        8.603,
+        9.027
+      ]
+    },
+    "1": {
+      "total_s": 12.292,
+      "extracting_s": 9.738,
+      "cpu_s": 12.774,
+      "throttled_periods": 121,
+      "throttled_s": 11.829,
+      "extracting_range_s": [
+        9.363,
+        9.882
+      ]
+    },
+    "1.5": {
+      "total_s": 10.51,
+      "extracting_s": 8.891,
+      "cpu_s": 12.56,
+      "throttled_periods": 20,
+      "throttled_s": 6.315,
+      "extracting_range_s": [
+        8.727,
+        9.016
+      ]
+    },
+    "2": {
+      "total_s": 9.927,
+      "extracting_s": 8.92,
+      "cpu_s": 12.385,
+      "throttled_periods": 13,
+      "throttled_s": 3.474,
+      "extracting_range_s": [
+        8.654,
+        8.984
+      ]
+    },
+    "3": {
+      "total_s": 9.461,
+      "extracting_s": 8.787,
+      "cpu_s": 12.505,
+      "throttled_periods": 9,
+      "throttled_s": 2.154,
+      "extracting_range_s": [
+        8.644,
+        9.12
+      ]
+    }
+  },
+  "results": {
+    "none": [
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.487,
+          "extracting": 8.603,
+          "writing": 0.014
+        },
+        "total_seconds": 9.104,
+        "trace_id": "e095e858b43020b06d873c5f35bdfd90",
+        "cpu_stat": {
+          "usage_usec": 13378770,
+          "user_usec": 12078607,
+          "system_usec": 1300163,
+          "nice_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.383,
+          "extracting": 9.027,
+          "writing": 0.013
+        },
+        "total_seconds": 9.423,
+        "trace_id": "2efdba107aa70b8714f6b2f67e7f75d3",
+        "cpu_stat": {
+          "usage_usec": 13483547,
+          "user_usec": 12470889,
+          "system_usec": 1012658,
+          "nice_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.368,
+          "extracting": 8.763,
+          "writing": 0.012
+        },
+        "total_seconds": 9.144,
+        "trace_id": "99560adfba0b7a690ccef6bf5aa41f6b",
+        "cpu_stat": {
+          "usage_usec": 13057444,
+          "user_usec": 12221832,
+          "system_usec": 835612,
+          "nice_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.377,
+          "extracting": 8.896,
+          "writing": 0.015
+        },
+        "total_seconds": 9.287,
+        "trace_id": "21c692abf601c0d13f45c08a9755480a",
+        "cpu_stat": {
+          "usage_usec": 13184862,
+          "user_usec": 12340327,
+          "system_usec": 844535,
+          "nice_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.383,
+          "extracting": 8.673,
+          "writing": 0.013
+        },
+        "total_seconds": 9.07,
+        "trace_id": "f605cc87f022253d5feca6551019ca09",
+        "cpu_stat": {
+          "usage_usec": 12933500,
+          "user_usec": 12011332,
+          "system_usec": 922167,
+          "nice_usec": 0,
+          "nr_periods": 0,
+          "nr_throttled": 0,
+          "throttled_usec": 0,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      }
+    ],
+    "1": [
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 2.505,
+          "extracting": 9.363,
+          "writing": 0.014
+        },
+        "total_seconds": 11.882,
+        "trace_id": "f8120f5e4070bdc9f09ac24850845841",
+        "cpu_stat": {
+          "usage_usec": 12240629,
+          "user_usec": 11284283,
+          "system_usec": 956345,
+          "nice_usec": 0,
+          "nr_periods": 124,
+          "nr_throttled": 117,
+          "throttled_usec": 8883161,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 2.902,
+          "extracting": 9.882,
+          "writing": 0.013
+        },
+        "total_seconds": 12.798,
+        "trace_id": "2fe6e87b71ae1c6d07710a704b1d55f0",
+        "cpu_stat": {
+          "usage_usec": 13409975,
+          "user_usec": 12294306,
+          "system_usec": 1115668,
+          "nice_usec": 0,
+          "nr_periods": 136,
+          "nr_throttled": 128,
+          "throttled_usec": 13433041,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 2.616,
+          "extracting": 9.738,
+          "writing": 0.018
+        },
+        "total_seconds": 12.372,
+        "trace_id": "08a2110a0ca7e0bd0ada2302584269fd",
+        "cpu_stat": {
+          "usage_usec": 12838959,
+          "user_usec": 11853893,
+          "system_usec": 985065,
+          "nice_usec": 0,
+          "nr_periods": 130,
+          "nr_throttled": 125,
+          "throttled_usec": 11865957,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 2.499,
+          "extracting": 9.776,
+          "writing": 0.017
+        },
+        "total_seconds": 12.292,
+        "trace_id": "3c5210e33fac76172fa501182e4da8bf",
+        "cpu_stat": {
+          "usage_usec": 12773685,
+          "user_usec": 11703675,
+          "system_usec": 1070010,
+          "nice_usec": 0,
+          "nr_periods": 129,
+          "nr_throttled": 121,
+          "throttled_usec": 11829068,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 2.399,
+          "extracting": 9.417,
+          "writing": 0.014
+        },
+        "total_seconds": 11.829,
+        "trace_id": "d7971f9f76045c491324741d147d10ea",
+        "cpu_stat": {
+          "usage_usec": 12250114,
+          "user_usec": 11366323,
+          "system_usec": 883791,
+          "nice_usec": 0,
+          "nr_periods": 124,
+          "nr_throttled": 116,
+          "throttled_usec": 11410622,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      }
+    ],
+    "1.5": [
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.377,
+          "extracting": 8.784,
+          "writing": 0.015
+        },
+        "total_seconds": 10.177,
+        "trace_id": "b92667215348a29d6b0510c227f632cd",
+        "cpu_stat": {
+          "usage_usec": 12207373,
+          "user_usec": 11290213,
+          "system_usec": 917160,
+          "nice_usec": 0,
+          "nr_periods": 108,
+          "nr_throttled": 19,
+          "throttled_usec": 5706335,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.632,
+          "extracting": 8.998,
+          "writing": 0.017
+        },
+        "total_seconds": 10.648,
+        "trace_id": "30d10a514041967b91b4001ee7f6e506",
+        "cpu_stat": {
+          "usage_usec": 12798880,
+          "user_usec": 11767409,
+          "system_usec": 1031470,
+          "nice_usec": 0,
+          "nr_periods": 111,
+          "nr_throttled": 20,
+          "throttled_usec": 6589111,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.859,
+          "extracting": 9.016,
+          "writing": 0.013
+        },
+        "total_seconds": 10.888,
+        "trace_id": "2d73bacbcdd2d91f16d37d384cc17b66",
+        "cpu_stat": {
+          "usage_usec": 13165981,
+          "user_usec": 12030965,
+          "system_usec": 1135015,
+          "nice_usec": 0,
+          "nr_periods": 115,
+          "nr_throttled": 21,
+          "throttled_usec": 6577998,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.521,
+          "extracting": 8.727,
+          "writing": 0.013
+        },
+        "total_seconds": 10.261,
+        "trace_id": "31bfd2b24c5892a4c0d3a2b918ce52d0",
+        "cpu_stat": {
+          "usage_usec": 12316978,
+          "user_usec": 11424851,
+          "system_usec": 892127,
+          "nice_usec": 0,
+          "nr_periods": 108,
+          "nr_throttled": 20,
+          "throttled_usec": 6315430,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.603,
+          "extracting": 8.891,
+          "writing": 0.015
+        },
+        "total_seconds": 10.51,
+        "trace_id": "5c2f46810931df57c946a583c074135c",
+        "cpu_stat": {
+          "usage_usec": 12560441,
+          "user_usec": 11655744,
+          "system_usec": 904696,
+          "nice_usec": 0,
+          "nr_periods": 110,
+          "nr_throttled": 20,
+          "throttled_usec": 6046940,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      }
+    ],
+    "2": [
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.264,
+          "extracting": 8.948,
+          "writing": 0.014
+        },
+        "total_seconds": 10.226,
+        "trace_id": "97c855952cea86b7a805d052d9d40611",
+        "cpu_stat": {
+          "usage_usec": 12991695,
+          "user_usec": 11604857,
+          "system_usec": 1386838,
+          "nice_usec": 0,
+          "nr_periods": 108,
+          "nr_throttled": 15,
+          "throttled_usec": 3866388,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.088,
+          "extracting": 8.92,
+          "writing": 0.012
+        },
+        "total_seconds": 10.02,
+        "trace_id": "59fb873f457806abac2accff89cfd9c1",
+        "cpu_stat": {
+          "usage_usec": 12512288,
+          "user_usec": 11597173,
+          "system_usec": 915115,
+          "nice_usec": 0,
+          "nr_periods": 105,
+          "nr_throttled": 14,
+          "throttled_usec": 3473740,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.923,
+          "extracting": 8.984,
+          "writing": 0.02
+        },
+        "total_seconds": 9.927,
+        "trace_id": "ecc86db072b961656fbe62f6e1ccecc2",
+        "cpu_stat": {
+          "usage_usec": 12385256,
+          "user_usec": 11548237,
+          "system_usec": 837018,
+          "nice_usec": 0,
+          "nr_periods": 105,
+          "nr_throttled": 13,
+          "throttled_usec": 4582325,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.879,
+          "extracting": 8.654,
+          "writing": 0.016
+        },
+        "total_seconds": 9.549,
+        "trace_id": "d1b8e6633ce739db5e79bfcdbc2c929b",
+        "cpu_stat": {
+          "usage_usec": 11654940,
+          "user_usec": 10890930,
+          "system_usec": 764010,
+          "nice_usec": 0,
+          "nr_periods": 100,
+          "nr_throttled": 11,
+          "throttled_usec": 3220764,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.885,
+          "extracting": 8.662,
+          "writing": 0.014
+        },
+        "total_seconds": 9.562,
+        "trace_id": "b7eb44d4b8ea4acf1dbc1bbb6a18be27",
+        "cpu_stat": {
+          "usage_usec": 11956409,
+          "user_usec": 11037383,
+          "system_usec": 919026,
+          "nice_usec": 0,
+          "nr_periods": 101,
+          "nr_throttled": 12,
+          "throttled_usec": 3106912,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      }
+    ],
+    "3": [
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.704,
+          "extracting": 8.853,
+          "writing": 0.015
+        },
+        "total_seconds": 9.572,
+        "trace_id": "ca7ea8c610bfa1bbffa17c5a7a5c920a",
+        "cpu_stat": {
+          "usage_usec": 12798295,
+          "user_usec": 11823637,
+          "system_usec": 974657,
+          "nice_usec": 0,
+          "nr_periods": 101,
+          "nr_throttled": 9,
+          "throttled_usec": 2144936,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.66,
+          "extracting": 8.787,
+          "writing": 0.013
+        },
+        "total_seconds": 9.461,
+        "trace_id": "e91684318db77de61524b9971f6ddda0",
+        "cpu_stat": {
+          "usage_usec": 12505338,
+          "user_usec": 11607812,
+          "system_usec": 897526,
+          "nice_usec": 0,
+          "nr_periods": 99,
+          "nr_throttled": 8,
+          "throttled_usec": 2153759,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.622,
+          "extracting": 9.12,
+          "writing": 0.023
+        },
+        "total_seconds": 9.765,
+        "trace_id": "55504b0ffce457a0bc10a7d21861076d",
+        "cpu_stat": {
+          "usage_usec": 12905625,
+          "user_usec": 12026016,
+          "system_usec": 879609,
+          "nice_usec": 0,
+          "nr_periods": 104,
+          "nr_throttled": 10,
+          "throttled_usec": 2426548,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.556,
+          "extracting": 8.644,
+          "writing": 0.012
+        },
+        "total_seconds": 9.213,
+        "trace_id": "50e8ded65100494cade1d326dedc90be",
+        "cpu_stat": {
+          "usage_usec": 12060339,
+          "user_usec": 11218290,
+          "system_usec": 842048,
+          "nice_usec": 0,
+          "nr_periods": 98,
+          "nr_throttled": 7,
+          "throttled_usec": 2112251,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.61,
+          "extracting": 8.736,
+          "writing": 0.016
+        },
+        "total_seconds": 9.362,
+        "trace_id": "c3aa8438738aedccc3d9d3835e15e0f3",
+        "cpu_stat": {
+          "usage_usec": 12285171,
+          "user_usec": 11441044,
+          "system_usec": 844127,
+          "nice_usec": 0,
+          "nr_periods": 99,
+          "nr_throttled": 9,
+          "throttled_usec": 2329671,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      }
+    ]
+  }
+}
