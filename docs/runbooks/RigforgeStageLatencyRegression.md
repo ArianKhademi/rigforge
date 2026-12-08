@@ -34,7 +34,7 @@ any other stage is a smaller absolute change.
 
 | Stage | Seen cause | Where it shows |
 | --- | --- | --- |
-| download, upload_outputs | object storage latency or connection resets: botocore retries (up to 5) inside one call | the stage span's `rigforge.s3.retries` > 0 and its `s3.attempt_failed` events (status code or error type per attempt); TraceQL `{ span.rigforge.s3.retries > 0 }` |
+| download, upload_outputs | object storage latency or connection resets: botocore retries inside one call (up to 6 attempts: `max_attempts: 5` in the client config counts retries) | the stage span's `rigforge.s3.retries` > 0 and its `s3.attempt_failed` events (status code or error type per attempt); TraceQL `{ span.rigforge.s3.retries > 0 }` |
 | pose | CPU contention: another workload on the node; on a VM, vCPUs on slower cores | throttling dashboard, node CPU; a node whose kernel or CPU lacks SME runs inference about 3× slower than an M4 natively (docs/observability/container-gap.md) |
 | transcode | larger or higher-resolution uploads (scales with pixels) | `rigforge.video.width/height` on the span |
 | any | a new image | `service_version` label: compare before and after the rollout |

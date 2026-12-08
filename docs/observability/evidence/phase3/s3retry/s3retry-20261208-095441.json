@@ -1,0 +1,284 @@
+{
+  "mode": "s3retry",
+  "version": "0b66c09",
+  "toxicity": 0.8,
+  "results": [
+    {
+      "clip": "short_720",
+      "trace_id": "afcbd3bb1ca2a3cdfd02845dd332583f",
+      "job_id": "1917771f-15b3-446e-9473-3a8ec09b3eb5",
+      "asset_id": "72017825-133a-4581-8ba2-da024f01886a",
+      "status": "done",
+      "attempts": 2,
+      "error": null,
+      "upload_s": 0.030036417010705918,
+      "client_e2e_s": 29.007533958007116,
+      "server_e2e_s": 28.98195195198059,
+      "note": "S3 reset 80%",
+      "stages": {
+        "dequeue": 0.0153,
+        "download": 18.2739,
+        "enqueue": 0.0005,
+        "upload": 0.03,
+        "transcode": 0.2998,
+        "pose": 4.26,
+        "retarget": 0.0053,
+        "export": 0.0035,
+        "upload_outputs": 0.0212
+      },
+      "slowest_stage": "download",
+      "outcomes": [
+        "retry",
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 60,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "short_720",
+      "trace_id": "d831c5f356dfab7a204a45905c0d367d",
+      "job_id": "95bcee4a-eae5-4e4e-834f-26dfc2e02b0e",
+      "asset_id": "ce1f93fd-35f9-442a-9997-155af45d5ccf",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.02006245800293982,
+      "client_e2e_s": 6.9467955000000075,
+      "server_e2e_s": 6.926708936691284,
+      "note": "S3 reset 80%",
+      "stages": {
+        "enqueue": 0.0002,
+        "upload": 0.02,
+        "dequeue": 0.0018,
+        "download": 2.345,
+        "transcode": 0.255,
+        "pose": 4.2704,
+        "retarget": 0.0175,
+        "export": 0.0053,
+        "upload_outputs": 0.0247
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 51,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "short_720",
+      "trace_id": "e874fc452a549d0d6bc26f40bb770896",
+      "job_id": "f3ca9632-d13f-49cd-adc7-a69e359d483f",
+      "asset_id": "c136528a-1c47-406d-a60d-e0bebfa1d437",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.024278374999994412,
+      "client_e2e_s": 4.725551415991504,
+      "server_e2e_s": 4.701081991195679,
+      "note": "S3 reset 80%",
+      "stages": {
+        "enqueue": 0.0002,
+        "upload": 0.0242,
+        "dequeue": 0.0004,
+        "download": 0.003,
+        "transcode": 0.2363,
+        "pose": 4.4109,
+        "retarget": 0.0051,
+        "export": 0.0034,
+        "upload_outputs": 0.0166
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 48,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    }
+  ],
+  "storage_spans": {
+    "afcbd3bb1ca2a3cdfd02845dd332583f": [
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 17.3431,
+        "rigforge.s3.attempts": "6",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "6",
+        "rigforge.s3.retries": "5",
+        "events": [
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741636866773670,
+            "attrs": {
+              "rigforge.s3.attempt": "1",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741637038008129,
+            "attrs": {
+              "rigforge.s3.attempt": "2",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741637158526920,
+            "attrs": {
+              "rigforge.s3.attempt": "3",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741638607660588,
+            "attrs": {
+              "rigforge.s3.attempt": "4",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741642557401340,
+            "attrs": {
+              "rigforge.s3.attempt": "5",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741654154960970,
+            "attrs": {
+              "rigforge.s3.attempt": "6",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          }
+        ]
+      },
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 0.9308,
+        "rigforge.s3.attempts": "3",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "3",
+        "rigforge.s3.retries": "2",
+        "events": [
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741660270835000,
+            "attrs": {
+              "rigforge.s3.attempt": "1",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741660996475084,
+            "attrs": {
+              "rigforge.s3.attempt": "2",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          }
+        ]
+      },
+      {
+        "span": "upload outputs",
+        "service": "rigforge-worker",
+        "duration_s": 0.0212,
+        "rigforge.s3.attempts": "4",
+        "rigforge.s3.calls": "4",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      }
+    ],
+    "d831c5f356dfab7a204a45905c0d367d": [
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 2.345,
+        "rigforge.s3.attempts": "3",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "3",
+        "rigforge.s3.retries": "2",
+        "events": [
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741665816672545,
+            "attrs": {
+              "rigforge.s3.attempt": "1",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741666163511961,
+            "attrs": {
+              "rigforge.s3.attempt": "2",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          }
+        ]
+      },
+      {
+        "span": "upload outputs",
+        "service": "rigforge-worker",
+        "duration_s": 0.0247,
+        "rigforge.s3.attempts": "4",
+        "rigforge.s3.calls": "4",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      }
+    ],
+    "e874fc452a549d0d6bc26f40bb770896": [
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 0.003,
+        "rigforge.s3.attempts": "1",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      },
+      {
+        "span": "upload outputs",
+        "service": "rigforge-worker",
+        "duration_s": 0.0166,
+        "rigforge.s3.attempts": "4",
+        "rigforge.s3.calls": "4",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      }
+    ]
+  }
+}

@@ -1,13 +1,15 @@
 # Taking Rigforge to a public URL
 
-The repo deploys to a local kind cluster today. This is the path to a hosted
+The repo deploys to a local kind cluster today. This is the path to a public
 deployment at `https://rigforge.khademi.tech`, what it costs, and what is
 already prepared for it.
 
 ## The on-demand option: this Mac
 
-A hosted URL does not need a server in a data centre. `make hosted-up` creates
-a k3s VM on this machine (Lima, 4 CPU / 4 GB), deploys the `tunnel` overlay
+A public URL does not need a server in a data centre. What runs at that URL
+today is self-hosted: a single-node Kubernetes (k3s) cluster in a Lima VM on
+this Mac mini, not a cloud deployment. `make hosted-up` creates the VM
+(4 CPU / 4 GB), deploys the `tunnel` overlay
 (R2, GHCR images, one worker), rolls the app pods onto the images CI
 published last, and checks it; deploying a new version is therefore
 "push to `main`, wait for CI, `make hosted-up`"; Lima forwards the VM's ingress
@@ -16,7 +18,8 @@ run by `cloudflared` on the host publishes that as
 `https://rigforge.khademi.tech` with no open ports and no certificate to
 manage. `make hosted-down` stops the VM and the URL goes dark until the next
 `up`; the tunnel itself can stay up (cloudflared idles at about 30 MB) and
-Cloudflare answers with its own error page while the VM is off. The VM costs
+Cloudflare answers with its own error page while the VM is off, unless the
+maintenance page below is on. The VM costs
 nothing while off. Measured while up and idle (Activity Monitor's figure for
 the VM process, on an M4 Mac mini): 3.4 GB of memory and about a fifth of one
 core, nearly all of it k3s itself; inside the guest the stack uses 1.5 GB.
@@ -68,6 +71,23 @@ fixed in containerd 2.3.8, which k3s has not shipped yet,
 starts and the api is restarted by its probes. `up` installs the fixed profile,
 [`deploy/hosted/cri-containerd.apparmor.d`](../deploy/hosted/cri-containerd.apparmor.d),
 in the VM; the file says when it can go.
+
+### Maintenance page
+
+`scripts/maintenance.sh on "Wednesday 9 December 2026"` puts a static page
+("down for maintenance today, back by ...") on the public URL while the VM is
+off. cloudflared already sends the host name to `localhost:80`, so the page
+only has to answer there: no DNS or tunnel change, no VM. A small server
+([`deploy/hosted/maintenance/serve.py`](../deploy/hosted/maintenance/serve.py),
+the system Python) runs as a LaunchAgent and answers every request with 503,
+`Retry-After` and `Cache-Control: no-store`. Without sudo, macOS lets it bind
+port 80 only on the wildcard address, which Lima holds while the VM runs, so
+it keeps retrying the bind and answers the moment the VM lets go. Turn it on
+before `make hosted-down`; turn it off (`scripts/maintenance.sh off`) before
+`make hosted-up`, since Lima binds port 80 only when the VM starts. On
+2026-12-08 the public URL went from the app to the page within one probe
+interval (0.7 s) with no error in between
+([evidence](observability/evidence/phase3/hosted-down-20261208.txt)).
 
 The VPS path below is the always-on alternative.
 
@@ -164,7 +184,7 @@ kept here for reference and for debugging.
   limiting rules, one is free: match `http.request.method eq "POST" and
   http.request.uri.path eq "/api/uploads"`, 5 requests per 10 seconds per
   IP, block for 10 seconds), the api's size cap (`UPLOAD_MAX_SIZE`, set to
-  4 GiB in the hosted overlay instead of the 50 GiB default), and the VM
+  4 GiB in the `tunnel` overlay instead of the 50 GiB default), and the VM
   being up only while someone is showing the demo. The proper fix is a real
   identity provider: point `JWT_JWKS_URL`, `JWT_ISSUER` and `JWT_AUDIENCE`
   at it and delete the issuer Deployment.

@@ -27,7 +27,7 @@ cause that was eventually found. Raw numbers are in
   SME-hidden native run. [Root cause: SME2](#root-cause-sme2).
 - **Fix or limitation.** Nothing inside the container can enable an
   instruction set the kernel does not support. Linux VMs on this Mac with an
-  SVE/SME kernel do get SME: the hosted k3s VM (Lima, Ubuntu kernel) lists
+  SVE/SME kernel do get SME: the Lima VM (Ubuntu kernel) that runs the self-hosted single-node k3s cluster lists
   `sme2`. Production Linux servers available today do not have SME, so they
   would run the NEON (Arm) or AVX (x86) path. See
   [What other machines would see](#what-other-machines-would-see).
@@ -203,7 +203,7 @@ the image (not on the inference path).
 FP16, dot product, I8MM and BF16 but no `sme`, and its kernel config
 explains why: `# CONFIG_ARM64_SVE is not set`. Linux's SME support depends
 on SVE, so this kernel cannot hand SME to any process. Docker Desktop
-and the hosted Lima VM both run on Apple's Virtualization.framework. The
+and the Lima VM of the self-hosted k3s cluster both run on Apple's Virtualization.framework. The
 Lima VM's Ubuntu kernel has `CONFIG_ARM64_SVE=y` and `CONFIG_ARM64_SME=y`,
 and its `/proc/cpuinfo` lists `sme2`
 ([cpu-features.txt](evidence/container-gap/sme/cpu-features.txt)). So the
@@ -264,7 +264,7 @@ out (`worker/Dockerfile`). Switching is a quality decision that needs the
 retargeting evaluation, not a performance fix, so it was not made.
 
 Running the container on a kernel that enables SME is the real fix on this
-Mac. Lima's VM does, and so does the hosted k3s cluster that runs in it.
+Mac. Lima's VM does, and so does the self-hosted single-node k3s cluster that runs in it.
 For Docker Desktop that would need an SVE/SME kernel from Docker.
 
 ### What other machines would see
@@ -284,7 +284,7 @@ Not measured here, so stated as what the profiles imply, not as numbers:
   off the CPU entirely; whether it is faster for one person at 720p was not
   measured.
 - **Apple silicon, native or in a Linux VM with an SME kernel**: the fast
-  path measured above. The hosted cluster is such a VM. After the merge,
+  path measured above. The self-hosted k3s cluster runs in such a VM on this Mac. After the merge,
   the fastest `extract pose` span there was 3.968 s for the sample clip,
   against 8.4–8.6 s on Docker Desktop's NEON path. That is a time the NEON
   path cannot reach on these cores, so the SME kernels are in use there. The

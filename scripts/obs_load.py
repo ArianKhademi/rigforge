@@ -7,6 +7,9 @@ written, with the trace ids, to tmp/obs/<mode>-<timestamp>.json.
     scripts/obs_load.py faults     corrupt and truncated video, worker killed
                                    mid-job, object-storage latency and errors
                                    (toxiproxy), Redis restart during processing
+    scripts/obs_load.py s3retry    object storage resetting some connections:
+                                   botocore's retries on the stage spans
+                                   (--runs jobs, --toxicity share reset)
     scripts/obs_load.py compare    the sample clip natively and in the worker
                                    container, 5 runs each, per-stage times
     scripts/obs_load.py overhead   median end-to-end with OTEL off vs on
@@ -337,6 +340,12 @@ def fetch_trace(trace_id: str) -> list[dict]:
                     "parent": b64_to_hex(s["parentSpanId"]) if s.get("parentSpanId") else "",
                     "start": int(s["startTimeUnixNano"]), "end": int(s["endTimeUnixNano"]),
                     "attrs": attrs, "status": s.get("status", {}).get("code", ""),
+                    "events": [
+                        {"name": e.get("name", ""), "time": int(e.get("timeUnixNano", 0)),
+                         "attrs": {a["key"]: next(iter(a["value"].values()), None)
+                                   for a in e.get("attributes", [])}}
+                        for e in s.get("events", [])
+                    ],
                 })  # fmt: skip
     return spans
 
@@ -979,20 +988,86 @@ def median_difference_test(
             "rounds": rounds}  # fmt: skip
 
 
+def mode_s3retry(args) -> dict:
+    """Object storage that resets some connections: botocore's own retries
+    inside one storage call, recorded on the stage span (rigforge.s3.*
+    attributes, s3.attempt_failed events), not the job-level retry of c2."""
+    clips = {c.name: c for c in make_clips()}
+    api = Api("obs-s3retry")
+    clear_toxics()
+    # Each new connection through the proxy is reset with this probability;
+    # botocore opens a new one for the next attempt, which rolls again.
+    toxicity = args.toxicity
+    log(f"s3retry: reset_peer on {toxicity:.0%} of object-storage connections")
+    body = json.dumps({"name": "flaky", "type": "reset_peer", "stream": "downstream",
+                       "toxicity": toxicity, "attributes": {"timeout": 0}}).encode()  # fmt: skip
+    req = urllib.request.Request(f"{TOXIPROXY}/proxies/minio/toxics", data=body, method="POST",
+                                 headers={"Content-Type": "application/json"})  # fmt: skip
+    urllib.request.urlopen(req, timeout=5).read()
+    try:
+        runs = [
+            submit(
+                api,
+                "short_720",
+                clips["short_720"].path,
+                note=f"S3 reset {toxicity:.0%}",
+            )
+            for _ in range(args.runs)
+        ]
+    finally:
+        untoxic("flaky")
+    provider.force_flush()
+    storage_spans = {}
+    for run in runs:
+        spans = wait_trace(run, timeout=120)
+        analyse(run, spans)
+        rows = []
+        for sp in spans:
+            a = sp["attrs"]
+            if "rigforge.s3.attempts" not in a:
+                continue
+            rows.append({
+                "span": sp["name"], "service": sp["service"],
+                "duration_s": round((sp["end"] - sp["start"]) / 1e9, 4),
+                **{k: a[k] for k in sorted(a) if k.startswith("rigforge.s3.")},
+                "events": [e for e in sp["events"] if e["name"] == "s3.attempt_failed"],
+            })  # fmt: skip
+        storage_spans[run.trace_id] = rows
+        retried = [r for r in rows if int(r.get("rigforge.s3.retries", 0)) > 0]
+        log(f"  {run.trace_id} {run.status} job attempts={run.attempts} outcomes={run.outcomes} "
+            + "; ".join(f"{r['span']}: {r['rigforge.s3.attempts']} attempts / "
+                        f"{r['rigforge.s3.calls']} calls" for r in rows))  # fmt: skip
+        if not retried:
+            log("    (no storage retry on this job)")
+    for run in runs:
+        api.delete_asset(run.asset_id)
+    return {"mode": "s3retry", "version": git_version(), "toxicity": toxicity,
+            "results": runs, "storage_spans": storage_spans}  # fmt: skip
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
         "mode",
-        choices=["load", "faults", "compare", "overhead", "ab", "cpulimit", "all"],
+        choices=[
+            "load",
+            "faults",
+            "s3retry",
+            "compare",
+            "overhead",
+            "ab",
+            "cpulimit",
+            "all",
+        ],
         nargs="?",
         default="all",
     )
     parser.add_argument("--jobs", type=int, default=30)
     parser.add_argument("--concurrency", type=int, default=2)
     parser.add_argument(
-        "--runs", type=int, default=5, help="compare, ab: runs per side"
+        "--runs", type=int, default=5, help="compare, ab: runs per side; s3retry: jobs"
     )
     parser.add_argument(
         "--images",
@@ -1006,6 +1081,12 @@ def main() -> None:
     )
     parser.add_argument(
         "--blocks", type=int, default=2, help="overhead: off/on block pairs"
+    )
+    parser.add_argument(
+        "--toxicity",
+        type=float,
+        default=0.5,
+        help="s3retry: share of object-storage connections reset",
     )
     parser.add_argument(
         "--per-block", type=int, default=5, help="overhead: jobs per block"

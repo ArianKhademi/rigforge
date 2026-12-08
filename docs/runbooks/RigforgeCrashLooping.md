@@ -31,6 +31,6 @@ the limit.
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | `OOMKilled`, worker | a long or high-resolution clip during pose (limit 3 GiB) | raise the limit or cap upload size/duration |
-| Postgres crash-loops on the hosted VM | containerd's AppArmor profile blocks signals between the container's processes (fixed in af3f5c3) | `make hosted-up` reinstalls the fixed profile |
+| Postgres crash-loops on the self-hosted k3s cluster (Lima VM) | containerd's AppArmor profile blocks signals between the container's processes (fixed in af3f5c3) | `make hosted-up` reinstalls the fixed profile |
 | api exits `waiting for dependency` timeout | Postgres or Redis not ready within 60 s | fix the dependency first |
 | exit 1 right after an image change | bad release | `kubectl -n rigforge rollout undo deploy/<name>` |

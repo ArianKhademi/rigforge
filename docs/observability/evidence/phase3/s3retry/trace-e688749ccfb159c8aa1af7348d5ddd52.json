@@ -1,0 +1,856 @@
+[
+ {
+  "service": "rigforge-loadgen",
+  "name": "upload and process",
+  "span_id": "750558a639931fc0",
+  "parent": "",
+  "start": 1796741607823063000,
+  "end": 1796741614007167000,
+  "attrs": {
+   "rigforge.clip": "short_720"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-loadgen",
+  "name": "upload",
+  "span_id": "d5e2b75653521c4b",
+  "parent": "750558a639931fc0",
+  "start": 1796741607823090000,
+  "end": 1796741607882084000,
+  "attrs": {
+   "app.stage": "upload"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-loadgen",
+  "name": "PUT part",
+  "span_id": "12d76c4ec718eaf3",
+  "parent": "d5e2b75653521c4b",
+  "start": 1796741607853731000,
+  "end": 1796741607861351000,
+  "attrs": {
+   "aws.s3.part_number": "1",
+   "rigforge.bytes": "346599"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "POST /api/uploads",
+  "span_id": "f39ad8207445db86",
+  "parent": "d5e2b75653521c4b",
+  "start": 1796741607837769504,
+  "end": 1796741607848953045,
+  "attrs": {
+   "server.address": "rigforge-api",
+   "http.request.method": "POST",
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.17",
+   "network.peer.port": "51348",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.17",
+   "url.path": "/api/uploads",
+   "network.protocol.version": "1.1",
+   "http.route": "/api/uploads",
+   "pyroscope.profile.id": "f39ad8207445db86",
+   "http.response.body.size": "134",
+   "http.response.status_code": "201"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "POST /api/uploads/:id/parts",
+  "span_id": "781f422ca384ec97",
+  "parent": "d5e2b75653521c4b",
+  "start": 1796741607850657712,
+  "end": 1796741607851984004,
+  "attrs": {
+   "server.address": "rigforge-api",
+   "http.request.method": "POST",
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.17",
+   "network.peer.port": "51356",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.17",
+   "url.path": "/api/uploads/7b04c0c0-c431-4f6f-9d66-78c64c1e166f/parts",
+   "network.protocol.version": "1.1",
+   "http.route": "/api/uploads/:id/parts",
+   "pyroscope.profile.id": "781f422ca384ec97",
+   "http.response.body.size": "622",
+   "http.response.status_code": "200"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "PUT /api/uploads/:id/parts/:n",
+  "span_id": "38c62e6215109058",
+  "parent": "d5e2b75653521c4b",
+  "start": 1796741607861876546,
+  "end": 1796741607865310712,
+  "attrs": {
+   "server.address": "rigforge-api",
+   "http.request.method": "PUT",
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.17",
+   "network.peer.port": "51370",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.17",
+   "url.path": "/api/uploads/7b04c0c0-c431-4f6f-9d66-78c64c1e166f/parts/1",
+   "network.protocol.version": "1.1",
+   "http.route": "/api/uploads/:id/parts/:n",
+   "pyroscope.profile.id": "38c62e6215109058",
+   "http.response.body.size": "101",
+   "http.response.status_code": "200"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "POST /api/uploads/:id/complete",
+  "span_id": "26be53582e80c8a2",
+  "parent": "d5e2b75653521c4b",
+  "start": 1796741607866496629,
+  "end": 1796741607880662587,
+  "attrs": {
+   "server.address": "rigforge-api",
+   "http.request.method": "POST",
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.17",
+   "network.peer.port": "51384",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.17",
+   "url.path": "/api/uploads/7b04c0c0-c431-4f6f-9d66-78c64c1e166f/complete",
+   "network.protocol.version": "1.1",
+   "http.route": "/api/uploads/:id/complete",
+   "pyroscope.profile.id": "26be53582e80c8a2",
+   "http.response.body.size": "97",
+   "http.response.status_code": "201"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "s3 CreateMultipartUpload",
+  "span_id": "b1856132bf94d9bd",
+  "parent": "f39ad8207445db86",
+  "start": 1796741607839326504,
+  "end": 1796741607842666420,
+  "attrs": {
+   "rpc.system": "s3",
+   "rpc.method": "CreateMultipartUpload",
+   "aws.s3.key": "assets/c698229c-94ad-45ea-ad08-9a272d965b6a/source.mp4",
+   "app.stage": "upload"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres INSERT",
+  "span_id": "650c5e8686944cee",
+  "parent": "f39ad8207445db86",
+  "start": 1796741607846103129,
+  "end": 1796741607848761087,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\tINSERT INTO uploads (id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\t\t\tpart_count, object_key, s3_upload_id, status)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)\n\t\tRETURNING created_at, updated_at",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "a6e71d76fab25619",
+  "parent": "781f422ca384ec97",
+  "start": 1796741607850733212,
+  "end": 1796741607851550296,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "s3 PresignUploadPart",
+  "span_id": "5d59599dace3fe99",
+  "parent": "781f422ca384ec97",
+  "start": 1796741607851575712,
+  "end": 1796741607851893837,
+  "attrs": {
+   "rpc.system": "s3",
+   "rpc.method": "PresignUploadPart",
+   "aws.s3.key": "assets/c698229c-94ad-45ea-ad08-9a272d965b6a/source.mp4",
+   "app.stage": "upload",
+   "aws.s3.part_number": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "530b34645ae18b0f",
+  "parent": "38c62e6215109058",
+  "start": 1796741607861970212,
+  "end": 1796741607862185796,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres WITH",
+  "span_id": "830f6eb4c6c72ea6",
+  "parent": "38c62e6215109058",
+  "start": 1796741607862220921,
+  "end": 1796741607865234796,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\tWITH touched AS (\n\t\t\tUPDATE uploads SET updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'\n\t\t\tRETURNING id\n\t\t)\n\t\tINSERT INTO upload_parts (upload_id, part_number, etag)\n\t\tSELECT id, $2, $3 FROM touched\n\t\tON CONFLICT (upload_id, part_number) DO UPDATE SET\n\t\t\tetag = EXCLUDED.etag,\n\t\t\trecorded_at = CASE WHEN upload_parts.etag = EXCLUDED.etag\n\t\t\t\tTHEN upload_parts.recorded_at ELSE now() END\n\t\tRETURNING part_number, etag, recorded_at",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "0c34c6bbaec3071a",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607866560629,
+  "end": 1796741607866680462,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "301c5d6f330588bd",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607866729629,
+  "end": 1796741607867369420,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\tSELECT part_number, etag, recorded_at FROM upload_parts\n\t\tWHERE upload_id = $1 ORDER BY part_number",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "s3 CompleteMultipartUpload",
+  "span_id": "c767e3d845d5c6ed",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607867378379,
+  "end": 1796741607872474420,
+  "attrs": {
+   "rpc.system": "s3",
+   "rpc.method": "CompleteMultipartUpload",
+   "aws.s3.key": "assets/c698229c-94ad-45ea-ad08-9a272d965b6a/source.mp4",
+   "app.stage": "upload",
+   "rigforge.parts": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "s3 HeadObject",
+  "span_id": "96fa1427a63aa57c",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607872484504,
+  "end": 1796741607873338337,
+  "attrs": {
+   "rpc.system": "s3",
+   "rpc.method": "HeadObject",
+   "aws.s3.key": "assets/c698229c-94ad-45ea-ad08-9a272d965b6a/source.mp4",
+   "app.stage": "upload",
+   "rigforge.object.size": "346599"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres BEGIN",
+  "span_id": "e6dd506a30953620",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607873353171,
+  "end": 1796741607873461963,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "begin",
+   "db.response.returned_rows": "0"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres UPDATE",
+  "span_id": "d6cc51a5529caf32",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607873471296,
+  "end": 1796741607873731171,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\t\tUPDATE uploads SET status = 'completed', updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres INSERT",
+  "span_id": "0799016373465b02",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607873740129,
+  "end": 1796741607876943212,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\t\tINSERT INTO assets (id, user_id, name, source_key, source_size, content_type, status)\n\t\t\tVALUES ($1, $2, $3, $4, $5, $6, $7)\n\t\t\tRETURNING created_at, updated_at",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres INSERT",
+  "span_id": "5928c5c7717875f9",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607876952504,
+  "end": 1796741607878652254,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\tINSERT INTO jobs (id, asset_id, user_id, type, character_id, status, attempt, max_attempts)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n\t\tRETURNING created_at, updated_at",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres COMMIT",
+  "span_id": "0a40bc97f968b666",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607878659629,
+  "end": 1796741607878854420,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "commit",
+   "db.response.returned_rows": "0"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "jobs publish",
+  "span_id": "8a4007cfc1a1639e",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607878882171,
+  "end": 1796741607879839671,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.operation.type": "send",
+   "messaging.destination.name": "jobs",
+   "rigforge.job.id": "6d005be0-e5f8-4e19-8fea-88fbd95e6950",
+   "rigforge.job.attempt": "1",
+   "app.stage": "enqueue",
+   "messaging.message.id": "1796741607879-0"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres UPDATE",
+  "span_id": "a9deb3bcade849bc",
+  "parent": "26be53582e80c8a2",
+  "start": 1796741607879853379,
+  "end": 1796741607880586379,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "UPDATE jobs SET enqueued_at = now() WHERE id = $1 AND enqueued_at IS NULL",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "219380124d1df87d",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741607882294046,
+  "end": 1796741607883580254,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "3509716f36d851d9",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741607884134087,
+  "end": 1796741607884317045,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "91c4478a68910d75",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741607889871296,
+  "end": 1796741607889977421,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "dequeue",
+  "span_id": "5c5bd1d209f3c021",
+  "parent": "8a4007cfc1a1639e",
+  "start": 1796741607879000000,
+  "end": 1796741607880320296,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.destination.name": "jobs",
+   "messaging.message.id": "1796741607879-0",
+   "messaging.consumer.group.name": "workers",
+   "rigforge.job.id": "6d005be0-e5f8-4e19-8fea-88fbd95e6950",
+   "rigforge.job.attempt": "1",
+   "rigforge.job.reclaimed": false,
+   "rigforge.worker": "ca0720f77008-1",
+   "app.stage": "dequeue",
+   "messaging.operation.type": "receive",
+   "pyroscope.profile.id": "5c5bd1d209f3c021"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "download source",
+  "span_id": "6daac3c21d507816",
+  "parent": "2f195374805505ab",
+  "start": 1796741607890492379,
+  "end": 1796741608248917004,
+  "attrs": {
+   "app.stage": "download",
+   "rigforge.s3.calls": "1",
+   "rigforge.s3.attempts": "2",
+   "rigforge.s3.retries": "1",
+   "rigforge.s3.max_attempt": "2",
+   "rigforge.source.bytes": "346599"
+  },
+  "status": "",
+  "events": [
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796741607894739004,
+    "attrs": {
+     "rigforge.s3.attempt": "1",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   }
+  ]
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "transcode",
+  "span_id": "e2b7c8fe3d2ff7cc",
+  "parent": "2f195374805505ab",
+  "start": 1796741608249116087,
+  "end": 1796741608781094546,
+  "attrs": {
+   "app.stage": "transcode",
+   "rigforge.video.width": "720",
+   "rigforge.video.height": "720",
+   "rigforge.video.duration_s": 2.6026,
+   "rigforge.video.frames": "78",
+   "rigforge.video.bytes": "346599"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "process job",
+  "span_id": "2f195374805505ab",
+  "parent": "8a4007cfc1a1639e",
+  "start": 1796741607880663421,
+  "end": 1796741614006162549,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.destination.name": "jobs",
+   "messaging.message.id": "1796741607879-0",
+   "messaging.consumer.group.name": "workers",
+   "rigforge.job.id": "6d005be0-e5f8-4e19-8fea-88fbd95e6950",
+   "rigforge.job.attempt": "1",
+   "rigforge.job.reclaimed": false,
+   "rigforge.worker": "ca0720f77008-1",
+   "messaging.operation.type": "process",
+   "pyroscope.profile.id": "2f195374805505ab",
+   "rigforge.outcome": "success"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "extract pose",
+  "span_id": "f9de0d1a3a2f19d6",
+  "parent": "2f195374805505ab",
+  "start": 1796741608782050504,
+  "end": 1796741613947890882,
+  "attrs": {
+   "app.stage": "pose",
+   "rigforge.pose.frames": "78",
+   "rigforge.pose.detected_frames": "78",
+   "rigforge.pose.width": "720",
+   "rigforge.pose.height": "720"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "retarget",
+  "span_id": "89f9a595820f075d",
+  "parent": "2f195374805505ab",
+  "start": 1796741613954215007,
+  "end": 1796741613962087007,
+  "attrs": {
+   "app.stage": "retarget"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "export gltf",
+  "span_id": "a3deee9266b5e6fb",
+  "parent": "2f195374805505ab",
+  "start": 1796741613962238299,
+  "end": 1796741613966555465,
+  "attrs": {
+   "app.stage": "export",
+   "rigforge.glb.bytes": "579060"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "upload outputs",
+  "span_id": "d9749cc635f98ef5",
+  "parent": "2f195374805505ab",
+  "start": 1796741613966657632,
+  "end": 1796741614003176965,
+  "attrs": {
+   "app.stage": "upload_outputs",
+   "rigforge.s3.calls": "4",
+   "rigforge.s3.attempts": "4",
+   "rigforge.s3.retries": "0",
+   "rigforge.s3.max_attempt": "1",
+   "rigforge.outputs.bytes": "687266"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "success",
+  "span_id": "fd11bac155aceb04",
+  "parent": "2f195374805505ab",
+  "start": 1796741614005498382,
+  "end": 1796741614005993174,
+  "attrs": {
+   "app.stage": "settle",
+   "rigforge.outcome": "success"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "GET /api/jobs/:id/events",
+  "span_id": "159ae7e79bb1d367",
+  "parent": "750558a639931fc0",
+  "start": 1796741607882219796,
+  "end": 1796741614005954466,
+  "attrs": {
+   "server.address": "rigforge-api",
+   "http.request.method": "GET",
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.17",
+   "network.peer.port": "51386",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.17",
+   "url.path": "/api/jobs/6d005be0-e5f8-4e19-8fea-88fbd95e6950/events",
+   "network.protocol.version": "1.1",
+   "http.route": "/api/jobs/:id/events",
+   "pyroscope.profile.id": "159ae7e79bb1d367",
+   "http.response.body.size": "5938",
+   "http.response.status_code": "200"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "75709038aa3d4296",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741608728232213,
+  "end": 1796741608728890880,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "da77d98febb90f5f",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741608782005671,
+  "end": 1796741608782200087,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "2e9dedca20da68c1",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741609635005046,
+  "end": 1796741609635273921,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "4b2b8dd13df20305",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741610174606088,
+  "end": 1796741610174868713,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "ce212c91da05b3b1",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741610677121964,
+  "end": 1796741610677474630,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "97a5aa90a672153f",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741611176949214,
+  "end": 1796741611179436797,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "004d1e5ed9ae3282",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741611723162672,
+  "end": 1796741611723489380,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "99a0ddb1070d6f23",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741612239078589,
+  "end": 1796741612239342839,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "752d152b5e2730ce",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741612747470173,
+  "end": 1796741612747630465,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "3ed715afaa9b6776",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741612884993465,
+  "end": 1796741612885220340,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "e93d6b96e49921cc",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741613256306840,
+  "end": 1796741613256490298,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "a53752b6446a0e51",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741613954143090,
+  "end": 1796741613954326590,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "cf6af08dd23a5c6a",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741613967194674,
+  "end": 1796741613967387633,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "bec32e63d5fb8e66",
+  "parent": "159ae7e79bb1d367",
+  "start": 1796741614005476257,
+  "end": 1796741614005630965,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ }
+]

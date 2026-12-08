@@ -60,5 +60,5 @@ What it shows:
   clip. A limit of 2 would cost pose 1.8% and transcode 0.54 s, so it was
   not used.
 
-On the hosted VM (4 vCPUs) the node had 1,285m of CPU requested before
+On the self-hosted single-node k3s cluster (a Lima VM with 4 vCPUs) the node had 1,285m of CPU requested before
 the change. The worker's request going from 500m to 1 adds 500m.

@@ -10,7 +10,7 @@ telemetry follows this page; when it cannot, the exception is written here.
 | --- | --- | --- |
 | `service.name` | `rigforge-api`, `rigforge-worker`, `rigforge-worker-cli` (the `run` command), `rigforge-loadgen` (scripts/obs_load.py) | code |
 | `service.version` | git short sha of the build | `-X main.version` (api), `RIGFORGE_VERSION` (worker) |
-| `deployment.environment` | `local`, `kind`, `hosted` | `RIGFORGE_ENVIRONMENT`, default `development` |
+| `deployment.environment` | `local`, `kind`, `hosted` (the self-hosted single-node k3s cluster in a Lima VM, not a cloud) | `RIGFORGE_ENVIRONMENT`, default `development` |
 | `k8s.namespace.name` | `rigforge` | downward API, `K8S_NAMESPACE` |
 | `k8s.pod.name` | the pod name | downward API, `K8S_POD_NAME` |
 | `k8s.container.name` | `api`, `worker` | `K8S_CONTAINER_NAME` |
