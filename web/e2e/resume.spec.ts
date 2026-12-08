@@ -27,6 +27,8 @@ async function closedPort(): Promise<number> {
 }
 
 test("a dropped connection interrupts the upload and resume sends only the missing parts", async ({ page }) => {
+  // Two full uploads of a 380 MiB file plus processing; see the waits below.
+  test.setTimeout(420_000);
   const assertNoErrors = watchForErrors(page);
   const file = bigVideo(380);
   await signIn(page, "e2e-resume");
@@ -68,7 +70,10 @@ test("a dropped connection interrupts the upload and resume sends only the missi
   await shot(page, "resume-1-uploading");
 
   // The client retries each failing part with backoff, then stops and says so.
-  await expect(progress).toHaveAttribute("data-phase", "interrupted", { timeout: 60_000 });
+  // That is 15 failed attempts (3 parts x 5) after the 3 real parts. On a slow
+  // CI runner the real 64 MiB parts took 11-16 s each and some failed
+  // attempts about 3 s (run 48007687774's trace), which came to over 60 s.
+  await expect(progress).toHaveAttribute("data-phase", "interrupted", { timeout: 150_000 });
   await expect(progress.getByRole("alert")).toContainText("3 of 6 parts are safely uploaded");
   await expect(page.getByTestId("parts-done")).toHaveText("3 of 6 parts");
   expect([...delivered].sort()).toEqual([1, 2, 3]);
