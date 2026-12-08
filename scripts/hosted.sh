@@ -12,6 +12,17 @@
 # (docs/r2-setup.md). The public URL additionally needs cloudflared on this
 # machine with a route for the host name (docs/production.md); without it
 # everything still deploys and is checked from this machine.
+#
+# Environment (for "up"; both are remembered in tmp/hosted.env, so a later
+# plain "up" deploys the same thing instead of quietly reverting)
+#   RIGFORGE_IMAGE_TAG   image tag to run, e.g. sha-1a2b3c4 from a CI build
+#                        of a branch (default: latest, i.e. main)
+#   RIGFORGE_HOSTED_OBSERVABILITY
+#     none (default)  no telemetry
+#     full            the whole observability stack in the cluster
+#                     (deploy/observability); Grafana through port-forward
+#     agent           only a Collector in the cluster, sending to the stack
+#                     of `make obs-up` on this Mac (deploy/observability/agent)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -25,6 +36,7 @@ MEMORY_GB=4
 DISK_GB=40
 DOMAIN="rigforge.khademi.tech"
 OVERLAY="$ROOT/deploy/k8s/overlays/tunnel"
+SETTINGS="$ROOT/tmp/hosted.env"
 KUBECONFIG_FILE="$ROOT/tmp/kubeconfig-hosted"
 # The containerd AppArmor profile with the fix for Ubuntu 26.04 (see the file).
 APPARMOR_PROFILE="$ROOT/deploy/hosted/cri-containerd.apparmor.d"
@@ -123,7 +135,40 @@ up() {
 
   echo "==> 2/4 manifests"
   write_inputs
-  k apply -k "$OVERLAY"
+  # Settings from the environment win; otherwise the last deploy's.
+  local saved_tag="" saved_obs=""
+  if [ -f "$SETTINGS" ]; then
+    saved_tag="$(sed -n 's/^RIGFORGE_IMAGE_TAG=//p' "$SETTINGS")"
+    saved_obs="$(sed -n 's/^RIGFORGE_HOSTED_OBSERVABILITY=//p' "$SETTINGS")"
+  fi
+  local tag="${RIGFORGE_IMAGE_TAG:-${saved_tag:-latest}}"
+  local obs="${RIGFORGE_HOSTED_OBSERVABILITY:-${saved_obs:-none}}"
+  case "$obs" in
+  none | full | agent) ;;
+  *) echo "unknown RIGFORGE_HOSTED_OBSERVABILITY: $obs" >&2; exit 2 ;;
+  esac
+  mkdir -p "$(dirname "$SETTINGS")"
+  printf 'RIGFORGE_IMAGE_TAG=%s\nRIGFORGE_HOSTED_OBSERVABILITY=%s\n' "$tag" "$obs" >"$SETTINGS"
+  echo "images :$tag, observability: $obs"
+  local app="$OVERLAY"
+  case "$obs" in
+  full)
+    k apply -k "$ROOT/deploy/observability"
+    app="$ROOT/deploy/k8s/overlays/tunnel-observability"
+    ;;
+  agent)
+    k apply -k "$ROOT/deploy/observability/agent"
+    app="$ROOT/deploy/k8s/overlays/tunnel-observability"
+    ;;
+  esac
+  # The agent variant has no Pyroscope in the cluster; profiles go to the
+  # one on this Mac (Lima's fixed host address, see deploy/observability/agent).
+  kubectl kustomize "$app" |
+    sed -E "s#(ghcr.io/[a-z0-9-]+/rigforge-(api|issuer|worker|web)):latest#\1:$tag#" |
+    if [ "$obs" = agent ]; then
+      sed 's#http://pyroscope.observability.svc:4040#http://192.168.5.2:4040#'
+    else cat; fi |
+    k apply -f -
   # The manifests name the images by the moving tag "latest", so applying
   # them changes nothing once they are in place. Restarting the app
   # Deployments makes every "up" pull whatever CI has published since (the
@@ -135,6 +180,11 @@ up() {
   for workload in statefulset/postgres deployment/redis deployment/issuer deployment/api deployment/worker deployment/web; do
     k -n rigforge rollout status "$workload" --timeout=600s
   done
+  if k get namespace observability >/dev/null 2>&1; then
+    k -n observability get deployments -o name | while read -r workload; do
+      k -n observability rollout status "$workload" --timeout=600s
+    done
+  fi
 
   echo "==> 4/4 checks"
   for _ in $(seq 1 30); do

@@ -1,0 +1,49 @@
+# The whole observability stack inside a cluster, in the "observability"
+# namespace: the Collector, Tempo, Loki, Pyroscope, Prometheus (scraping the
+# Collector, the Redis exporter, kube-state-metrics and every kubelet's
+# cAdvisor), Alertmanager and Grafana.
+#
+# It reuses the configuration files of the docker-compose stack next to this
+# file; the Service names match the compose service names, so "tempo:4317",
+# "loki:3100" and the rest resolve the same way in both. Only Prometheus has
+# its own scrape config here (k8s/prometheus.yml): it discovers the kubelets
+# instead of scraping a cAdvisor container.
+#
+#   kubectl apply -k deploy/observability
+#   kubectl -n observability port-forward svc/grafana 3000
+#
+# Storage is emptyDir: a demo cluster's telemetry, lost when a pod moves.
+# See deploy/observability/agent for the variant that runs only a Collector
+# in the cluster and sends everything to a stack outside it.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: observability
+resources:
+  - k8s/common
+  - k8s/backends.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: rigforge-observability
+configMapGenerator:
+  - name: otel-collector-config
+    files: [config.yaml=collector/config.yaml]
+  - name: tempo-config
+    files: [tempo.yaml=tempo/tempo.yaml]
+  - name: loki-config
+    files: [loki.yaml=loki/loki.yaml]
+  - name: alertmanager-config
+    files: [alertmanager.yml=alertmanager/alertmanager.yml]
+  - name: prometheus-config
+    files: [prometheus.yml=k8s/prometheus.yml]
+  - name: prometheus-rules
+    files: [rigforge.yml=prometheus/rules/rigforge.yml]
+  - name: grafana-datasources
+    files: [datasources.yaml=grafana/provisioning/datasources/datasources.yaml]
+  - name: grafana-dashboard-provider
+    files: [rigforge.yaml=grafana/provisioning/dashboards/rigforge.yaml]
+  - name: grafana-dashboards
+    files:
+      - grafana/dashboards/overview.json
+      - grafana/dashboards/queue.json
+      - grafana/dashboards/job.json
+      - grafana/dashboards/kubernetes.json

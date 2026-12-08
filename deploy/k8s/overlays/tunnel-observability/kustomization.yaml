@@ -1,0 +1,11 @@
+# The hosted deployment (overlays/tunnel) with telemetry and profiling on.
+# scripts/hosted.sh applies this instead of overlays/tunnel when
+# RIGFORGE_HOSTED_OBSERVABILITY is "full" or "agent", together with the
+# matching stack from deploy/observability.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../tunnel
+components:
+  - ../../components/telemetry
+  - ../../components/profiling

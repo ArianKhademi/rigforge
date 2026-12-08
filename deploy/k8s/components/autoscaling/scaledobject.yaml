@@ -1,0 +1,41 @@
+# Scale the workers on the jobs stream.
+#
+# Two numbers describe the stream for the "workers" consumer group:
+#   pending  entries delivered to a worker and not yet acknowledged. A worker
+#            reads one job at a time, so this is the number of busy workers,
+#            at most the replica count, whatever the backlog.
+#   lag      entries no worker has read yet: the backlog.
+# Scaling on pending alone could never ask for more replicas than exist, so
+# the trigger targets lag (KEDA's redis-streams scaler, Redis 7+), one
+# waiting job per replica, and scales back once the stream is drained.
+# docs/observability/autoscaling.md has the burst measurements.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker
+spec:
+  scaleTargetRef:
+    name: worker
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  pollingInterval: 5
+  # A worker that just finished a long job should not be stopped at once
+  # if more work is likely; a minute of quiet is enough to scale down.
+  cooldownPeriod: 60
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 60
+          policies:
+            - type: Pods
+              value: 1
+              periodSeconds: 30
+  triggers:
+    - type: redis-streams
+      metadata:
+        address: redis.rigforge.svc:6379
+        stream: jobs
+        consumerGroup: workers
+        lagCount: "1"
+        activationLagCount: "0"

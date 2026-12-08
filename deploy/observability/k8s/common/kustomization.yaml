@@ -1,0 +1,15 @@
+# What every variant runs in the "observability" namespace: the Collector
+# (its config comes from the variant: ../../kustomization.yaml for the full
+# stack, ../../agent for forwarding to a stack elsewhere), kube-state-metrics
+# and the Redis exporter.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: observability
+resources:
+  - namespace.yaml
+  - collector.yaml
+  - kube-state-metrics.yaml
+  - redis-exporter.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: rigforge-observability
