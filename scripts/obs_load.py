@@ -12,6 +12,9 @@ written, with the trace ids, to tmp/obs/<mode>-<timestamp>.json.
     scripts/obs_load.py overhead   median end-to-end with OTEL off vs on
     scripts/obs_load.py ab         two worker images on the sample clip,
                                    alternating (--images before,after)
+    scripts/obs_load.py cpulimit   the sample clip in the worker image under
+                                   CPU limits (--cpus none,1,2,...), alternating,
+                                   with the container's CFS throttling counters
     scripts/obs_load.py all        all of the above, in that order
 
 The client is traced too (service.name rigforge-loadgen): each job's trace
@@ -685,19 +688,50 @@ def mode_faults(args) -> dict:
             "killed": killed, "redis_restarted_at": restarted.get("at")}  # fmt: skip
 
 
-def run_in_container(image: str, name: str, network: str, runtime: str) -> str:
+def worker_image() -> str:
+    """The image docker-compose builds for the worker service. (`config
+    --images worker` is not it: that also lists the service's dependencies,
+    redis first, and the order is not guaranteed.)"""
+    config = json.loads(
+        sh("docker", "compose", "--env-file", "/dev/null", "-f", str(ROOT / "docker-compose.yml"),
+           "config", "--format", "json")
+    )  # fmt: skip
+    # A service with only `build:` gets compose's default name, <project>-<service>.
+    return config["services"]["worker"].get("image") or f"{config['name']}-worker"
+
+
+def run_in_container(
+    image: str,
+    name: str,
+    network: str,
+    runtime: str,
+    docker_args: tuple[str, ...] = (),
+    cpu_stat: bool = False,
+) -> str:
     """`rigforge-worker run` on the sample clip in a fresh container of
-    `image`; returns its stdout (the JSON report)."""
+    `image`; returns its stdout (the JSON report). With cpu_stat, the
+    container's cgroup cpu.stat (CFS throttling counters) follows the report."""
     subprocess.run(["docker", "rm", "-f", name], capture_output=True, check=False)
+    command = ["run", "/tmp/power_jump.mp4", "--out", "/tmp/out"]
+    if cpu_stat:
+        script = "rigforge-worker run /tmp/power_jump.mp4 --out /tmp/out && echo CPU_STAT && cat /sys/fs/cgroup/cpu.stat"
+        command = ["--entrypoint", "sh", image, "-c", script]
+    else:
+        command = [image, *command]
     sh("docker", "create", "--name", name, "--network", network,
        "-e", "OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318",
        "-e", f"OTEL_RESOURCE_ATTRIBUTES=rigforge.runtime={runtime}",
-       image, "run", "/tmp/power_jump.mp4", "--out", "/tmp/out")  # fmt: skip
+       *docker_args, *command)  # fmt: skip
     sh("docker", "cp", str(SAMPLE), f"{name}:/tmp/power_jump.mp4")
     try:
-        return subprocess.run(
-            ["docker", "start", "-a", name], capture_output=True, text=True, check=True
-        ).stdout
+        proc = subprocess.run(
+            ["docker", "start", "-a", name], capture_output=True, text=True, check=False
+        )
+        if proc.returncode:
+            raise RuntimeError(
+                f"{name} exited {proc.returncode}: {proc.stderr[-2000:]}{proc.stdout[-500:]}"
+            )
+        return proc.stdout
     finally:
         subprocess.run(["docker", "rm", "-f", name], capture_output=True, check=False)
 
@@ -751,11 +785,59 @@ def mode_ab(args) -> dict:
             "change_pct": change, "results": results}  # fmt: skip
 
 
+def mode_cpulimit(args) -> dict:
+    """The sample clip in the worker image under each CPU limit in
+    args.cpus ("none" = unlimited), alternating, args.runs times each.
+    `docker --cpus` sets the same CFS quota a Kubernetes CPU limit does, so
+    this shows what a limit costs the pipeline before it goes into the
+    manifests, and how often the kernel throttled the container."""
+    image = worker_image()
+    limits = args.cpus.split(",")
+    results: dict[str, list[dict]] = {limit: [] for limit in limits}
+    for i in range(args.runs):
+        for limit in limits:
+            extra = () if limit == "none" else ("--cpus", limit)
+            stdout = run_in_container(image, f"rigforge-cpulimit-{i}", "rigforge_default", f"cpus={limit}",
+                                      extra, cpu_stat=True)  # fmt: skip
+            report, _, stat = stdout.partition("CPU_STAT")
+            result = json.loads(report[report.index("{") :])
+            result["cpu_stat"] = {
+                k: int(v)
+                for k, v in (line.split() for line in stat.strip().splitlines())
+            }
+            results[limit].append(result)
+            cs = result["cpu_stat"]
+            log(f"  cpus={limit:5s} run {i + 1}: total {result['total_seconds']:.2f}s "
+                f"extracting {result['timings']['extracting']:.2f}s cpu {cs['usage_usec'] / 1e6:.2f}s "
+                f"throttled {cs.get('nr_throttled', 0)}/{cs.get('nr_periods', 0)} periods, "
+                f"{cs.get('throttled_usec', 0) / 1e6:.2f}s")  # fmt: skip
+
+    def med(limit: str, get) -> float:
+        return round(statistics.median(get(r) for r in results[limit]), 3)
+
+    summary = {
+        limit: {
+            "total_s": med(limit, lambda r: r["total_seconds"]),
+            "extracting_s": med(limit, lambda r: r["timings"]["extracting"]),
+            "cpu_s": med(limit, lambda r: r["cpu_stat"]["usage_usec"] / 1e6),
+            "throttled_periods": med(limit, lambda r: r["cpu_stat"].get("nr_throttled", 0)),
+            "throttled_s": med(limit, lambda r: r["cpu_stat"].get("throttled_usec", 0) / 1e6),
+            "extracting_range_s": [min(r["timings"]["extracting"] for r in results[limit]),
+                                   max(r["timings"]["extracting"] for r in results[limit])],
+        }
+        for limit in limits
+    }  # fmt: skip
+    for limit, row in summary.items():
+        log(f"  cpus={limit}: median total {row['total_s']}s, extracting {row['extracting_s']}s "
+            f"(range {row['extracting_range_s']}), throttled {row['throttled_s']}s")  # fmt: skip
+    return {"mode": "cpulimit", "version": git_version(), "image": image, "runs": args.runs, "limits": limits,
+            "summary": summary, "results": results}  # fmt: skip
+
+
 def mode_compare(args) -> dict:
     """The sample clip through `rigforge-worker run`, natively and in the
     worker image, alternating, args.runs times each."""
-    image = sh("docker", "compose", "--env-file", "/dev/null", "-f", str(ROOT / "docker-compose.yml"),
-               "config", "--images", "worker").splitlines()[0]  # fmt: skip
+    image = worker_image()
     network = "rigforge_default"
     results: dict[str, list[dict]] = {"native": [], "container": []}
     for i in range(args.runs):
@@ -848,10 +930,53 @@ def mode_overhead(args) -> dict:
             api.delete_asset(run.asset_id)
     recreate(["api", "worker"], {"OTEL_SDK_DISABLED": "false"})
     off, on = statistics.median(samples["off"]), statistics.median(samples["on"])
+    test = median_difference_test(samples["off"], samples["on"])
+    log(f"  median off {off:.3f}s, on {on:.3f}s ({(on - off) / off * 100:+.2f}%); "
+        f"95% CI of the difference {test['ci95_s']}, permutation p={test['p_value']}")  # fmt: skip
     return {"mode": "overhead", "version": git_version(), "clip": clip.name,
+            "blocks": args.blocks, "per_block": args.per_block,
+            # Profiling is not part of OTEL_SDK_DISABLED; run with
+            # PYROSCOPE_SERVER_ADDRESS= to keep it off in both blocks.
+            "pyroscope": os.environ.get("PYROSCOPE_SERVER_ADDRESS", "compose default (on)"),
             "server_e2e_off": summary(samples["off"]), "server_e2e_on": summary(samples["on"]),
             "client_e2e_off": summary(client["off"]), "client_e2e_on": summary(client["on"]),
-            "overhead_pct_median": round((on - off) / off * 100, 2), "samples": samples}  # fmt: skip
+            "overhead_pct_median": round((on - off) / off * 100, 2), "noise_test": test,
+            "samples": samples}  # fmt: skip
+
+
+def median_difference_test(
+    off: list[float], on: list[float], rounds: int = 20_000
+) -> dict:
+    """Is the difference between two medians more than run-to-run noise?
+
+    Two answers, both from resampling the measured runs (no assumption that
+    the times are normally distributed):
+    - a 95% bootstrap interval for median(on) - median(off): if it contains
+      0, the data cannot tell the two apart;
+    - a two-sided permutation test: how often a random relabelling of the
+      runs into "on" and "off" gives a median difference at least as large as
+      the observed one. Seeded, so a rerun on the same samples gives the same
+      numbers.
+    """
+    import random
+
+    rng = random.Random(0)
+    observed = statistics.median(on) - statistics.median(off)
+    boot = sorted(
+        statistics.median(rng.choices(on, k=len(on)))
+        - statistics.median(rng.choices(off, k=len(off)))
+        for _ in range(rounds)
+    )
+    ci = [round(boot[int(0.025 * rounds)], 3), round(boot[int(0.975 * rounds) - 1], 3)]
+    pooled, extreme = off + on, 0
+    for _ in range(rounds):
+        rng.shuffle(pooled)
+        diff = statistics.median(pooled[len(off) :]) - statistics.median(
+            pooled[: len(off)]
+        )
+        extreme += abs(diff) >= abs(observed) - 1e-12
+    return {"median_diff_s": round(observed, 3), "ci95_s": ci, "p_value": round(extreme / rounds, 4),
+            "rounds": rounds}  # fmt: skip
 
 
 def main() -> None:
@@ -860,7 +985,7 @@ def main() -> None:
     )
     parser.add_argument(
         "mode",
-        choices=["load", "faults", "compare", "overhead", "ab", "all"],
+        choices=["load", "faults", "compare", "overhead", "ab", "cpulimit", "all"],
         nargs="?",
         default="all",
     )
@@ -873,6 +998,11 @@ def main() -> None:
         "--images",
         default="rigforge-worker:before,rigforge-worker",
         help="ab: two worker images, before,after",
+    )
+    parser.add_argument(
+        "--cpus",
+        default="none,1,1.5,2,4",
+        help="cpulimit: CPU limits to compare, 'none' = unlimited",
     )
     parser.add_argument(
         "--blocks", type=int, default=2, help="overhead: off/on block pairs"

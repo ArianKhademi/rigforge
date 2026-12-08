@@ -17,6 +17,11 @@ Prints one JSON object:
     threads         threads in the process during inference (native included)
     python_loop_s   a fixed pure-Python loop: interpreter speed on one core
     machine, cpus   platform.machine() and os.cpu_count()
+    backend_log     what MediaPipe and TensorFlow Lite print to stderr while
+                    the landmarker is created and runs its first frames (the
+                    delegate actually used, e.g. "XNNPACK delegate for CPU",
+                    and any GPU, Metal or OpenGL set-up)
+    versions        mediapipe, numpy and opencv versions and the wheel tag
 
 Frames are streamed, never held all at once (the project never loads a
 whole video into memory).
@@ -53,6 +58,48 @@ def thread_count() -> int:
     return max(len(out.strip().splitlines()) - 1, 0)
 
 
+class CaptureStderr:
+    """Collect what native code writes to file descriptor 2. MediaPipe's C++
+    side logs there directly, bypassing Python's sys.stderr."""
+
+    def __enter__(self):
+        import tempfile
+
+        sys.stderr.flush()
+        self._file = tempfile.TemporaryFile(mode="w+b")
+        self._saved = os.dup(2)
+        os.dup2(self._file.fileno(), 2)
+        return self
+
+    def __exit__(self, *_exc):
+        sys.stderr.flush()
+        os.dup2(self._saved, 2)
+        os.close(self._saved)
+        self._file.seek(0)
+        self.text = self._file.read().decode(errors="replace")
+        self._file.close()
+        return False
+
+
+def versions() -> dict:
+    from importlib import metadata
+
+    out = {}
+    for dist in ("mediapipe", "numpy", "opencv-contrib-python", "opencv-python"):
+        try:
+            d = metadata.distribution(dist)
+        except metadata.PackageNotFoundError:
+            continue
+        wheel = d.read_text("WHEEL") or ""
+        tags = [
+            line.split(":", 1)[1].strip()
+            for line in wheel.splitlines()
+            if line.startswith("Tag:")
+        ]
+        out[dist] = {"version": d.version, "tags": tags}
+    return out
+
+
 def python_loop() -> float:
     started = time.perf_counter()
     total = 0
@@ -85,6 +132,7 @@ def run_once(video: Path, model: Path) -> dict:
         running_mode=vision.RunningMode.VIDEO,
         num_poses=1,
     )
+    capture = CaptureStderr().__enter__()
     started = time.perf_counter()
     landmarker = vision.PoseLandmarker.create_from_options(options)
     load_s = time.perf_counter() - started
@@ -103,6 +151,12 @@ def run_once(video: Path, model: Path) -> dict:
             per_frame.append(time.perf_counter() - t)
             if index == 10:
                 threads = thread_count()
+            if index == 2:
+                # The delegate is set up by the first inference; stop
+                # capturing so the timed frames write to a real stderr.
+                capture.__exit__(None, None, None)
+    if capture._file and not capture._file.closed:
+        capture.__exit__(None, None, None)
     cpu_after = os.times()
     detect_s = sum(per_frame)
     cpu_s = (cpu_after.user - cpu_before.user) + (cpu_after.system - cpu_before.system)
@@ -116,6 +170,7 @@ def run_once(video: Path, model: Path) -> dict:
         "cpu_s": round(cpu_s, 3),
         "parallelism": round(cpu_s / detect_s, 2) if detect_s else None,
         "threads": threads,
+        "backend_log": [line for line in capture.text.splitlines() if line.strip()],
     }
 
 
@@ -145,6 +200,7 @@ def main() -> None:
                 "system": platform.system(),
                 "python": sys.version.split()[0],
                 "cpus": os.cpu_count(),
+                "versions": versions(),
                 "python_loop_s": round(python_loop(), 3),
                 "runs": runs,
             }
