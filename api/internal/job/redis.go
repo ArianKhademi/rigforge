@@ -7,6 +7,7 @@ import (
 	"github.com/redis/go-redis/v9"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/metric"
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/trace"
 
@@ -44,11 +45,19 @@ func (q *RedisQueue) Enqueue(ctx context.Context, j *store.Job) error {
 	id, err := q.Client.XAdd(ctx, &redis.XAddArgs{Stream: Stream, Values: values}).Result()
 	if err != nil {
 		telemetry.RecordError(span, err)
+		enqueued.Add(ctx, 1, metric.WithAttributes(attribute.String("result", "error")))
 		return err
 	}
 	span.SetAttributes(attribute.String("messaging.message.id", id))
+	enqueued.Add(ctx, 1, metric.WithAttributes(attribute.String("result", "ok")))
 	return nil
 }
+
+// enqueued counts XADDs to the jobs stream. A failed one is not lost: the
+// dispatcher retries rows that were never enqueued.
+var enqueued, _ = telemetry.Meter().Int64Counter("rigforge.jobs.enqueued",
+	metric.WithUnit("{job}"),
+	metric.WithDescription("Jobs added to the jobs stream by the api, by result (ok, error)"))
 
 // messageValues is the stream entry for a job. The message is deliberately
 // tiny: ids only. The worker reads everything else from the job row, so a

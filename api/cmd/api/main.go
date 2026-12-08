@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -27,7 +28,7 @@ import (
 var version = "dev"
 
 func main() {
-	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, nil)))
+	slog.SetDefault(slog.New(stdoutLogHandler()))
 	if err := run(); err != nil {
 		slog.Error("api exited", "err", err)
 		os.Exit(1)
@@ -44,8 +45,17 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 
-	// Tracing is optional: without an OTLP endpoint this installs nothing.
-	shutdownTracing, tracing, err := telemetry.Setup(ctx, "rigforge-api", version)
+	// Profiling, tracing and metrics are all optional: without a Pyroscope
+	// address or an OTLP endpoint they install nothing.
+	stopProfiling, profiling, err := telemetry.StartProfiling("rigforge-api", version)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = stopProfiling() }()
+	if profiling {
+		slog.Info("profiling enabled")
+	}
+	shutdownTracing, tracing, err := telemetry.Setup(ctx, "rigforge-api", version, profiling)
 	if err != nil {
 		return err
 	}
@@ -56,8 +66,10 @@ func run() error {
 	}()
 	var queryTracer pgx.QueryTracer
 	if tracing {
+		// Every log line also goes to the collector, with its trace context.
+		slog.SetDefault(slog.New(slog.NewMultiHandler(stdoutLogHandler(), telemetry.OTLPLogHandler())))
 		queryTracer = telemetry.PgxTracer{}
-		slog.Info("tracing enabled")
+		slog.Info("tracing and metrics enabled")
 	}
 
 	db, err := store.NewPostgres(ctx, cfg.DatabaseURL, queryTracer)
@@ -163,4 +175,14 @@ func waitFor(ctx context.Context, name string, timeout time.Duration, check func
 		case <-time.After(time.Second):
 		}
 	}
+}
+
+// stdoutLogHandler writes JSON to stdout: in the shared shape
+// (docs/conventions.md, with trace and span ids) if LOG_FORMAT=json,
+// otherwise slog's default JSON keys, as before.
+func stdoutLogHandler() slog.Handler {
+	if strings.EqualFold(os.Getenv("LOG_FORMAT"), "json") {
+		return telemetry.NewLogHandler(os.Stdout, "rigforge-api")
+	}
+	return slog.NewJSONHandler(os.Stdout, nil)
 }

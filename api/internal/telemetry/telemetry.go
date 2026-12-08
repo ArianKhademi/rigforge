@@ -1,6 +1,7 @@
-// Package telemetry sets up OpenTelemetry tracing for the api.
+// Package telemetry sets up OpenTelemetry tracing and metrics, Pyroscope
+// profiling and the conventions log format for the api.
 //
-// Tracing is off unless an OTLP endpoint is configured
+// Tracing and metrics are off unless an OTLP endpoint is configured
 // (OTEL_EXPORTER_OTLP_ENDPOINT or OTEL_EXPORTER_OTLP_TRACES_ENDPOINT) and
 // OTEL_SDK_DISABLED is not "true". When it is off nothing is installed: the
 // global tracer provider stays the no-op default, no propagator is set (so no
@@ -16,17 +17,28 @@ package telemetry
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"os"
 	"strings"
 
+	"go.opentelemetry.io/contrib/bridges/otelslog"
+	"go.opentelemetry.io/contrib/instrumentation/runtime"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp"
+	"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
+	"go.opentelemetry.io/otel/log/global"
+	"go.opentelemetry.io/otel/metric"
 	"go.opentelemetry.io/otel/propagation"
+	sdklog "go.opentelemetry.io/otel/sdk/log"
+	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/trace"
+
+	otelpyroscope "github.com/grafana/otel-profiling-go"
 )
 
 // ScopeName is the instrumentation scope of every span the api creates itself.
@@ -41,6 +53,10 @@ const (
 	StageUpload  = "upload"
 	StageEnqueue = "enqueue"
 )
+
+// Meter returns the api's meter. Instruments created from it before Setup
+// installs a provider start reporting once it does.
+func Meter() metric.Meter { return otel.Meter(ScopeName) }
 
 // Tracer returns the api's tracer. It reads the global provider on every
 // call, so it is the no-op tracer when tracing is off.
@@ -81,10 +97,14 @@ func Resource(ctx context.Context, service, version string) (*resource.Resource,
 	return resource.Merge(base, fromEnv)
 }
 
-// Setup installs the tracer provider and the W3C propagator if tracing is
-// enabled. The returned function flushes and stops it; it is a no-op when
-// tracing is off.
-func Setup(ctx context.Context, service, version string) (shutdown func(context.Context) error, enabled bool, err error) {
+// Setup installs the tracer, meter and logger providers and the W3C
+// propagator if
+// telemetry is enabled. The returned function flushes and stops them; it is
+// a no-op when telemetry is off.
+//
+// profiling says whether StartProfiling is running, in which case spans are
+// tagged with profile ids.
+func Setup(ctx context.Context, service, version string, profiling bool) (shutdown func(context.Context) error, enabled bool, err error) {
 	noop := func(context.Context) error { return nil }
 	if !Enabled() {
 		return noop, false, nil
@@ -103,12 +123,47 @@ func Setup(ctx context.Context, service, version string) (shutdown func(context.
 		sdktrace.WithBatcher(exporter),
 		sdktrace.WithResource(res),
 	)
-	otel.SetTracerProvider(provider)
+	var tp trace.TracerProvider = provider
+	if profiling {
+		tp = otelpyroscope.NewTracerProvider(provider)
+	}
+	otel.SetTracerProvider(tp)
 	otel.SetTextMapPropagator(propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, propagation.Baggage{}))
+
+	// OTEL_METRIC_EXPORT_INTERVAL (ms) overrides the reader's 60 s default.
+	metricExporter, err := otlpmetrichttp.New(ctx)
+	if err != nil {
+		return noop, false, errors.Join(err, provider.Shutdown(ctx))
+	}
+	meters := sdkmetric.NewMeterProvider(
+		sdkmetric.WithReader(sdkmetric.NewPeriodicReader(metricExporter)),
+		sdkmetric.WithResource(res),
+	)
+	otel.SetMeterProvider(meters)
+	// Go runtime: heap, GC, goroutines, CPU time.
+	if err := runtime.Start(runtime.WithMeterProvider(meters)); err != nil {
+		return noop, false, errors.Join(err, provider.Shutdown(ctx), meters.Shutdown(ctx))
+	}
+
+	// Logs: OTLPLogHandler sends slog records here, with the trace context
+	// of the ctx they were logged with.
+	logExporter, err := otlploghttp.New(ctx)
+	if err != nil {
+		return noop, false, errors.Join(err, provider.Shutdown(ctx), meters.Shutdown(ctx))
+	}
+	logs := sdklog.NewLoggerProvider(
+		sdklog.WithProcessor(sdklog.NewBatchProcessor(logExporter)),
+		sdklog.WithResource(res),
+	)
+	global.SetLoggerProvider(logs)
 	return func(ctx context.Context) error {
-		return errors.Join(provider.ForceFlush(ctx), provider.Shutdown(ctx))
+		return errors.Join(provider.ForceFlush(ctx), provider.Shutdown(ctx), meters.Shutdown(ctx), logs.Shutdown(ctx))
 	}, true, nil
 }
+
+// OTLPLogHandler is a slog handler that sends records to the global logger
+// provider Setup installs (a no-op one when telemetry is off).
+func OTLPLogHandler() slog.Handler { return otelslog.NewHandler(ScopeName) }
 
 // RecordError marks the span as failed with err. A nil err does nothing.
 func RecordError(span trace.Span, err error) {

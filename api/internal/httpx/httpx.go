@@ -55,7 +55,7 @@ func RequestLogger() gin.HandlerFunc {
 		if route == "" {
 			route = c.Request.URL.Path
 		}
-		slog.Info("request",
+		slog.InfoContext(c.Request.Context(), "request",
 			"method", c.Request.Method,
 			"route", route,
 			"status", c.Writer.Status(),

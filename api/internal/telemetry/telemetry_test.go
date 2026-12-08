@@ -31,13 +31,14 @@ func TestEnabled(t *testing.T) {
 func TestSetupDisabledInstallsNothing(t *testing.T) {
 	t.Setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "")
 	t.Setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "")
-	prevProvider, prevProp := otel.GetTracerProvider(), otel.GetTextMapPropagator()
-	shutdown, enabled, err := Setup(context.Background(), "rigforge-api", "test")
+	prevProvider, prevProp, prevMeters := otel.GetTracerProvider(), otel.GetTextMapPropagator(), otel.GetMeterProvider()
+	shutdown, enabled, err := Setup(context.Background(), "rigforge-api", "test", false)
 	if err != nil || enabled {
 		t.Fatalf("Setup = %v, %v", enabled, err)
 	}
-	if otel.GetTracerProvider() != prevProvider || otel.GetTextMapPropagator() != prevProp {
-		t.Fatal("Setup changed the globals with tracing off")
+	if otel.GetTracerProvider() != prevProvider || otel.GetTextMapPropagator() != prevProp ||
+		otel.GetMeterProvider() != prevMeters {
+		t.Fatal("Setup changed the globals with telemetry off")
 	}
 	if err := shutdown(context.Background()); err != nil {
 		t.Fatal(err)
