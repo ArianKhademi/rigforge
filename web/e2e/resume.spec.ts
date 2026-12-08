@@ -1,15 +1,30 @@
 import { expect, test, type Request } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { createServer } from "node:net";
 import { resolve } from "node:path";
 import { bigVideo, SCREENSHOT_DIR, shot, signIn, token, watchForErrors } from "./helpers";
 
 // Resumable uploads in the browser, with a real multi-part file (about 380 MiB,
 // six 64 MiB parts) and real requests to the bucket. The connection is "cut"
-// by aborting the PUTs for the second half of the parts.
+// for the second half of the parts by handing the browser presigned URLs that
+// point at a closed port, so their PUTs fail at once with a refused
+// connection. (Aborting them with page.route instead is slow: Playwright
+// reads each 64 MiB body before failing the request, seconds per attempt, and
+// with every retry that outlasted the test's timeout on CI.)
 
 const PARTS = 6;
 const partOf = (request: Request) => Number(new URL(request.url()).searchParams.get("partNumber"));
 const isPartPut = (request: Request) => request.method() === "PUT" && new URL(request.url()).searchParams.has("partNumber");
+const isPresign = (request: Request) => request.method() === "POST" && /\/api\/uploads\/[^/]+\/parts$/.test(new URL(request.url()).pathname);
+
+/** A local port with nothing listening on it. */
+async function closedPort(): Promise<number> {
+  const server = createServer();
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const { port } = server.address() as { port: number };
+  await new Promise<void>((done) => server.close(() => done()));
+  return port;
+}
 
 test("a dropped connection interrupts the upload and resume sends only the missing parts", async ({ page }) => {
   const assertNoErrors = watchForErrors(page);
@@ -22,12 +37,25 @@ test("a dropped connection interrupts the upload and resume sends only the missi
     if (isPartPut(request)) delivered.push(partOf(request));
   });
 
-  // Cut the connection for parts 4 to 6.
+  // Cut the connection for parts 4 to 6: while it is down, their presigned
+  // URLs lead to a closed port. The uploader asks for fresh URLs after a
+  // failed attempt and on resume, so it picks up the real ones once it is up.
   let connectionDown = true;
-  await page.route(
-    (url) => url.searchParams.has("partNumber"),
-    (route) => (connectionDown && partOf(route.request()) > 3 ? route.abort("connectionfailed") : route.continue()),
-  );
+  const deadEnd = `http://127.0.0.1:${await closedPort()}`;
+  await page.route("**/api/uploads/*/parts", async (route) => {
+    if (!isPresign(route.request())) return route.continue();
+    const response = await route.fetch();
+    const body = (await response.json()) as { urls: { partNumber: number; url: string }[] };
+    if (connectionDown) {
+      for (const part of body.urls) {
+        if (part.partNumber > 3) {
+          const real = new URL(part.url);
+          part.url = `${deadEnd}${real.pathname}${real.search}`;
+        }
+      }
+    }
+    await route.fulfill({ response, json: body });
+  });
 
   await page.goto("/upload");
   await page.getByTestId("video-file").setInputFiles(file);
