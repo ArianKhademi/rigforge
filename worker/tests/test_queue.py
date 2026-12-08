@@ -400,3 +400,48 @@ def test_heartbeats_keep_a_slow_job_from_being_stolen(rdb, redis_url, prefix):
             if proc is not None and proc.poll() is None:
                 proc.kill()
                 proc.wait()
+
+
+def test_stale_consumers_are_pruned_without_losing_their_jobs(rdb, prefix):
+    # Short thresholds so the test runs in well under a second. prune_interval_s
+    # is large so the prune below is the only one (next() would also run one).
+    h = Harness(
+        rdb, prefix, consumer="worker-live", stale_consumer_ms=200, visibility_timeout_ms=200, prune_interval_s=3600
+    )
+    h.submit("orphaned")
+    # A worker that took a job and then vanished (pod deleted mid-job), and one
+    # that left with nothing in hand (scale-down).
+    gone_busy = JobQueue(rdb, "worker-gone-busy", h.cfg)
+    assert gone_busy.r.xreadgroup(h.cfg.group, "worker-gone-busy", {h.cfg.stream: ">"}, count=1)
+    rdb.xreadgroup(h.cfg.group, "worker-gone-idle", {h.cfg.stream: ">"}, count=1)
+    # A worker that is alive: it polled a moment ago.
+    time.sleep(0.3)
+    rdb.xreadgroup(h.cfg.group, "worker-recent", {h.cfg.stream: ">"}, count=1)
+    [before] = rdb.xpending_range(h.cfg.stream, h.cfg.group, "-", "+", 10)
+
+    deleted = h.queue.prune_consumers()
+
+    assert sorted(deleted) == ["worker-gone-busy", "worker-gone-idle"]
+    names = {c["name"] for c in rdb.xinfo_consumers(h.cfg.stream, h.cfg.group)}
+    assert names == {"worker-live", "worker-recent"}
+    # The orphaned job was not dropped with its consumer: it moved to the live
+    # worker as overdue as it was, without counting as another delivery.
+    [after] = rdb.xpending_range(h.cfg.stream, h.cfg.group, "-", "+", 10)
+    assert after["message_id"] == before["message_id"]
+    assert after["consumer"] == "worker-live"
+    assert after["times_delivered"] == before["times_delivered"] == 1
+    assert after["time_since_delivered"] >= before["time_since_delivered"]
+
+    # And the normal reclaim path finishes it.
+    assert h.worker.run_once() is True
+    assert h.store.row("orphaned")["status"] == "done"
+    h.assert_queue_empty()
+
+
+def test_live_worker_runs_the_prune_on_its_own(rdb, prefix):
+    h = Harness(rdb, prefix, consumer="worker-live", stale_consumer_ms=100, prune_interval_s=0)
+    rdb.xreadgroup(h.cfg.group, "worker-gone", {h.cfg.stream: ">"}, count=1)
+    time.sleep(0.2)
+    assert h.worker.run_once() is False  # nothing to do, but the poll prunes
+    names = {c["name"] for c in rdb.xinfo_consumers(h.cfg.stream, h.cfg.group)}
+    assert names == {"worker-live"}

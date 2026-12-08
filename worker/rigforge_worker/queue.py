@@ -26,6 +26,13 @@ Life of a message
                             than the visibility timeout another worker takes it
                             over with XAUTOCLAIM
 
+Consumers
+    Every worker process is a consumer in the group, named after its pod (or
+    host and pid). Redis never forgets a consumer on its own, so each pod
+    restart or scale-down leaves one behind. Workers prune consumers that have
+    been silent for stale_consumer_ms (prune_consumers), after moving any
+    pending entries they still own to a live worker.
+
 Delivery is at-least-once: a job can run twice (a worker finishing just as its
 message is reclaimed), never zero times. The pipeline is idempotent per job id,
 so a duplicate run only overwrites the same output files.
@@ -63,6 +70,13 @@ class QueueConfig:
     # workers before they can report a failure (e.g. out-of-memory). It is
     # dead-lettered instead of being reclaimed forever.
     max_deliveries: int = 5
+    # A consumer that has not touched the group for this long belongs to a
+    # worker that is gone: a live one polls every block_ms and heartbeats
+    # every few seconds while working. Far above visibility_timeout_ms, so a
+    # crashed worker's job is reclaimed the normal way long before this.
+    stale_consumer_ms: int = 3_600_000
+    # How often a worker looks for stale consumers.
+    prune_interval_s: float = 300.0
 
 
 @dataclass(frozen=True)
@@ -113,6 +127,7 @@ class JobQueue:
         self.consumer = consumer
         self.cfg = config or QueueConfig()
         self._promote = self.r.register_script(_PROMOTE_LUA)
+        self._next_prune = 0.0
 
     # ---- setup and producing ----
 
@@ -139,6 +154,9 @@ class JobQueue:
         """Return the next job for this consumer, or None if nothing arrived
         within block_ms."""
         self.promote_due()
+        if time.monotonic() >= self._next_prune:
+            self._next_prune = time.monotonic() + self.cfg.prune_interval_s
+            self.prune_consumers()
         # Abandoned work first: it has already waited a full visibility timeout.
         reclaimed = self._reclaim()
         if reclaimed is not None:
@@ -185,6 +203,46 @@ class JobQueue:
             self.dead_letter(msg, f"abandoned by {deliveries - 1} workers without a result (crash loop)")
             return None
         return msg
+
+    def prune_consumers(self) -> list[str]:
+        """Delete consumers that have been idle longer than stale_consumer_ms.
+
+        XGROUP DELCONSUMER drops the consumer's pending entries with it, which
+        would lose those jobs. So its pending entries are first moved to this
+        consumer with XCLAIM, keeping their idle time (IDLE) and delivery count
+        (JUSTID does not increment it): they stay exactly as overdue as they
+        were, and the normal reclaim path (XAUTOCLAIM in _reclaim) picks them
+        up, on this worker or another. A consumer is only deleted once it owns
+        nothing. Returns the names of the deleted consumers.
+        """
+        deleted = []
+        for info in self.r.xinfo_consumers(self.cfg.stream, self.cfg.group):
+            name = info["name"]
+            if name == self.consumer or int(info["idle"]) < self.cfg.stale_consumer_ms:
+                continue
+            if int(info["pending"]):
+                entries = self.r.xpending_range(
+                    self.cfg.stream, self.cfg.group, "-", "+", int(info["pending"]), consumername=name
+                )
+                for entry in entries:
+                    # One XCLAIM per entry, so each keeps its own idle time.
+                    # min_idle_time guards against the entry having been
+                    # touched (claimed or heartbeated) since it was listed.
+                    self.r.xclaim(
+                        self.cfg.stream,
+                        self.cfg.group,
+                        self.consumer,
+                        min_idle_time=entry["time_since_delivered"],
+                        message_ids=[entry["message_id"]],
+                        idle=entry["time_since_delivered"],
+                        justid=True,
+                    )
+                still_pending = self.r.xpending_range(self.cfg.stream, self.cfg.group, "-", "+", 1, consumername=name)
+                if still_pending:
+                    continue  # it came back to life, or a claim lost a race; try next time
+            self.r.xgroup_delconsumer(self.cfg.stream, self.cfg.group, name)
+            deleted.append(name)
+        return deleted
 
     def _message(self, entry_id: str, fields: dict[str, str], reclaimed: bool) -> Message:
         return Message(
