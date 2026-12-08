@@ -260,3 +260,58 @@ Real problems the traces exposed:
 - The load generator's status polling during fault runs adds
   `GET /api/jobs/:id` spans to those traces. They are noise in the trace
   view, not part of the pipeline.
+
+## Phase 2 rerun (2026-12-08)
+
+Phase 2 added metrics, logs, profiles, alerts, dashboards and autoscaling
+(see the README's Observability section). The load and fault runs were
+then repeated on the finished stack: same scripts, same clips.
+
+Between the two phases, Docker Desktop restarted its VM: an engine update,
+29.9.3 to 29.10.1, and a resize from 7.75 to 14 GiB. The Phase 1 runs and the first
+container-gap runs had shared the VM with another project's cluster, with
+swap full at times. For this rerun that cluster was stopped, and the VM
+had 12.3 GiB free and 23 MiB of swap in use
+([evidence/phase2/vm-state.txt](docs/observability/evidence/phase2/vm-state.txt)).
+
+Raw outputs, committed:
+[load](docs/observability/evidence/phase2/load-20261207-230827.json),
+[faults](docs/observability/evidence/phase2/faults-20261207-231112.json),
+[native vs container](docs/observability/evidence/container-gap/compare-clean-20261207-230237.json).
+
+| | Phase 1 | Phase 2 rerun |
+| --- | --- | --- |
+| load: jobs done / failed | 30 / 0 | 30 / 0 |
+| load: wall time | 236.92 s | 235.36 s |
+| load: e2e min / median / p95 | 4.373 / 8.682 / 35.151 s | 4.505 / 8.751 / 34.377 s |
+| pose slowest span | 30/30, median share 0.952 | 30/30, median share 0.948 |
+| native vs container, total (median of 5) | 4.299 vs 8.822 s | 4.26–4.34 vs 8.71–8.89 s (ranges) |
+
+The clean VM reproduces Phase 1 to within about 1%. So the Phase 1
+numbers were not distorted by the busy VM. Stage medians from the rerun:
+transcode 0.432 s, extract pose 8.391 s, every other stage under 0.03 s.
+
+Faults, rerun:
+
+| Fault | Outcome | Phase 2 signal beyond the trace |
+| --- | --- | --- |
+| a. garbage and truncated video | both `failed`, `dead_letter` on attempt 1 | **RigforgeDeadLetters** firing at 04:08:37 UTC, the evaluation after the second dead letter; routed to Alertmanager under `owner=rigforge-pipeline` |
+| b. worker SIGKILL during pose | `done`, `reclaimed=true`, 20.29 s `dequeue` (visibility timeout), 52.81 s e2e | the killed attempt's spans are still lost (same as Phase 1) |
+| c1. S3 +300 ms | 3/3 `done`; `download` 0.404–0.418 s, `upload outputs` 2.491–2.608 s | stage p95 on the overview dashboard |
+| c2. S3 connection resets | `retry` then `success`; `download` errored after 14.74 s; 24.98 s e2e | `rigforge_jobs_total{outcome="retry"}` |
+| d. Redis restart during pose | 3/3 `done`, no reclaim | **RigforgeRedisRestarted** firing at 04:10:37 UTC, 7 s after the restart (04:10:30) |
+
+Criterion 4 (each fault visible) now passes for every fault. That
+includes the Redis restart, which Phase 1 could not see at all.
+
+![firing alerts](docs/observability/img/alert-firing.png)
+
+What Phase 2 did not fix:
+
+- A SIGKILLed worker still loses its buffered spans. Metrics show the
+  reclaim, through queue wait p95 and `reclaimed`. The killed attempt's
+  own work stays invisible.
+- SDK retries inside `download source` are still one span. In this run
+  the reset case took 14.74 s before the app-level retry, against 25.51 s
+  in Phase 1.
+- Traces can still be read before every exporter has flushed.
