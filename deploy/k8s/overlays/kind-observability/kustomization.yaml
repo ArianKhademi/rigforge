@@ -5,6 +5,8 @@
 #   kubectl apply -k deploy/k8s/overlays/kind-observability
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+# Components add objects at this level, so the namespace is set here too.
+namespace: rigforge
 resources:
   - ../kind
 components:

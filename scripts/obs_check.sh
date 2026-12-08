@@ -95,3 +95,18 @@ for dir in deploy/observability deploy/observability/agent deploy/k8s/overlays/k
            deploy/k8s/overlays/tunnel-observability; do
   kubectl kustomize "$dir" >/dev/null && echo "$dir renders"
 done
+# Objects a component adds land in "default" unless the overlay that uses
+# the component sets the namespace; catch that for the app overlays.
+for dir in deploy/k8s/overlays/kind-observability deploy/k8s/overlays/kind-autoscaling deploy/k8s/overlays/tunnel-observability; do
+  kubectl kustomize "$dir" | python3 -c '
+import sys
+cluster_scoped = ("Namespace", "ClusterRole", "ClusterRoleBinding", "IngressClass")
+bad = []
+for doc in sys.stdin.read().split("\n---\n"):
+    kind = next((l.split(": ", 1)[1] for l in doc.splitlines() if l.startswith("kind: ")), "")
+    if kind and kind not in cluster_scoped and "\n  namespace: " not in doc:
+        bad.append(kind)
+if bad:
+    sys.exit(f"objects without a namespace: {bad}")
+' && echo "$dir: every namespaced object has a namespace"
+done

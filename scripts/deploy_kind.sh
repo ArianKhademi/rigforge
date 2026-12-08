@@ -65,6 +65,9 @@ fi
 echo "==> 1/5 cluster"
 if kind get clusters 2>/dev/null | grep -qx "$CLUSTER"; then
   echo "kind cluster \"$CLUSTER\" already exists"
+  # A stopped node comes back with a new host port for its API server, and
+  # other tools may have rewritten the kubeconfig: refresh this context.
+  kind export kubeconfig --name "$CLUSTER" >/dev/null
 else
   # The cluster config maps node ports to the host ports 8880 and 9900;
   # substitute the chosen ones (a no-op with the defaults).
