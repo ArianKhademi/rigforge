@@ -10,6 +10,8 @@ written, with the trace ids, to tmp/obs/<mode>-<timestamp>.json.
     scripts/obs_load.py compare    the sample clip natively and in the worker
                                    container, 5 runs each, per-stage times
     scripts/obs_load.py overhead   median end-to-end with OTEL off vs on
+    scripts/obs_load.py ab         two worker images on the sample clip,
+                                   alternating (--images before,after)
     scripts/obs_load.py all        all of the above, in that order
 
 The client is traced too (service.name rigforge-loadgen): each job's trace
@@ -683,6 +685,72 @@ def mode_faults(args) -> dict:
             "killed": killed, "redis_restarted_at": restarted.get("at")}  # fmt: skip
 
 
+def run_in_container(image: str, name: str, network: str, runtime: str) -> str:
+    """`rigforge-worker run` on the sample clip in a fresh container of
+    `image`; returns its stdout (the JSON report)."""
+    subprocess.run(["docker", "rm", "-f", name], capture_output=True, check=False)
+    sh("docker", "create", "--name", name, "--network", network,
+       "-e", "OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318",
+       "-e", f"OTEL_RESOURCE_ATTRIBUTES=rigforge.runtime={runtime}",
+       image, "run", "/tmp/power_jump.mp4", "--out", "/tmp/out")  # fmt: skip
+    sh("docker", "cp", str(SAMPLE), f"{name}:/tmp/power_jump.mp4")
+    try:
+        return subprocess.run(
+            ["docker", "start", "-a", name], capture_output=True, text=True, check=True
+        ).stdout
+    finally:
+        subprocess.run(["docker", "rm", "-f", name], capture_output=True, check=False)
+
+
+def mode_ab(args) -> dict:
+    """Two worker images on the sample clip, alternating, args.runs times
+    each (a before/after measurement of a worker change). Alternating puts
+    both under the same background load."""
+    a, b = args.images.split(",")
+    results: dict[str, list[dict]] = {a: [], b: []}
+    for i in range(args.runs):
+        for image in (a, b):
+            stdout = run_in_container(
+                image, f"rigforge-ab-{i}", "rigforge_default", image
+            )
+            result = json.loads(stdout[stdout.index("{") :])
+            results[image].append(result)
+            log(
+                f"  {image:28s} run {i + 1}: total {result['total_seconds']:.2f}s {result['timings']}"
+            )
+
+    def stats_of(image: str, key: str) -> dict:
+        if key == "total":
+            values = [r["total_seconds"] for r in results[image]]
+        else:
+            values = [r["timings"][key] for r in results[image]]
+        return {"values": values, "median": round(statistics.median(values), 3)}
+
+    summary = {
+        img: {
+            k: stats_of(img, k)
+            for k in ("total", "transcoding", "extracting", "writing")
+        }
+        for img in results
+    }
+    change = {
+        k: round(
+            100
+            * (summary[b][k]["median"] - summary[a][k]["median"])
+            / summary[a][k]["median"],
+            2,
+        )
+        for k in ("total", "extracting")
+    }
+    log(
+        f"  median total {summary[a]['total']['median']}s -> {summary[b]['total']['median']}s ({change['total']:+}%)"
+    )
+    log(f"  median extracting {summary[a]['extracting']['median']}s -> {summary[b]['extracting']['median']}s "
+        f"({change['extracting']:+}%)")  # fmt: skip
+    return {"mode": "ab", "version": git_version(), "images": [a, b], "runs": args.runs, "summary": summary,
+            "change_pct": change, "results": results}  # fmt: skip
+
+
 def mode_compare(args) -> dict:
     """The sample clip through `rigforge-worker run`, natively and in the
     worker image, alternating, args.runs times each."""
@@ -708,23 +776,8 @@ def mode_compare(args) -> dict:
                 )
                 stdout = proc.stdout
             else:
-                name = f"rigforge-compare-{i}"
-                subprocess.run(
-                    ["docker", "rm", "-f", name], capture_output=True, check=False
-                )
-                sh("docker", "create", "--name", name, "--network", network,
-                   "-e", "OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318",
-                   "-e", "OTEL_RESOURCE_ATTRIBUTES=rigforge.runtime=container",
-                   image, "run", "/tmp/power_jump.mp4", "--out", "/tmp/out")  # fmt: skip
-                sh("docker", "cp", str(SAMPLE), f"{name}:/tmp/power_jump.mp4")
-                stdout = subprocess.run(
-                    ["docker", "start", "-a", name],
-                    capture_output=True,
-                    text=True,
-                    check=True,
-                ).stdout
-                subprocess.run(
-                    ["docker", "rm", "-f", name], capture_output=True, check=False
+                stdout = run_in_container(
+                    image, f"rigforge-compare-{i}", network, "container"
                 )
             result = json.loads(stdout[stdout.index("{") :])
             results[where].append(result)
@@ -807,13 +860,20 @@ def main() -> None:
     )
     parser.add_argument(
         "mode",
-        choices=["load", "faults", "compare", "overhead", "all"],
+        choices=["load", "faults", "compare", "overhead", "ab", "all"],
         nargs="?",
         default="all",
     )
     parser.add_argument("--jobs", type=int, default=30)
     parser.add_argument("--concurrency", type=int, default=2)
-    parser.add_argument("--runs", type=int, default=5, help="compare: runs per side")
+    parser.add_argument(
+        "--runs", type=int, default=5, help="compare, ab: runs per side"
+    )
+    parser.add_argument(
+        "--images",
+        default="rigforge-worker:before,rigforge-worker",
+        help="ab: two worker images, before,after",
+    )
     parser.add_argument(
         "--blocks", type=int, default=2, help="overhead: off/on block pairs"
     )
