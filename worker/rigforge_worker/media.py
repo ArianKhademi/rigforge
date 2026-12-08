@@ -6,7 +6,9 @@ pipes: no step loads a whole video into memory.
 from __future__ import annotations
 
 import json
+import queue
 import subprocess
+import threading
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
@@ -150,3 +152,47 @@ def read_frames(video: Path, width: int, height: int) -> Iterator[np.ndarray]:
         proc.stdout.close()
         proc.kill()
         proc.wait()
+
+
+def prefetch(frames: Iterator[np.ndarray], depth: int = 2) -> Iterator[np.ndarray]:
+    """Read ahead from `frames` on a background thread, at most `depth`
+    frames at a time, so decoding the next frame overlaps with whatever the
+    caller does with this one (pose inference, which releases the GIL).
+    Same frames, same order; memory stays at depth + 1 frames.
+    """
+    q: queue.Queue = queue.Queue(maxsize=depth)
+    stop = threading.Event()
+    done = object()
+
+    def reader() -> None:
+        try:
+            for frame in frames:
+                while not stop.is_set():
+                    try:
+                        q.put(frame, timeout=0.1)
+                        break
+                    except queue.Full:
+                        continue
+                if stop.is_set():
+                    return
+            q.put(done)
+        except BaseException as exc:  # handed to the consumer, raised there
+            q.put(exc)
+        finally:
+            close = getattr(frames, "close", None)
+            if close is not None:
+                close()  # stops ffmpeg when the consumer quits early
+
+    thread = threading.Thread(target=reader, name="frame-prefetch", daemon=True)
+    thread.start()
+    try:
+        while True:
+            item = q.get()
+            if item is done:
+                return
+            if isinstance(item, BaseException):
+                raise item
+            yield item
+    finally:
+        stop.set()
+        thread.join()
