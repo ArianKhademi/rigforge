@@ -1,0 +1,10 @@
+jobs by outcome: [({'outcome': 'success', 'service_name': 'rigforge-worker'}, '2')]
+stage counts: [({'app_stage': 'dequeue'}, '2'), ({'app_stage': 'download'}, '2'), ({'app_stage': 'transcode'}, '2'), ({'app_stage': 'export'}, '2'), ({'app_stage': 'pose'}, '2'), ({'app_stage': 'retarget'}, '2'), ({'app_stage': 'upload_outputs'}, '2')]
+scrape up: [({'job': 'cadvisor'}, '1'), ({'job': 'redis'}, '1'), ({'job': 'otel-collector'}, '1'), ({'job': 'kube-state-metrics'}, '1')]
+cadvisor rigforge cpu series: [({}, '35')]
+ksm restart series: [({}, '8')]
+worker k8s_pod label: [({'k8s_pod': 'worker-59544fbcf-q2gs2'}, '1')]
+alerts: []
+tempo worker traces: 2 ['fdfc15438d59bd4aca2bf77d84b61d44', 'a0c3d7d5eca20b4b2710a40f7ecc4ad0']
+loki worker lines with trace_id: 5 ['worker-59544fbcf-q2gs2', 'worker-59544fbcf-q2gs2']
+pyroscope services: {'names': ['pyroscope', 'rigforge-api', 'rigforge-worker']}
