@@ -1,0 +1,83 @@
+Analysis of sampling python (pid 31928) every 1 millisecond
+Process:         python3.11 [31928]
+Path:            /Users/USER/*/python3.11
+Load Address:    0x100930000
+Identifier:      python3.11
+Version:         ???
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [31927]
+Target Type:     live task
+
+Date/Time:       2026-12-08 01:44:51.337 -0500
+Launch Time:     2026-12-08 01:44:47.265 -0500
+OS Version:      macOS 26.6.2 (25G83)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+----
+
+Call graph:
+...
+Sort by top of stack, same collapsed (when >= 5):
+        __psynch_cvwait  (in libsystem_kernel.dylib)        36744
+        __workq_kernreturn  (in libsystem_kernel.dylib)        14443
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        7230
+        mach_msg2_trap  (in libsystem_kernel.dylib)        3625
+        semaphore_timedwait_trap  (in libsystem_kernel.dylib)        3121
+        xnn_f32_dwconv_minmax_ukernel_25p8c__neonfma_acc2  (in libmediapipe.dylib)        960
+        xnn_f32_dwconv_minmax_ukernel_9p8c__neonfma  (in libmediapipe.dylib)        764
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b750  [0x1274af750]        242
+        kai_kernel_lhs_pack_f32p2vlx1_f32_sme  (in libmediapipe.dylib)        128
+        read  (in libsystem_kernel.dylib)        127
+        xnn_f32_vadd_ukernel__neon_u8  (in libmediapipe.dylib)        81
+        kai_kernel_lhs_imatmul_pack_x32p2vlx1_x32p_sme  (in libmediapipe.dylib)        77
+        _PyEval_EvalFrameDefault  (in python3.11)        64
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e1c914  [0x1274c0914]        49
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b788  [0x1274af788]        44
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b798  [0x1274af798]        44
+        _platform_memmove  (in libsystem_platform.dylib)        36
+        __psynch_cvsignal  (in libsystem_kernel.dylib)        34
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b980  [0x1274af980]        33
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b774  [0x1274af774]        29
+        xnn_f32_vclamp_ukernel__neon_u16  (in libmediapipe.dylib)        29
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b790  [0x1274af790]        25
+        _PyObject_Free  (in python3.11)        25
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b780  [0x1274af780]        24
+        poll  (in libsystem_kernel.dylib)        23
+        cv::RemapVec_8u<false>::operator()(cv::Mat const&, void*, short const*, unsigned short const*, void const*, int, cv::Point_<int> const&) const  (in libmediapipe.dylib)        22
+        gc_collect_main  (in python3.11)        22
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b778  [0x1274af778]        20
+        xnn_f32_ibilinear_ukernel__neonfma_u8  (in libmediapipe.dylib)        20
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e1d670  [0x1274c1670]        19
+        _PyObject_Malloc  (in python3.11)        17
+        l_mod  (in python3.11)        17
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e1d58c  [0x1274c158c]        16
+        cv::WarpPerspectiveInvoker::operator()(cv::Range const&) const  (in libmediapipe.dylib)        15
+        kai_kernel_matmul_clamp_f32_f32p2vlx1_f32p2vlx1biasf32_sme2_mopa  (in libmediapipe.dylib)        15
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b884  [0x1274af884]        14
+        _xzm_free  (in libsystem_malloc.dylib)        12
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e1d7f4  [0x1274c17f4]        11
+        _platform_memset  (in libsystem_platform.dylib)        11
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        10
+        cv::remapBilinear<cv::FixedPtCast<int, unsigned char, 15>, cv::RemapVec_8u<false>, short, false>(cv::Mat const&, cv::Mat&, cv::Mat const&, cv::Mat const&, void const*, int, cv::Scalar_<double> const&, cv::Point_<int> const&)  (in libmediapipe.dylib)        10
+        cv::cpu_baseline::cvtScale8u32f(unsigned char const*, unsigned long, unsigned char const*, unsigned long, unsigned char*, unsigned long, cv::Size_<int>, void*)  (in libmediapipe.dylib)        9
+        kai_run_lhs_pack_f32p2vlx1_f32_sme  (in libmediapipe.dylib)        9
+        rangeiter_next  (in python3.11)        9
+        kai_run_lhs_imatmul_pack_x32p2vlx1_x32p_sme  (in libmediapipe.dylib)        8
+        xnn_f32_maxpool_minmax_ukernel_9p__neon_u4  (in libmediapipe.dylib)        8
+        xnn_pack_f32_spmm_w  (in libmediapipe.dylib)        8
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b7b0  [0x1274af7b0]        7
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b91c  [0x1274af91c]        7
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b77c  [0x1274af77c]        6
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e0b84c  [0x1274af84c]        6
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e1c918  [0x1274c0918]        6
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e1d6d8  [0x1274c16d8]        6
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e1d760  [0x1274c1760]        6
+        PyObject_GenericGetAttr  (in python3.11)        6
+        ???  (in libmediapipe.dylib)  load address 0x1246a4000 + 0x2e1c8fc  [0x1274c08fc]        5
+        _kernelrpc_mach_vm_deallocate_trap  (in libsystem_kernel.dylib)        5
+        dict_traverse  (in python3.11)        5
+        mach_msg2_trap  (in dyld)        5
+        visit_decref  (in python3.11)        5
+
+Binary Images: (omitted)

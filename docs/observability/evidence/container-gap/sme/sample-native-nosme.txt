@@ -1,0 +1,42 @@
+Analysis of sampling python (pid 31967) every 1 millisecond
+Process:         python3.11 [31967]
+Path:            /Users/USER/*/python3.11
+Load Address:    0x104124000
+Identifier:      python3.11
+Version:         ???
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [31927]
+Target Type:     live task
+
+Date/Time:       2026-12-08 01:45:05.884 -0500
+Launch Time:     2026-12-08 01:45:01.842 -0500
+OS Version:      macOS 26.6.2 (25G83)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         194.6M
+Physical footprint (peak):  204.5M
+Idle exit:                  untracked
+...
+Sort by top of stack, same collapsed (when >= 5):
+        __psynch_cvwait  (in libsystem_kernel.dylib)        46636
+        __workq_kernreturn  (in libsystem_kernel.dylib)        10272
+        semaphore_wait_trap  (in libsystem_kernel.dylib)        8484
+        semaphore_timedwait_trap  (in libsystem_kernel.dylib)        4242
+        xnn_f32_gemm_minmax_ukernel_6x8__asm_aarch64_neonfma_ld128  (in libmediapipe.dylib)        3248
+        xnn_f32_dwconv_minmax_ukernel_25p8c__neonfma_acc2  (in libmediapipe.dylib)        436
+        xnn_f32_dwconv_minmax_ukernel_9p8c__neonfma  (in libmediapipe.dylib)        350
+        xnn_f32_igemm_minmax_ukernel_4x2__asm_aarch64_neonfma_cortex_a75_prfm  (in libmediapipe.dylib)        34
+        xnn_f32_vadd_ukernel__neon_u8  (in libmediapipe.dylib)        30
+        read  (in libsystem_kernel.dylib)        17
+        xnn_f32_igemm_minmax_ukernel_6x8__asm_aarch64_neonfma_ld128  (in libmediapipe.dylib)        17
+        _platform_memmove  (in libsystem_platform.dylib)        14
+        xnn_f32_vclamp_ukernel__neon_u16  (in libmediapipe.dylib)        13
+        cv::RemapVec_8u<false>::operator()(cv::Mat const&, void*, short const*, unsigned short const*, void const*, int, cv::Point_<int> const&) const  (in libmediapipe.dylib)        10
+        cv::remapBilinear<cv::FixedPtCast<int, unsigned char, 15>, cv::RemapVec_8u<false>, short, false>(cv::Mat const&, cv::Mat&, cv::Mat const&, cv::Mat const&, void const*, int, cv::Scalar_<double> const&, cv::Point_<int> const&)  (in libmediapipe.dylib)        8
+        __psynch_cvsignal  (in libsystem_kernel.dylib)        7
+        cv::WarpPerspectiveInvoker::operator()(cv::Range const&) const  (in libmediapipe.dylib)        7
+        xnn_f32_ibilinear_ukernel__neonfma_u8  (in libmediapipe.dylib)        6
+
+Binary Images: (omitted)
