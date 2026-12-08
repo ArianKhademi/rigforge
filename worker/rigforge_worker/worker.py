@@ -186,26 +186,33 @@ class Worker:
         # clock) to now. A reclaimed message waited for a visibility timeout.
         enqueued_ns = _stream_id_ns(msg.id)
         if enqueued_ns is not None:
+            now_ns = time.time_ns()
             tracer.start_span(
                 "dequeue",
                 context=parent,
                 kind=SpanKind.CONSUMER,
-                start_time=min(enqueued_ns, time.time_ns()),
+                start_time=min(enqueued_ns, now_ns),
                 attributes={**attrs, telemetry.STAGE: telemetry.DEQUEUE, "messaging.operation.type": "receive"},
             ).end()
-        with tracer.start_as_current_span(
-            "process job",
-            context=parent,
-            kind=SpanKind.CONSUMER,
-            attributes={**attrs, "messaging.operation.type": "process"},
-        ) as span:
-            outcome = self._process(msg)
-            span.set_attribute("rigforge.outcome", outcome)
+            telemetry.record_queue_wait((now_ns - enqueued_ns) / 1e9)
+        started = time.perf_counter()
+        outcome = "error"  # replaced unless _process raises
+        try:
+            with tracer.start_as_current_span(
+                "process job",
+                context=parent,
+                kind=SpanKind.CONSUMER,
+                attributes={**attrs, "messaging.operation.type": "process"},
+            ) as span:
+                outcome = self._process(msg)
+                span.set_attribute(telemetry.OUTCOME, outcome)
+        finally:
+            telemetry.record_job(outcome, time.perf_counter() - started)
 
     def _settle(self, outcome: str, action: Callable[[], object]) -> str:
         """Run the queue transition that ends a message under a span."""
         with telemetry.tracer().start_as_current_span(
-            outcome, attributes={telemetry.STAGE: telemetry.SETTLE, "rigforge.outcome": outcome}
+            outcome, attributes={telemetry.STAGE: telemetry.SETTLE, telemetry.OUTCOME: outcome}
         ):
             action()
         return outcome

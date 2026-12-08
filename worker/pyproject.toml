@@ -11,11 +11,15 @@ dependencies = [
     "redis==8.1.0",
     "boto3==1.43.108",
     "psycopg[binary]==3.3.6",
-    # Tracing (rigforge_worker/telemetry.py). Only the API is used unless an
-    # OTLP endpoint is configured.
+    # Tracing and metrics (rigforge_worker/telemetry.py). Only the API is
+    # used unless an OTLP endpoint is configured.
     "opentelemetry-api==1.46.1",
     "opentelemetry-sdk==1.46.1",
     "opentelemetry-exporter-otlp-proto-http==1.46.1",
+    # Continuous profiling, imported only when PYROSCOPE_SERVER_ADDRESS is
+    # set. pyroscope-otel (span to profile links) needs pyroscope-io 1.x.
+    "pyroscope-io==1.4.0",
+    "pyroscope-otel==1.1.0",
 ]
 
 [project.optional-dependencies]

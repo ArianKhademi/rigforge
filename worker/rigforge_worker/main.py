@@ -13,7 +13,6 @@ import functools
 import json
 import logging
 import signal
-import sys
 import time
 from pathlib import Path
 
@@ -32,6 +31,7 @@ def serve() -> None:
     from .worker import Worker
 
     telemetry.setup()
+    telemetry.setup_profiling()  # no-op if setup() already started it, or if not configured
     cfg = Config.from_env()
     # decode_responses: stream fields come back as str instead of bytes.
     client = redis.Redis.from_url(cfg.redis_url, decode_responses=True)
@@ -90,7 +90,9 @@ def run_local(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s", stream=sys.stdout)
+    from . import telemetry
+
+    telemetry.configure_logging()
     parser = argparse.ArgumentParser(prog="rigforge-worker")
     sub = parser.add_subparsers(dest="command")
     local = sub.add_parser("run", help="process one local video file")
