@@ -1,0 +1,1608 @@
+{
+ "batches": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "local"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "a5c88641-c5ca-4729-a367-8f630a822b19"
+      }
+     },
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-loadgen"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "rigforge.obs_load"
+     },
+     "spans": [
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "zWyMpUWcOvU=",
+       "name": "upload and process",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674659235311000",
+       "endTimeUnixNano": "1796674659306980000",
+       "attributes": [
+        {
+         "key": "rigforge.clip",
+         "value": {
+          "stringValue": "garbage"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "ZRot6F5hPLA=",
+       "parentSpanId": "zWyMpUWcOvU=",
+       "name": "upload",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674659235349000",
+       "endTimeUnixNano": "1796674659257776000",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "kYkiqm2pnXc=",
+       "parentSpanId": "ZRot6F5hPLA=",
+       "name": "PUT part",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659243332000",
+       "endTimeUnixNano": "1796674659250727000",
+       "attributes": [
+        {
+         "key": "aws.s3.part_number",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "rigforge.bytes",
+         "value": {
+          "intValue": "524288"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "local"
+      }
+     },
+     {
+      "key": "service.version",
+      "value": {
+       "stringValue": "af3f5c3"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-api"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin",
+      "version": "0.73.0"
+     },
+     "spans": [
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "5xIk4dLz764=",
+       "parentSpanId": "ZRot6F5hPLA=",
+       "name": "POST /api/uploads",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674659236077430",
+       "endTimeUnixNano": "1796674659240396305",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "34664"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "134"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "201"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "N2Gv/kR9tK8=",
+       "parentSpanId": "ZRot6F5hPLA=",
+       "name": "POST /api/uploads/:id/parts",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674659241593097",
+       "endTimeUnixNano": "1796674659242110847",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "34670"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "622"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads/34e21537-279d-4005-9e45-ec177dcfcd13/parts"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads/:id/parts"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "QVopoFs0vso=",
+       "parentSpanId": "ZRot6F5hPLA=",
+       "name": "PUT /api/uploads/:id/parts/:n",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674659250959555",
+       "endTimeUnixNano": "1796674659251618430",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "34686"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "101"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "PUT"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads/34e21537-279d-4005-9e45-ec177dcfcd13/parts/1"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads/:id/parts/:n"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "lZdtKs0r/Fw=",
+       "parentSpanId": "ZRot6F5hPLA=",
+       "name": "POST /api/uploads/:id/complete",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674659252610138",
+       "endTimeUnixNano": "1796674659256506971",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "34702"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "97"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "201"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "POST"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/uploads/34e21537-279d-4005-9e45-ec177dcfcd13/complete"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/uploads/:id/complete"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "42uUWGagVi8=",
+       "parentSpanId": "zWyMpUWcOvU=",
+       "name": "GET /api/jobs/:id/events",
+       "kind": "SPAN_KIND_SERVER",
+       "startTimeUnixNano": "1796674659258653013",
+       "endTimeUnixNano": "1796674659305864471",
+       "attributes": [
+        {
+         "key": "url.scheme",
+         "value": {
+          "stringValue": "http"
+         }
+        },
+        {
+         "key": "network.peer.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.peer.port",
+         "value": {
+          "intValue": "34716"
+         }
+        },
+        {
+         "key": "user_agent.original",
+         "value": {
+          "stringValue": "Python-urllib/3.11"
+         }
+        },
+        {
+         "key": "client.address",
+         "value": {
+          "stringValue": "172.18.0.12"
+         }
+        },
+        {
+         "key": "network.protocol.version",
+         "value": {
+          "stringValue": "1.1"
+         }
+        },
+        {
+         "key": "http.response.body.size",
+         "value": {
+          "intValue": "1217"
+         }
+        },
+        {
+         "key": "http.response.status_code",
+         "value": {
+          "intValue": "200"
+         }
+        },
+        {
+         "key": "http.request.method",
+         "value": {
+          "stringValue": "GET"
+         }
+        },
+        {
+         "key": "url.path",
+         "value": {
+          "stringValue": "/api/jobs/a40faf08-dec3-45f1-bcf9-8fe103573b98/events"
+         }
+        },
+        {
+         "key": "server.address",
+         "value": {
+          "stringValue": "rigforge-api"
+         }
+        },
+        {
+         "key": "http.route",
+         "value": {
+          "stringValue": "/api/jobs/:id/events"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    },
+    {
+     "scope": {
+      "name": "github.com/ArianKhademi/rigforge/api"
+     },
+     "spans": [
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "CSdTzhK4ur4=",
+       "parentSpanId": "5xIk4dLz764=",
+       "name": "s3 CreateMultipartUpload",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659236202180",
+       "endTimeUnixNano": "1796674659239066638",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "CreateMultipartUpload"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/0b53ae19-2c7a-46ad-b5a2-2d80ac4d6c6d/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "RP2LGnY6jI0=",
+       "parentSpanId": "5xIk4dLz764=",
+       "name": "postgres INSERT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659239086388",
+       "endTimeUnixNano": "1796674659240351930",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tINSERT INTO uploads (id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\t\t\tpart_count, object_key, s3_upload_id, status)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)\n\t\tRETURNING created_at, updated_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "mSx2A/pUbdI=",
+       "parentSpanId": "N2Gv/kR9tK8=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659241649388",
+       "endTimeUnixNano": "1796674659241760597",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "AFq8IcedZ7w=",
+       "parentSpanId": "N2Gv/kR9tK8=",
+       "name": "s3 PresignUploadPart",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659241783805",
+       "endTimeUnixNano": "1796674659242072055",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "PresignUploadPart"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/0b53ae19-2c7a-46ad-b5a2-2d80ac4d6c6d/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        },
+        {
+         "key": "aws.s3.part_number",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "4laWF8UWoF8=",
+       "parentSpanId": "QVopoFs0vso=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659251032888",
+       "endTimeUnixNano": "1796674659251162472",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "3AmHbRVg/Nk=",
+       "parentSpanId": "QVopoFs0vso=",
+       "name": "postgres WITH",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659251181930",
+       "endTimeUnixNano": "1796674659251583930",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tWITH touched AS (\n\t\t\tUPDATE uploads SET updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'\n\t\t\tRETURNING id\n\t\t)\n\t\tINSERT INTO upload_parts (upload_id, part_number, etag)\n\t\tSELECT id, $2, $3 FROM touched\n\t\tON CONFLICT (upload_id, part_number) DO UPDATE SET\n\t\t\tetag = EXCLUDED.etag,\n\t\t\trecorded_at = CASE WHEN upload_parts.etag = EXCLUDED.etag\n\t\t\t\tTHEN upload_parts.recorded_at ELSE now() END\n\t\tRETURNING part_number, etag, recorded_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "G1exQ8DX5EI=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659252654180",
+       "endTimeUnixNano": "1796674659252720096",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "dhpJAZTe4i0=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659252739055",
+       "endTimeUnixNano": "1796674659252799097",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tSELECT part_number, etag, recorded_at FROM upload_parts\n\t\tWHERE upload_id = $1 ORDER BY part_number"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "OxKIVR4pC7M=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "s3 CompleteMultipartUpload",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659252802180",
+       "endTimeUnixNano": "1796674659254774680",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "CompleteMultipartUpload"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/0b53ae19-2c7a-46ad-b5a2-2d80ac4d6c6d/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        },
+        {
+         "key": "rigforge.parts",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "Y+8C41/087s=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "s3 HeadObject",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659254780680",
+       "endTimeUnixNano": "1796674659255205347",
+       "attributes": [
+        {
+         "key": "rpc.system",
+         "value": {
+          "stringValue": "s3"
+         }
+        },
+        {
+         "key": "rpc.method",
+         "value": {
+          "stringValue": "HeadObject"
+         }
+        },
+        {
+         "key": "aws.s3.key",
+         "value": {
+          "stringValue": "assets/0b53ae19-2c7a-46ad-b5a2-2d80ac4d6c6d/source.mp4"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "upload"
+         }
+        },
+        {
+         "key": "rigforge.object.size",
+         "value": {
+          "intValue": "524288"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "K3vRdOBrxMc=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "postgres BEGIN",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659255213847",
+       "endTimeUnixNano": "1796674659255261430",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "begin"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "447k2pE7+jA=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "postgres UPDATE",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659255263972",
+       "endTimeUnixNano": "1796674659255348431",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\t\tUPDATE uploads SET status = 'completed', updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "4zD0KleoUZ8=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "postgres INSERT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659255355638",
+       "endTimeUnixNano": "1796674659255433430",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\t\tINSERT INTO assets (id, user_id, name, source_key, source_size, content_type, status)\n\t\t\tVALUES ($1, $2, $3, $4, $5, $6, $7)\n\t\t\tRETURNING created_at, updated_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "waHV41gT/3Q=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "postgres INSERT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659255436097",
+       "endTimeUnixNano": "1796674659255615597",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "\n\t\tINSERT INTO jobs (id, asset_id, user_id, type, character_id, status, attempt, max_attempts)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n\t\tRETURNING created_at, updated_at"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "8ggKkHVAwfU=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "postgres COMMIT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659255621680",
+       "endTimeUnixNano": "1796674659255744513",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "commit"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "XPY5q2fKvR8=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "jobs publish",
+       "kind": "SPAN_KIND_PRODUCER",
+       "startTimeUnixNano": "1796674659255751597",
+       "endTimeUnixNano": "1796674659256007305",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "send"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "a40faf08-dec3-45f1-bcf9-8fe103573b98"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "enqueue"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674659255-0"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "xnsdThSjcAM=",
+       "parentSpanId": "lZdtKs0r/Fw=",
+       "name": "postgres UPDATE",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659256015722",
+       "endTimeUnixNano": "1796674659256472972",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "UPDATE jobs SET enqueued_at = now() WHERE id = $1 AND enqueued_at IS NULL"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "I5aXCTN+iPE=",
+       "parentSpanId": "42uUWGagVi8=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659258733513",
+       "endTimeUnixNano": "1796674659259005305",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "mosoW5wMKcw=",
+       "parentSpanId": "42uUWGagVi8=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659259687138",
+       "endTimeUnixNano": "1796674659259779596",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "X8HS+70K3lU=",
+       "parentSpanId": "42uUWGagVi8=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659260485763",
+       "endTimeUnixNano": "1796674659260573346",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "5QPEpo1O8u4=",
+       "parentSpanId": "42uUWGagVi8=",
+       "name": "postgres SELECT",
+       "kind": "SPAN_KIND_CLIENT",
+       "startTimeUnixNano": "1796674659305626388",
+       "endTimeUnixNano": "1796674659305761221",
+       "attributes": [
+        {
+         "key": "db.system.name",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        },
+        {
+         "key": "db.query.text",
+         "value": {
+          "stringValue": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2"
+         }
+        },
+        {
+         "key": "db.response.returned_rows",
+         "value": {
+          "intValue": "1"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "local"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "98b1aa91-cff6-41fc-a90d-4cc24da07737"
+      }
+     },
+     {
+      "key": "service.version",
+      "value": {
+       "stringValue": "af3f5c3"
+      }
+     },
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.1"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "rigforge-worker"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "rigforge_worker"
+     },
+     "spans": [
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "cAwlEAsaIqo=",
+       "parentSpanId": "XPY5q2fKvR8=",
+       "name": "dequeue",
+       "kind": "SPAN_KIND_CONSUMER",
+       "startTimeUnixNano": "1796674659255000000",
+       "endTimeUnixNano": "1796674659257004638",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674659255-0"
+         }
+        },
+        {
+         "key": "messaging.consumer.group.name",
+         "value": {
+          "stringValue": "workers"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "a40faf08-dec3-45f1-bcf9-8fe103573b98"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "rigforge.job.reclaimed",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "rigforge.worker",
+         "value": {
+          "stringValue": "a99097d975dd-1"
+         }
+        },
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "dequeue"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "receive"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "w8bGrt7/chs=",
+       "parentSpanId": "XPY5q2fKvR8=",
+       "name": "process job",
+       "kind": "SPAN_KIND_CONSUMER",
+       "startTimeUnixNano": "1796674659257381013",
+       "endTimeUnixNano": "1796674659306330305",
+       "attributes": [
+        {
+         "key": "messaging.system",
+         "value": {
+          "stringValue": "redis"
+         }
+        },
+        {
+         "key": "messaging.destination.name",
+         "value": {
+          "stringValue": "jobs"
+         }
+        },
+        {
+         "key": "messaging.message.id",
+         "value": {
+          "stringValue": "1796674659255-0"
+         }
+        },
+        {
+         "key": "messaging.consumer.group.name",
+         "value": {
+          "stringValue": "workers"
+         }
+        },
+        {
+         "key": "rigforge.job.id",
+         "value": {
+          "stringValue": "a40faf08-dec3-45f1-bcf9-8fe103573b98"
+         }
+        },
+        {
+         "key": "rigforge.job.attempt",
+         "value": {
+          "intValue": "1"
+         }
+        },
+        {
+         "key": "rigforge.job.reclaimed",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "rigforge.worker",
+         "value": {
+          "stringValue": "a99097d975dd-1"
+         }
+        },
+        {
+         "key": "messaging.operation.type",
+         "value": {
+          "stringValue": "process"
+         }
+        },
+        {
+         "key": "rigforge.outcome",
+         "value": {
+          "stringValue": "dead_letter"
+         }
+        }
+       ],
+       "events": [
+        {
+         "timeUnixNano": "1796674659304328347",
+         "name": "exception",
+         "attributes": [
+          {
+           "key": "exception.type",
+           "value": {
+            "stringValue": "rigforge_worker.errors.PermanentError"
+           }
+          },
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "the uploaded file is not a readable video"
+           }
+          },
+          {
+           "key": "exception.stacktrace",
+           "value": {
+            "stringValue": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/rigforge_worker/worker.py\", line 246, in _process\n    metadata = self.handler(job, progress)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/rigforge_worker/pipeline.py\", line 172, in process_video\n    outputs = run(source, tmp, character, model_path, progress)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/rigforge_worker/pipeline.py\", line 86, in run\n    source_info = media.probe(source)\n                  ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/rigforge_worker/media.py\", line 50, in probe\n    raise PermanentError(\"the uploaded file is not a readable video\")\nrigforge_worker.errors.PermanentError: the uploaded file is not a readable video\n"
+           }
+          },
+          {
+           "key": "exception.escaped",
+           "value": {
+            "stringValue": "False"
+           }
+          }
+         ]
+        }
+       ],
+       "status": {
+        "message": "PermanentError: the uploaded file is not a readable video",
+        "code": "STATUS_CODE_ERROR"
+       }
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "EJfZHq/VMwE=",
+       "parentSpanId": "w8bGrt7/chs=",
+       "name": "download source",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674659261394013",
+       "endTimeUnixNano": "1796674659268670888",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "download"
+         }
+        },
+        {
+         "key": "rigforge.source.bytes",
+         "value": {
+          "intValue": "524288"
+         }
+        }
+       ],
+       "status": {}
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "uhuXwdz4khg=",
+       "parentSpanId": "w8bGrt7/chs=",
+       "name": "transcode",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674659268744347",
+       "endTimeUnixNano": "1796674659303837888",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "transcode"
+         }
+        }
+       ],
+       "events": [
+        {
+         "timeUnixNano": "1796674659303802930",
+         "name": "exception",
+         "attributes": [
+          {
+           "key": "exception.type",
+           "value": {
+            "stringValue": "rigforge_worker.errors.PermanentError"
+           }
+          },
+          {
+           "key": "exception.message",
+           "value": {
+            "stringValue": "the uploaded file is not a readable video"
+           }
+          },
+          {
+           "key": "exception.stacktrace",
+           "value": {
+            "stringValue": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/opentelemetry/trace/__init__.py\", line 634, in use_span\n    yield span\n  File \"/usr/local/lib/python3.11/site-packages/opentelemetry/sdk/trace/__init__.py\", line 1252, in start_as_current_span\n    yield span\n  File \"/usr/local/lib/python3.11/site-packages/rigforge_worker/pipeline.py\", line 86, in run\n    source_info = media.probe(source)\n                  ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/rigforge_worker/media.py\", line 50, in probe\n    raise PermanentError(\"the uploaded file is not a readable video\")\nrigforge_worker.errors.PermanentError: the uploaded file is not a readable video\n"
+           }
+          },
+          {
+           "key": "exception.escaped",
+           "value": {
+            "stringValue": "False"
+           }
+          }
+         ]
+        }
+       ],
+       "status": {
+        "message": "PermanentError: the uploaded file is not a readable video",
+        "code": "STATUS_CODE_ERROR"
+       }
+      },
+      {
+       "traceId": "WpfR+S9yTHnl4ToTnXslVg==",
+       "spanId": "TNJV5KqGAT4=",
+       "parentSpanId": "w8bGrt7/chs=",
+       "name": "dead_letter",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1796674659305657305",
+       "endTimeUnixNano": "1796674659306293513",
+       "attributes": [
+        {
+         "key": "app.stage",
+         "value": {
+          "stringValue": "settle"
+         }
+        },
+        {
+         "key": "rigforge.outcome",
+         "value": {
+          "stringValue": "dead_letter"
+         }
+        }
+       ],
+       "status": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -21,6 +21,7 @@ Rigforge is a small but complete pipeline: a Go / Gin api that takes multi-gigab
 - [The video worker](#the-video-worker)
 - [The web app](#the-web-app)
 - [Kubernetes](#kubernetes)
+- [Observability](#observability)
 - [Tests](#tests)
 - [Measured numbers](#measured-numbers)
 - [Limitations](#limitations)
@@ -361,9 +362,88 @@ worker-5dff779794-jnvm8   1/1     Running   0          3m57s
 
 The images are built for `linux/amd64` and `linux/arm64` by CI, which is what lets the same manifests run on an Intel VPS and on this Apple Silicon machine. The URL is deliberately not up 24/7: it answers while the VM runs, and the repository is the durable artefact.
 
-Verified on the kind cluster: the smoke test, the full Playwright suite, the 2.1 GiB resume test and the retry demo. Verified on the k3s VM against R2: the smoke test from inside the machine and again from outside through Cloudflare, `https://rigforge.khademi.tech`, the sample clip queued to done in 6 s both times ([`docs/hosted_smoke_test.log`](docs/hosted_smoke_test.log)). Not included: a KEDA autoscaler for workers (the spec made it optional; it was not built).
+Verified on the kind cluster: the smoke test, the full Playwright suite, the 2.1 GiB resume test and the retry demo. Verified on the k3s VM against R2: the smoke test from inside the machine and again from outside through Cloudflare, `https://rigforge.khademi.tech`, the sample clip queued to done in 6 s both times ([`docs/hosted_smoke_test.log`](docs/hosted_smoke_test.log)). Worker autoscaling with KEDA is in [Observability](#observability).
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) lints and tests all three components against real Postgres, Redis and MinIO, runs the glTF-Validator smoke test, runs the Playwright suite on the compose stack, builds and pushes the images to GHCR on `main`, and has a gated deploy-on-tag job. All of it is green on GitHub's Linux runners, including the end-to-end job.
+
+## Observability
+
+Traces, metrics, logs and continuous profiles for the api and the worker, all through one OpenTelemetry Collector, with alerts, runbooks, dashboards as code and KEDA autoscaling on the queue. It is optional. Without an OTLP endpoint the apps install no telemetry and behave exactly as before; a test checks that.
+
+```mermaid
+flowchart LR
+  subgraph apps
+    api[Go api<br/>otelgin, pgx, S3, XADD spans<br/>slog JSON, runtime metrics]
+    worker[Python worker<br/>stage spans + histograms<br/>JSON logs, process metrics]
+  end
+  api -- OTLP --> col[OTel Collector]
+  worker -- OTLP --> col
+  api -- pyroscope-go --> pyro[(Pyroscope)]
+  worker -- pyroscope-io --> pyro
+  col -- traces --> tempo[(Tempo)]
+  col -- span metrics + app metrics --> prom[(Prometheus)]
+  col -- logs --> loki[(Loki)]
+  rexp[Redis exporter] --> prom
+  cad[cAdvisor / kubelet] --> prom
+  ksm[kube-state-metrics] --> prom
+  prom -- rules --> am[Alertmanager<br/>routes by owner]
+  prom -. lag .-> keda[KEDA] -. scales .-> worker
+  graf[Grafana] --- tempo & prom & loki & pyro & am
+```
+
+**Signals.** A job is one trace from the browser's first upload request to the last worker span, carried across Redis Streams in the message. The same code paths record a stage-duration histogram (`app_stage` label), job outcomes, upload bytes and part retries reported by the browser. Logs are JSON with `trace_id` and `span_id` and go to Loki over OTLP. Profiles go to Pyroscope, and spans carry `pyroscope.profile.id`. Grafana links in every direction: trace to logs, profile and metrics; log line to trace; histogram exemplar to trace. Every label is bounded, with no job or user ids on metrics. The schema is in [docs/observability/labels.md](docs/observability/labels.md).
+
+**Loki, not OpenSearch.** The logs are only ever looked up by service, pod and trace id. Loki indexes just those labels and keeps the rest as structured metadata, so it runs as one small process next to Tempo with the same storage model. OpenSearch would bring a JVM with a 1 GiB default heap and a full-text index, on a 4 GB hosted VM, for queries this pipeline never makes.
+
+**Alerts.** Each alert has an `owner` label that Alertmanager routes on, and a runbook ([docs/runbooks](docs/runbooks)). All have promtool unit tests in CI.
+
+| Alert | Fires when |
+| --- | --- |
+| RigforgeDeadLetters | 2+ jobs dead-lettered in 15 min |
+| RigforgeQueueBacklog | stream lag above 5 for 10 min |
+| RigforgeStageLatencyRegression | a stage's 15-min p95 is 1.5× its p95 from 6 h earlier |
+| RigforgeRedisRestarted | Redis uptime resets, or the exporter cannot reach it |
+| RigforgeCrashLooping | 3+ restarts in 15 min, or CrashLoopBackOff |
+
+**Dashboards as code.** [`deploy/observability/grafana/dashboards.py`](deploy/observability/grafana/dashboards.py) generates overview, queue health, per-job drill-down and Kubernetes (CPU throttling, memory against limits, restarts, replicas). CI fails if the committed JSON is stale.
+
+| | |
+| --- | --- |
+| ![One job's trace](docs/observability/img/trace-load-short.png) *One job, 47 spans, three services* | ![api CPU flame graph](docs/observability/img/flamegraph-api.png) *api CPU profile in Pyroscope* |
+| ![Overview dashboard](docs/observability/img/overview-dashboard.png) *Overview during the load and fault run* | ![Firing alerts](docs/observability/img/alert-firing.png) *Dead letters and the Redis restart, firing* |
+
+**How to run it.**
+
+```bash
+make obs-up          # the compose stack plus the observability stack; Grafana on http://localhost:3000
+make obs-load        # load, faults, native vs container, tracing overhead (writes tmp/obs/)
+make obs-check       # rule tests, config validation, dashboards, kustomize renders (also in make test and CI)
+make deploy-kind-keda && make keda-burst   # in-cluster stack, KEDA, burst with and without autoscaling
+```
+
+On Kubernetes, `kubectl apply -k deploy/observability` runs the whole stack in its own namespace. The hosted instance runs it next to the app, `RIGFORGE_IMAGE_TAG=sha-<commit> RIGFORGE_HOSTED_OBSERVABILITY=full make hosted-up`, and Grafana is reached with `kubectl -n observability port-forward svc/grafana 3000`. [`deploy/observability/agent`](deploy/observability/agent) runs only a Collector in the cluster and sends to a stack elsewhere. Components in [`deploy/k8s/components`](deploy/k8s/components) switch telemetry, profiling and autoscaling on per overlay.
+
+**Results.** All from runs on this machine. The raw files are under [docs/observability/evidence](docs/observability/evidence).
+
+| What | Result | Source |
+| --- | --- | --- |
+| One trace per job | 47 spans across loadgen, api and worker for a short clip | [THICKNESS_REPORT.md](THICKNESS_REPORT.md) |
+| Where the time goes | pose is the slowest stage in 30/30 jobs, median 94.8% of work time | `evidence/phase2/load-…json` |
+| Faults detected | 5 of 5. The Redis restart, invisible in traces, now fires an alert 7 s after it happens | `evidence/phase2/faults-…json` |
+| Container gap, root cause | pose inference 49.8–50.5 ms/frame in the container vs 16.7–16.9 ms natively (3.0×). Cause: the M4's SME2 matrix unit, which Docker Desktop's kernel does not enable; hiding SME natively gives 51.1–51.5 ms/frame | [container-gap.md](docs/observability/container-gap.md), `evidence/container-gap/sme/` |
+| Fix attempted for it | decode prefetch: −0.82% on the pose stage, median of 5 vs 5. Not a meaningful gain, reported as such | same |
+| KEDA on queue lag, 12-job burst | drained in 43.22 s with 1→4 workers vs 104.08 s with 1 fixed (−58.5%); back to 1 worker 89 s after the queue emptied | [autoscaling.md](docs/observability/autoscaling.md) |
+| Live on the hosted 4 GB VM | public smoke test passes (queued to done in 6 s, R2 bucket); the stack's pods use about 650 MiB and the VM kept at least 1,530 MiB available during a job; traces, logs with `trace_id`, profiles and kubelet/kube-state metrics all arrive | `evidence/phase2/hosted-*.txt` |
+| Tracing overhead | not measurable: OTEL on 8.969 s vs off 9.077 s median, 20 jobs each on a clean VM; 95% interval for the difference −0.277 to +0.238 s (at most +2.6%), permutation p = 0.52 | `evidence/phase3/overhead-…json`, THICKNESS_REPORT.md |
+| Worker CPU limit | request 1, limit 3 CPUs: pose 8.787 s vs 8.763 s unlimited (median of 5); a limit of 1 CPU costs pose 11% and transcode 6.5× | [cpu-limits.md](docs/observability/cpu-limits.md) |
+
+**Known gaps.**
+- A worker killed with SIGKILL loses the spans it had buffered. The reclaim shows up as queue wait and `reclaimed=true`; the killed attempt's own work doesn't.
+- boto3's retries are now counted on the stage span (`rigforge.s3.retries`, one `s3.attempt_failed` event per failed attempt). This is covered by a unit test but has not yet been observed in a fault run.
+- Python profiles can't see MediaPipe's native inference threads.
+- Grafana gives anonymous visitors the Viewer role and is reachable only through port-forward (locally, on 127.0.0.1). Explore, which the trace-to-logs links use, needs the admin login; its password is generated into a Kubernetes Secret by `scripts/grafana_admin.sh`.
+
+**Debugging story.** The worker took 8.8 s per clip in its container and 4.3 s natively. The trace put the whole gap in one span, `extract pose`, not in I/O or transcode. The Python profiler found nothing there: MediaPipe runs inference on native threads behind one ctypes call, so the profile only showed the Python thread waiting. A micro-benchmark split the stage into import, model load, decode and per-frame inference. That put the gap in inference: 3× slower per frame, on one core either way. CFS throttling, emulation, core count, thread oversubscription and missing NEON features were each checked against cgroup files, `/proc/cpuinfo` and controlled runs, and ruled out. Both sides logged the same XNNPACK CPU delegate, so it was not a GPU path either. The difference was in the CPU flags: the M4 has SME2, a matrix unit, and Docker Desktop's Linux kernel is built without SVE/SME, so the container can't see it. Native profiles showed Arm's KleidiAI `sme2_mopa` matrix kernels, while the container's `perf` profile spent 55% in XNNPACK's NEON GEMM. The proof was a small `sysctlbyname` interposer that hides SME from a native process: native inference went from 16.7 to 51.1–51.5 ms per frame, the container's 49.8–50.5 ms. No fix exists inside the container. The output-preserving fix is a kernel that enables SME; the Lima VM that hosts the k3s cluster on the same Mac has one. Production Arm and x86 servers have no SME and would run the NEON/AVX path. An earlier change, overlapping frame decode with inference, measured −0.8% on a clean VM and is reported as no meaningful gain. The write-up is in [docs/observability/container-gap.md](docs/observability/container-gap.md).
 
 ## Tests
 
@@ -372,8 +452,8 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) lints and tests all 
 | Go unit (`api/internal/...`) | JWT rejection cases, the upload state machine through the real router (parts out of order, duplicate ETag reports, complete with missing parts, size mismatch, abort, reaper), SSE stream, asset and character endpoints, rig validation | 41 |
 | Go store conformance | one behavioural suite run against both the in-memory store and Postgres | 9 cases × 2 |
 | Go integration | real presigned PUTs to MinIO, resume via reconcile, wrong ETag at complete, abort | 4 |
-| Python (`worker/tests`) | queue on a real Redis: success, retry with backoff to dead-letter after 3 attempts, kill a consumer process mid-job and reclaim; retargeting maths on synthetic performers; glTF and BVH read back with an independent evaluator; the worker's SQL on the real schema; the pipeline on the sample clip with the Khronos validator | 82 |
-| Web unit and component (Vitest) | uploader reducer and engine against a fake server (resume, pause, retries, expired URLs), browse grid, upload progress | 49 |
+| Python (`worker/tests`) | queue on a real Redis: success, retry with backoff to dead-letter after 3 attempts, kill a consumer process mid-job and reclaim; retargeting maths on synthetic performers; glTF and BVH read back with an independent evaluator; the worker's SQL on the real schema; the pipeline on the sample clip with the Khronos validator; telemetry metrics, logs and frame prefetch | 99 |
+| Web unit and component (Vitest) | uploader reducer and engine against a fake server (resume, pause, retries, expired URLs), browse grid, upload progress | 50 |
 | End to end (Playwright) | upload, process, preview, export, delete on desktop and at 390 px; a dropped connection; a reload mid-upload; a rejected character | 6 |
 
 Two of the tests named in the spec, as they exist in [`worker/tests/test_retarget.py`](worker/tests/test_retarget.py): a T-pose yields identity local rotations on every joint, and a 90 degree elbow bend yields a 90 degree rotation of the elbow about the vertical axis and nothing elsewhere, within half a degree.

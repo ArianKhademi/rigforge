@@ -13,7 +13,6 @@ import functools
 import json
 import logging
 import signal
-import sys
 import time
 from pathlib import Path
 
@@ -24,12 +23,15 @@ from .config import DEFAULT_MODEL_PATH, RIG_DIR, Config
 def serve() -> None:
     import redis
 
+    from . import telemetry
     from .db import PostgresJobStore
     from .pipeline import process_video
     from .queue import JobQueue
     from .storage import ObjectStorage
     from .worker import Worker
 
+    telemetry.setup()
+    telemetry.setup_profiling()  # no-op if setup() already started it, or if not configured
     cfg = Config.from_env()
     # decode_responses: stream fields come back as str instead of bytes.
     client = redis.Redis.from_url(cfg.redis_url, decode_responses=True)
@@ -55,7 +57,10 @@ def serve() -> None:
 
     signal.signal(signal.SIGTERM, shutdown)
     signal.signal(signal.SIGINT, shutdown)
-    worker.run_forever()
+    try:
+        worker.run_forever()
+    finally:
+        telemetry.shutdown()  # flush the spans still buffered
 
 
 def run_local(args: argparse.Namespace) -> None:
@@ -69,20 +74,25 @@ def run_local(args: argparse.Namespace) -> None:
         path = RIG_DIR / "default_character.glb" if args.character == "default" else Path(args.character)
         character = gltf.read_glb(path.read_bytes())
 
+    from . import telemetry
+
+    telemetry.setup(service="rigforge-worker-cli")
     started = time.perf_counter()
-    outputs = run(source, out_dir, character, Path(args.model), lambda stage, pct: None)
+    with telemetry.tracer().start_as_current_span("run local", attributes={"rigforge.source": source.name}) as span:
+        outputs = run(source, out_dir, character, Path(args.model), lambda stage, pct: None)
     total = round(time.perf_counter() - started, 3)
+    telemetry.shutdown()
+    report = {"out": str(out_dir), "metadata": outputs.metadata, "timings": outputs.timings, "total_seconds": total}
+    if telemetry.enabled():
+        report["trace_id"] = format(span.get_span_context().trace_id, "032x")
     (out_dir / "work.mp4").unlink(missing_ok=True)  # intermediate, not an output
-    print(
-        json.dumps(
-            {"out": str(out_dir), "metadata": outputs.metadata, "timings": outputs.timings, "total_seconds": total},
-            indent=2,
-        )
-    )
+    print(json.dumps(report, indent=2))
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s", stream=sys.stdout)
+    from . import telemetry
+
+    telemetry.configure_logging()
     parser = argparse.ArgumentParser(prog="rigforge-worker")
     sub = parser.add_subparsers(dest="command")
     local = sub.add_parser("run", help="process one local video file")

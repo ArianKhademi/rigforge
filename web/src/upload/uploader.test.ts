@@ -132,8 +132,11 @@ class FakeServer implements UploadApi, PartTransport {
     }
   }
 
-  async recordPart(id: string, partNumber: number, etag: string) {
+  recordAttempts = new Map<number, number>(); // part -> attempt reported with its ETag
+
+  async recordPart(id: string, partNumber: number, etag: string, attempt: number) {
     const u = this.find(id);
+    this.recordAttempts.set(partNumber, attempt);
     if (u.status !== "uploading") throw new ApiError(409, "not_uploading", `upload is ${u.status}`);
     if (this.failRecord(partNumber)) throw new Error("network error while reporting the ETag");
     u.recorded.set(partNumber, etag.replaceAll('"', ""));
@@ -259,6 +262,9 @@ describe("retries", () => {
     expect(delays).toEqual([100, 200]); // backoffMs(1), backoffMs(2)
     expect(result.completed).not.toBeNull();
     expect(upload.state.parts[2]!.attempts).toBe(3);
+    // The api is told how many tries each part took (its retry metric).
+    expect(server.recordAttempts.get(3)).toBe(3);
+    expect(server.recordAttempts.get(1)).toBe(1);
   });
 
   it("requests a new URL when the bucket rejects one (it may have expired)", async () => {

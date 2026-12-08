@@ -5,6 +5,10 @@ on:
     branches: [main]
     tags: ["v*"]
   pull_request:
+  # A manual run on any branch builds, tests and publishes that commit's
+  # sha-<commit> images (never :latest, which is main's), e.g. to deploy a
+  # branch to the hosted cluster before it is merged.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -167,6 +171,14 @@ jobs:
       - name: Build
         run: pnpm build
 
+  # ------------------------------------------------------------ observability
+  observability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alert rule tests, Collector config, compose overlay
+        run: scripts/obs_check.sh
+
   # ------------------------------------------------- end to end (whole stack)
   e2e:
     runs-on: ubuntu-latest
@@ -205,8 +217,8 @@ jobs:
   # ------------------------------------------------------------------ images
   images:
     runs-on: ubuntu-latest
-    needs: [api, worker, web]
-    if: github.event_name == 'push'
+    needs: [api, worker, web, observability]
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     permissions:
       contents: read
       packages: write

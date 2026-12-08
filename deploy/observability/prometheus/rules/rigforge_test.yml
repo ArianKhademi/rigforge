@@ -1,0 +1,91 @@
+# promtool test rules rules/rigforge_test.yml  (make obs-test-rules)
+rule_files: [rigforge.yml]
+evaluation_interval: 1m
+tests:
+  - name: dead letters fire on 2 in 15 minutes, not on 1
+    interval: 1m
+    input_series:
+      - series: 'redis_stream_length{stream="jobs:dead"}'
+        values: '3x10 4x5 5x10'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: RigforgeDeadLetters
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: RigforgeDeadLetters
+        exp_alerts:
+          - exp_labels: {severity: warning, owner: rigforge-pipeline, stream: "jobs:dead"}
+            exp_annotations: {runbook_url: "docs/runbooks/RigforgeDeadLetters.md", summary: "2 jobs dead-lettered in the last 15 minutes"}
+
+  - name: backlog fires after 10 minutes of lag
+    interval: 1m
+    input_series:
+      - series: 'redis_stream_group_lag{stream="jobs", group="workers"}'
+        values: '0x5 8x20'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: RigforgeQueueBacklog
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: RigforgeQueueBacklog
+        exp_alerts:
+          - exp_labels: {severity: warning, owner: rigforge-pipeline, stream: jobs}
+            exp_annotations: {runbook_url: "docs/runbooks/RigforgeQueueBacklog.md", summary: "8 jobs waiting for a worker for 10+ minutes"}
+
+  - name: a Redis restart fires, steady uptime does not
+    interval: 1m
+    input_series:
+      - series: 'redis_uptime_in_seconds'
+        values: '100+60x10 5+60x10'
+      - series: 'redis_up'
+        values: '1x21'
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: RigforgeRedisRestarted
+        exp_alerts: []
+      - eval_time: 12m
+        alertname: RigforgeRedisRestarted
+        exp_alerts:
+          - exp_labels: {severity: warning, owner: rigforge-pipeline}
+            exp_annotations: {runbook_url: "docs/runbooks/RigforgeRedisRestarted.md", summary: "Redis restarted or is down"}
+
+  - name: crash looping fires on 3 restarts
+    interval: 1m
+    input_series:
+      - series: 'kube_pod_container_status_restarts_total{namespace="rigforge", pod="worker-1", container="worker"}'
+        values: '0x5 1 2 3 4 5x20'
+    alert_rule_test:
+      - eval_time: 16m
+        alertname: RigforgeCrashLooping
+        exp_alerts:
+          - exp_labels: {severity: critical, owner: rigforge-pipeline, namespace: rigforge, pod: worker-1, container: worker}
+            exp_annotations: {runbook_url: "docs/runbooks/RigforgeCrashLooping.md", summary: "worker-1/worker is crash-looping"}
+
+  - name: a stage p95 regression fires, a steady stage does not
+    interval: 1m
+    input_series:
+      # transcode: ~0.4 s for 7 hours, then ~3 s (all samples in the 5 s bucket)
+      - series: 'rigforge_job_stage_duration_seconds_bucket{app_stage="transcode", le="0.5"}'
+        values: '0+10x420 4200x60'
+      - series: 'rigforge_job_stage_duration_seconds_bucket{app_stage="transcode", le="5"}'
+        values: '0+10x420 4200+10x60'
+      - series: 'rigforge_job_stage_duration_seconds_bucket{app_stage="transcode", le="+Inf"}'
+        values: '0+10x420 4200+10x60'
+      - series: 'rigforge_job_stage_duration_seconds_count{app_stage="transcode"}'
+        values: '0+10x420 4200+10x60'
+      # retarget: steady throughout
+      - series: 'rigforge_job_stage_duration_seconds_bucket{app_stage="retarget", le="0.01"}'
+        values: '0+10x480'
+      - series: 'rigforge_job_stage_duration_seconds_bucket{app_stage="retarget", le="+Inf"}'
+        values: '0+10x480'
+      - series: 'rigforge_job_stage_duration_seconds_count{app_stage="retarget"}'
+        values: '0+10x480'
+    alert_rule_test:
+      - eval_time: 415m
+        alertname: RigforgeStageLatencyRegression
+        exp_alerts: []
+      - eval_time: 445m
+        alertname: RigforgeStageLatencyRegression
+        exp_alerts:
+          - exp_labels: {severity: warning, owner: rigforge-pipeline, app_stage: transcode}
+            exp_annotations: {runbook_url: "docs/runbooks/RigforgeStageLatencyRegression.md", summary: "p95 of stage transcode is 4.775s, 1.5x its 6-hour baseline"}

@@ -1,0 +1,17 @@
+[ perf record: Woken up 11 times to write data ]
+[ perf record: Captured and wrote 4.187 MB /tmp/perf.data (20912 samples) ]
+ 54.99% [.] xnn_f32_gemm_minmax_ukernel_7x8__asm_aarch64_neonfma_ld128_2 libmediapipe.so - - 
+ 8.96% [.] xnn_f32_dwconv_minmax_ukernel_25p8c__neonfma_acc2 libmediapipe.so - - 
+ --4.49%--0
+ 7.87% [.] xnn_f32_dwconv_minmax_ukernel_9p8c__neonfma libmediapipe.so - - 
+ --1.28%--0
+ 4.22% [k] __pi_clear_page [kernel.kallsyms] - - 
+ --4.14%--__alloc_frozen_pages_noprof
+ --4.13%--__folio_alloc_noprof
+ --4.07%--el0_da
+ |--1.28%--memcpy
+ | --1.00%--0xffff5ee53f8e0099
+ |--0.86%--memcpy
+ | --0.86%--av_image_copy_to_buffer
+ | --0.51%--0xffff8f8d1c1c
+ --0.84%--memcpy

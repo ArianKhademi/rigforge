@@ -1,0 +1,9 @@
+# Continuous profiling for the api and the worker, sent to the Pyroscope in
+# the "observability" namespace (the full stack in deploy/observability).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+configMapGenerator:
+  - name: rigforge-config
+    behavior: merge
+    literals:
+      - PYROSCOPE_SERVER_ADDRESS=http://pyroscope.observability.svc:4040

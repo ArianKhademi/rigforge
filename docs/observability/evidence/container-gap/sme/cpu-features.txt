@@ -1,0 +1,17 @@
+# CPU features: host, Docker Desktop VM, Lima VM (2026-12-08T06:48:51Z)
+## host: sysctl hw.optional.arm (SME)
+hw.optional.arm.FEAT_SME: 1
+hw.optional.arm.FEAT_SME2: 1
+hw.optional.arm.FEAT_BF16: 1
+hw.optional.arm.FEAT_I8MM: 1
+Apple M4
+## Docker Desktop VM (Apple Virtualization.framework, linuxkit kernel)
+7.0.14-linuxkit
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp
+# CONFIG_ARM64_SVE is not set
+## Lima VM 'rigforge' (vz, Ubuntu kernel), where the hosted k3s cluster runs
+vmType=vz arch=aarch64
+7.0.0-44-generic
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp sme smei16i64 smef64f64 smei8i32 smef16f32 smeb16f32 smef32f32 sme2 smei16i32 smebi32i32
+CONFIG_ARM64_SVE=y
+CONFIG_ARM64_SME=y

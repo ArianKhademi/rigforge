@@ -1,0 +1,31 @@
+2026-12-08T03:59:24Z
+engine 29.10.1
+2574.35 17453.00
+              total        used        free      shared  buff/cache   available
+Mem:          13958        1388        8908          63        3662       12274
+Swap:          1024          23        1001
+10
+rigforge-postgres-1	Up 42 minutes (healthy)
+rigforge-redis-1	Up 42 minutes (healthy)
+rigforge-minio-1	Up 42 minutes (healthy)
+supabase_db_Resolve	Up 42 minutes (healthy)
+supabase_rest_Resolve	Up 42 minutes
+supabase_inbucket_Resolve	Up 42 minutes (healthy)
+supabase_auth_Resolve	Up 42 minutes (healthy)
+supabase_kong_Resolve	Up 42 minutes (healthy)
+splatbox-web-1	Up 42 minutes
+splatbox-api-1	Up 42 minutes
+splatbox-worker-1	Up 42 minutes
+splatbox-redis-1	Up 42 minutes (healthy)
+rigforge-postgres-1	2.54%	26.36MiB / 13.63GiB
+rigforge-redis-1	0.67%	12.42MiB / 13.63GiB
+rigforge-minio-1	0.00%	164.3MiB / 13.63GiB
+supabase_db_Resolve	0.01%	81.59MiB / 13.63GiB
+supabase_rest_Resolve	0.09%	70.45MiB / 13.63GiB
+supabase_inbucket_Resolve	0.00%	18.61MiB / 13.63GiB
+supabase_auth_Resolve	0.00%	31.32MiB / 13.63GiB
+supabase_kong_Resolve	0.02%	88.41MiB / 13.63GiB
+splatbox-web-1	0.00%	8.707MiB / 13.63GiB
+splatbox-api-1	0.00%	113.1MiB / 13.63GiB
+splatbox-worker-1	0.00%	231.2MiB / 13.63GiB
+splatbox-redis-1	0.81%	15.74MiB / 13.63GiB

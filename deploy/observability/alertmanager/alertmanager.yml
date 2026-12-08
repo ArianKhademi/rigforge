@@ -1,0 +1,15 @@
+# Alertmanager for the local stack. Alerts are grouped by their owner label
+# (every Rigforge rule has one); the receiver has no integrations, so alerts
+# are visible at http://localhost:9093 and in Grafana but notify no one. In a
+# real deployment each owner maps to its own pager or chat receiver.
+route:
+  receiver: rigforge-pipeline
+  group_by: [owner, alertname]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['owner="rigforge-pipeline"']
+      receiver: rigforge-pipeline
+receivers:
+  - name: rigforge-pipeline

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin"
 
 	"github.com/ArianKhademi/rigforge/api/internal/asset"
 	"github.com/ArianKhademi/rigforge/api/internal/auth"
@@ -30,6 +31,9 @@ type Deps struct {
 	// (database, redis) are reachable; it backs the readiness probe.
 	Ready       func(ctx context.Context) error
 	CORSOrigins []string
+	// Tracing adds the OpenTelemetry middleware (one server span per
+	// request, continuing an incoming traceparent).
+	Tracing bool
 }
 
 type Server struct {
@@ -41,6 +45,14 @@ type Server struct {
 func New(d Deps) *Server {
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
+	if d.Tracing {
+		// First, so the span covers the other middleware and the logger can
+		// read the trace id from the request context.
+		r.Use(otelgin.Middleware("rigforge-api", otelgin.WithFilter(func(r *http.Request) bool {
+			// Probes would be most of the traces and none of the interest.
+			return r.URL.Path != "/healthz" && r.URL.Path != "/readyz"
+		})))
+	}
 	r.Use(gin.Recovery(), httpx.RequestLogger(), httpx.CORS(d.CORSOrigins))
 
 	// Liveness: the process is up. Kubernetes restarts the pod if this fails,

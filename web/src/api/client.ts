@@ -89,8 +89,9 @@ export function createApi(options: ApiOptions) {
     reconcileUpload: (id: string) => request<UploadInfo>("POST", `/api/uploads/${id}/reconcile`),
     presignParts: async (id: string, partNumbers: number[]) =>
       (await request<{ urls: PresignedPart[] }>("POST", `/api/uploads/${id}/parts`, { partNumbers })).urls,
-    recordPart: (id: string, partNumber: number, etag: string) =>
-      request<unknown>("PUT", `/api/uploads/${id}/parts/${partNumber}`, { etag }).then(() => undefined),
+    // attempt feeds the api's part-retry metric; the api ignores it otherwise.
+    recordPart: (id: string, partNumber: number, etag: string, attempt = 1) =>
+      request<unknown>("PUT", `/api/uploads/${id}/parts/${partNumber}`, { etag, attempt }).then(() => undefined),
     completeUpload: (id: string, body: { name?: string; characterId?: string }) =>
       request<CompletedUpload>("POST", `/api/uploads/${id}/complete`, body),
     abortUpload: (id: string) => request<void>("DELETE", `/api/uploads/${id}`),

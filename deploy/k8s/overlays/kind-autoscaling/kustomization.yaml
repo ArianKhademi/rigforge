@@ -1,0 +1,10 @@
+# kind-observability plus a KEDA ScaledObject that scales the workers on the
+# job stream's backlog. KEDA must be installed first (make kind-keda).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# Components add objects at this level, so the namespace is set here too.
+namespace: rigforge
+resources:
+  - ../kind-observability
+components:
+  - ../../components/autoscaling

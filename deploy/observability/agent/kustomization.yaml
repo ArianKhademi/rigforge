@@ -1,0 +1,38 @@
+# The light variant: only the Collector, kube-state-metrics and the Redis
+# exporter run in the cluster; the backends run elsewhere (the docker-compose
+# stack, `make obs-up`, on the machine that hosts the cluster's VM).
+#
+# The Collector forwards the apps' OTLP traces, metrics and logs to the
+# outside Collector, and scrapes kube-state-metrics, the Redis exporter and
+# the kubelets' cAdvisor itself, remote-writing those samples straight into
+# the outside Prometheus so their names and labels stay exactly as the alert
+# rules and dashboards expect.
+#
+# The two upstream addresses are in the ConfigMap below. The defaults are the
+# host as seen from a Lima VM: 192.168.5.2 is Lima's fixed host address in
+# its default network. The name host.lima.internal resolves only on the VM
+# itself (its /etc/hosts), not through the cluster's DNS, so the IP is used.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: observability
+resources:
+  - ../k8s/common
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: rigforge-observability
+configMapGenerator:
+  - name: otel-collector-config
+    files: [config.yaml]
+  - name: otel-collector-upstream
+    literals:
+      - UPSTREAM_OTLP_ENDPOINT=http://192.168.5.2:4318
+      - UPSTREAM_PROMETHEUS_WRITE=http://192.168.5.2:9090/api/v1/write
+patches:
+  - target:
+      kind: Deployment
+      name: otel-collector
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/envFrom
+        value:
+          - configMapRef: { name: otel-collector-upstream }

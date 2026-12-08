@@ -66,11 +66,19 @@ spec:
                 - test $(( $(date +%s) - $(stat -c %Y /tmp/worker.alive) )) -lt 120
             initialDelaySeconds: 30
             periodSeconds: 20
+          # CPU: pose inference keeps one core busy for the whole stage, so
+          # the request is one core. The limit leaves room for ffmpeg's
+          # threads during transcode. Measured with the sample clip under
+          # `docker --cpus` (the same CFS quota), median of 5
+          # (docs/observability/cpu-limits.md): with 3 CPUs pose took 8.787 s
+          # against 8.763 s unlimited and transcode 0.622 s against 0.383 s;
+          # with 2 CPUs pose took 8.920 s and transcode 0.923 s.
           resources:
             requests:
-              cpu: 500m
+              cpu: "1"
               memory: 768Mi
             limits:
+              cpu: "3"
               memory: 3Gi
           securityContext:
             allowPrivilegeEscalation: false

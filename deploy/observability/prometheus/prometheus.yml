@@ -1,0 +1,30 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+rule_files:
+  # Not a glob: rigforge_test.yml next to it is promtool's test input.
+  - /etc/prometheus/rules/rigforge.yml
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+scrape_configs:
+  # Everything the apps send over OTLP, plus the span-derived histograms.
+  - job_name: otel-collector
+    static_configs:
+      - targets: ["otel-collector:8889"]
+  # Stream length, consumer-group pending entries and lag, the delayed-retry
+  # set, and Redis's own uptime (a restart resets it).
+  - job_name: redis
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+  # Per-container CPU, memory and CFS throttling.
+  - job_name: cadvisor
+    scrape_interval: 10s
+    static_configs:
+      - targets: ["cadvisor:8080"]
+    metric_relabel_configs:
+      # Only the stack's containers, not Docker Desktop's own.
+      - source_labels: [container_label_com_docker_compose_project]
+        regex: rigforge
+        action: keep

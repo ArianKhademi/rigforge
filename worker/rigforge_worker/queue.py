@@ -6,7 +6,8 @@ how long" is state Redis keeps for us. Everything else (retries, backoff,
 dead-lettering, reclaiming) is the ~200 lines below and fully explainable.
 
 Keys
-    jobs           stream; the api XADDs {jobId, assetId, type, attempt}
+    jobs           stream; the api XADDs {jobId, assetId, type, attempt}, plus
+                   a W3C "traceparent" when tracing is on (telemetry.py)
     workers        consumer group on that stream
     jobs:delayed   sorted set of retries waiting out their backoff, scored by
                    the unix time they become due
@@ -25,6 +26,13 @@ Life of a message
                             than the visibility timeout another worker takes it
                             over with XAUTOCLAIM
 
+Consumers
+    Every worker process is a consumer in the group, named after its pod (or
+    host and pid). Redis never forgets a consumer on its own, so each pod
+    restart or scale-down leaves one behind. Workers prune consumers that have
+    been silent for stale_consumer_ms (prune_consumers), after moving any
+    pending entries they still own to a live worker.
+
 Delivery is at-least-once: a job can run twice (a worker finishing just as its
 message is reclaimed), never zero times. The pipeline is idempotent per job id,
 so a duplicate run only overwrites the same output files.
@@ -37,6 +45,8 @@ import time
 from dataclasses import dataclass, field
 
 import redis
+
+from . import telemetry
 
 
 @dataclass(frozen=True)
@@ -60,6 +70,13 @@ class QueueConfig:
     # workers before they can report a failure (e.g. out-of-memory). It is
     # dead-lettered instead of being reclaimed forever.
     max_deliveries: int = 5
+    # A consumer that has not touched the group for this long belongs to a
+    # worker that is gone: a live one polls every block_ms and heartbeats
+    # every few seconds while working. Far above visibility_timeout_ms, so a
+    # crashed worker's job is reclaimed the normal way long before this.
+    stale_consumer_ms: int = 3_600_000
+    # How often a worker looks for stale consumers.
+    prune_interval_s: float = 300.0
 
 
 @dataclass(frozen=True)
@@ -88,8 +105,15 @@ _PROMOTE_LUA = """
 local due = redis.call('ZRANGEBYSCORE', KEYS[1], '-inf', ARGV[1], 'LIMIT', 0, 100)
 for _, member in ipairs(due) do
     local job = cjson.decode(member)
-    redis.call('XADD', KEYS[2], '*',
-        'jobId', job.jobId, 'assetId', job.assetId, 'type', job.type, 'attempt', job.attempt)
+    local fields = {'jobId', job.jobId, 'assetId', job.assetId, 'type', job.type, 'attempt', job.attempt}
+    -- Trace context, if the retry was scheduled with tracing on.
+    for _, key in ipairs({'traceparent', 'tracestate'}) do
+        if job[key] then
+            table.insert(fields, key)
+            table.insert(fields, job[key])
+        end
+    end
+    redis.call('XADD', KEYS[2], '*', unpack(fields))
     redis.call('ZREM', KEYS[1], member)
 end
 return #due
@@ -103,6 +127,7 @@ class JobQueue:
         self.consumer = consumer
         self.cfg = config or QueueConfig()
         self._promote = self.r.register_script(_PROMOTE_LUA)
+        self._next_prune = 0.0
 
     # ---- setup and producing ----
 
@@ -120,10 +145,8 @@ class JobQueue:
 
     def enqueue(self, job_id: str, asset_id: str, job_type: str = "process_video", attempt: int = 1) -> str:
         """Add a job. The api does this in production; tests use it directly."""
-        return self.r.xadd(
-            self.cfg.stream,
-            {"jobId": job_id, "assetId": asset_id, "type": job_type, "attempt": str(attempt)},
-        )
+        fields = {"jobId": job_id, "assetId": asset_id, "type": job_type, "attempt": str(attempt)}
+        return self.r.xadd(self.cfg.stream, telemetry.inject(fields))
 
     # ---- consuming ----
 
@@ -131,6 +154,9 @@ class JobQueue:
         """Return the next job for this consumer, or None if nothing arrived
         within block_ms."""
         self.promote_due()
+        if time.monotonic() >= self._next_prune:
+            self._next_prune = time.monotonic() + self.cfg.prune_interval_s
+            self.prune_consumers()
         # Abandoned work first: it has already waited a full visibility timeout.
         reclaimed = self._reclaim()
         if reclaimed is not None:
@@ -178,6 +204,46 @@ class JobQueue:
             return None
         return msg
 
+    def prune_consumers(self) -> list[str]:
+        """Delete consumers that have been idle longer than stale_consumer_ms.
+
+        XGROUP DELCONSUMER drops the consumer's pending entries with it, which
+        would lose those jobs. So its pending entries are first moved to this
+        consumer with XCLAIM, keeping their idle time (IDLE) and delivery count
+        (JUSTID does not increment it): they stay exactly as overdue as they
+        were, and the normal reclaim path (XAUTOCLAIM in _reclaim) picks them
+        up, on this worker or another. A consumer is only deleted once it owns
+        nothing. Returns the names of the deleted consumers.
+        """
+        deleted = []
+        for info in self.r.xinfo_consumers(self.cfg.stream, self.cfg.group):
+            name = info["name"]
+            if name == self.consumer or int(info["idle"]) < self.cfg.stale_consumer_ms:
+                continue
+            if int(info["pending"]):
+                entries = self.r.xpending_range(
+                    self.cfg.stream, self.cfg.group, "-", "+", int(info["pending"]), consumername=name
+                )
+                for entry in entries:
+                    # One XCLAIM per entry, so each keeps its own idle time.
+                    # min_idle_time guards against the entry having been
+                    # touched (claimed or heartbeated) since it was listed.
+                    self.r.xclaim(
+                        self.cfg.stream,
+                        self.cfg.group,
+                        self.consumer,
+                        min_idle_time=entry["time_since_delivered"],
+                        message_ids=[entry["message_id"]],
+                        idle=entry["time_since_delivered"],
+                        justid=True,
+                    )
+                still_pending = self.r.xpending_range(self.cfg.stream, self.cfg.group, "-", "+", 1, consumername=name)
+                if still_pending:
+                    continue  # it came back to life, or a claim lost a race; try next time
+            self.r.xgroup_delconsumer(self.cfg.stream, self.cfg.group, name)
+            deleted.append(name)
+        return deleted
+
     def _message(self, entry_id: str, fields: dict[str, str], reclaimed: bool) -> Message:
         return Message(
             id=entry_id,
@@ -220,10 +286,8 @@ class JobQueue:
         number is unchanged: nothing was attempted.
         """
         pipe = self.r.pipeline(transaction=True)
-        pipe.xadd(
-            self.cfg.stream,
-            {"jobId": msg.job_id, "assetId": msg.asset_id, "type": msg.type, "attempt": str(msg.attempt)},
-        )
+        fields = {"jobId": msg.job_id, "assetId": msg.asset_id, "type": msg.type, "attempt": str(msg.attempt)}
+        pipe.xadd(self.cfg.stream, _with_context(fields, msg))
         pipe.xack(self.cfg.stream, self.cfg.group, msg.id)
         pipe.xdel(self.cfg.stream, msg.id)
         pipe.execute()
@@ -239,10 +303,8 @@ class JobQueue:
         schedule = self.cfg.backoff_seconds
         delay = schedule[min(msg.attempt - 1, len(schedule) - 1)]
         retry_at = now + delay
-        member = json.dumps(
-            {"jobId": msg.job_id, "assetId": msg.asset_id, "type": msg.type, "attempt": str(msg.attempt + 1)},
-            sort_keys=True,
-        )
+        job = {"jobId": msg.job_id, "assetId": msg.asset_id, "type": msg.type, "attempt": str(msg.attempt + 1)}
+        member = json.dumps(_with_context(job, msg), sort_keys=True)
         # MULTI/EXEC: the retry is scheduled and the failed delivery removed in
         # one transaction, so the job cannot be lost or doubled between the two.
         pipe = self.r.pipeline(transaction=True)
@@ -255,18 +317,17 @@ class JobQueue:
     def dead_letter(self, msg: Message, error: str) -> None:
         """Park the job on jobs:dead with its last error for inspection."""
         pipe = self.r.pipeline(transaction=True)
-        pipe.xadd(
-            self.cfg.dead_stream,
-            {
-                "jobId": msg.job_id,
-                "assetId": msg.asset_id,
-                "type": msg.type,
-                "attempt": str(msg.attempt),
-                "error": error[:2000],
-                "failedAt": f"{time.time():.3f}",
-                "consumer": self.consumer,
-            },
-        )
+        entry = {
+            "jobId": msg.job_id,
+            "assetId": msg.asset_id,
+            "type": msg.type,
+            "attempt": str(msg.attempt),
+            "error": error[:2000],
+            "failedAt": f"{time.time():.3f}",
+            "consumer": self.consumer,
+        }
+        # The traceparent lets whoever inspects jobs:dead open the job's trace.
+        pipe.xadd(self.cfg.dead_stream, _with_context(entry, msg))
         pipe.xack(self.cfg.stream, self.cfg.group, msg.id)
         pipe.xdel(self.cfg.stream, msg.id)
         pipe.execute()
@@ -275,3 +336,15 @@ class JobQueue:
         """Move retries whose backoff has elapsed back onto the stream."""
         now = time.time() if now is None else now
         return int(self._promote(keys=[self.cfg.delayed_key, self.cfg.stream], args=[now]))
+
+
+def _with_context(fields: dict[str, str], msg: Message) -> dict[str, str]:
+    """Trace context for a message derived from msg (a retry, a hand-back, a
+    dead letter): the worker's current span if tracing is on, otherwise
+    whatever context msg itself carried, so a worker with tracing off does
+    not cut the trace of a deployment whose api has it on."""
+    telemetry.inject(fields)
+    for key in telemetry.CONTEXT_FIELDS:
+        if key not in fields and msg.fields.get(key):
+            fields[key] = msg.fields[key]
+    return fields

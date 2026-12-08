@@ -1,0 +1,295 @@
+{
+  "mode": "ab",
+  "version": "fc07a81",
+  "images": [
+    "rigforge-worker:before",
+    "rigforge-worker"
+  ],
+  "runs": 5,
+  "summary": {
+    "rigforge-worker:before": {
+      "total": {
+        "values": [
+          13.675,
+          16.607,
+          13.306,
+          12.624,
+          11.472
+        ],
+        "median": 13.306
+      },
+      "transcoding": {
+        "values": [
+          1.286,
+          0.786,
+          1.237,
+          0.842,
+          0.733
+        ],
+        "median": 0.842
+      },
+      "extracting": {
+        "values": [
+          12.334,
+          15.718,
+          11.97,
+          11.729,
+          10.713
+        ],
+        "median": 11.97
+      },
+      "writing": {
+        "values": [
+          0.055,
+          0.102,
+          0.099,
+          0.051,
+          0.026
+        ],
+        "median": 0.055
+      }
+    },
+    "rigforge-worker": {
+      "total": {
+        "values": [
+          12.668,
+          16.493,
+          12.245,
+          11.426,
+          12.594
+        ],
+        "median": 12.594
+      },
+      "transcoding": {
+        "values": [
+          0.99,
+          1.08,
+          0.882,
+          0.694,
+          0.714
+        ],
+        "median": 0.882
+      },
+      "extracting": {
+        "values": [
+          11.655,
+          15.369,
+          11.33,
+          10.694,
+          11.808
+        ],
+        "median": 11.655
+      },
+      "writing": {
+        "values": [
+          0.022,
+          0.043,
+          0.032,
+          0.038,
+          0.071
+        ],
+        "median": 0.038
+      }
+    }
+  },
+  "change_pct": {
+    "total": -5.35,
+    "extracting": -2.63
+  },
+  "results": {
+    "rigforge-worker:before": [
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.286,
+          "extracting": 12.334,
+          "writing": 0.055
+        },
+        "total_seconds": 13.675,
+        "trace_id": "31ce3cc289081b926aa774ac1fae8251"
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.786,
+          "extracting": 15.718,
+          "writing": 0.102
+        },
+        "total_seconds": 16.607,
+        "trace_id": "7b0410f715db25c76e24443a35999750"
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.237,
+          "extracting": 11.97,
+          "writing": 0.099
+        },
+        "total_seconds": 13.306,
+        "trace_id": "c52919111d20e6160968b6b8e864f54f"
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.842,
+          "extracting": 11.729,
+          "writing": 0.051
+        },
+        "total_seconds": 12.624,
+        "trace_id": "e932d8ad1fb68613dc8bc3b2f4069eea"
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.733,
+          "extracting": 10.713,
+          "writing": 0.026
+        },
+        "total_seconds": 11.472,
+        "trace_id": "fd9b9a97088359646f5e09629e2eacc6"
+      }
+    ],
+    "rigforge-worker": [
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.99,
+          "extracting": 11.655,
+          "writing": 0.022
+        },
+        "total_seconds": 12.668,
+        "trace_id": "cb7d54338257a71132159fbc177b616b"
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 1.08,
+          "extracting": 15.369,
+          "writing": 0.043
+        },
+        "total_seconds": 16.493,
+        "trace_id": "d2e22d7d3a1619912e7fad72927e400b"
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.882,
+          "extracting": 11.33,
+          "writing": 0.032
+        },
+        "total_seconds": 12.245,
+        "trace_id": "997b2438c9e94200a710a261487aa7a3"
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.694,
+          "extracting": 10.694,
+          "writing": 0.038
+        },
+        "total_seconds": 11.426,
+        "trace_id": "9a99da40e96f3b730c3e063c15e6b8a0"
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.714,
+          "extracting": 11.808,
+          "writing": 0.071
+        },
+        "total_seconds": 12.594,
+        "trace_id": "68dc198ecb68e4f9083239fdde2e2156"
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import bvh, gltf, media, pose, retarget
+from . import bvh, gltf, media, pose, retarget, telemetry
 from .config import RIG_DIR
 from .errors import PermanentError
 from .skeleton import Skeleton, from_gltf, load_canonical
@@ -81,26 +81,46 @@ def run(source: Path, out_dir: Path, character: gltf.Glb | None, model_path: Pat
     # 1. Transcode. The working copy fixes resolution and frame rate so that
     #    everything downstream can assume 30 fps and at most 720p.
     report, done = stage("transcoding")
-    source_info = media.probe(source)
-    work, preview, poster = out_dir / "work.mp4", out_dir / "preview.mp4", out_dir / "poster.jpg"
-    media.transcode(source, work, preview, source_info.duration, report)
-    work_info = media.probe(work)
-    media.poster(work, poster, at_seconds=min(1.0, work_info.duration / 2))
+    with telemetry.stage("transcode", telemetry.TRANSCODE) as span:
+        source_info = media.probe(source)
+        span.set_attributes(
+            {
+                "rigforge.video.width": source_info.width,
+                "rigforge.video.height": source_info.height,
+                "rigforge.video.duration_s": source_info.duration,
+                "rigforge.video.frames": source_info.frame_count,
+                "rigforge.video.bytes": source.stat().st_size,
+            }
+        )
+        work, preview, poster = out_dir / "work.mp4", out_dir / "preview.mp4", out_dir / "poster.jpg"
+        media.transcode(source, work, preview, source_info.duration, report)
+        work_info = media.probe(work)
+        media.poster(work, poster, at_seconds=min(1.0, work_info.duration / 2))
     done()
 
     # 2. Pose extraction, then clean-up of the raw track.
     report, done = stage("extracting")
-    raw = pose.extract(work, model_path, report)
-    track = pose.fill_gaps(raw)
-    track.world = pose.smooth(track.world, track.fps)
-    track.image = pose.smooth(track.image, track.fps)
+    with telemetry.stage("extract pose", telemetry.POSE) as span:
+        raw = pose.extract(work, model_path, report)
+        track = pose.fill_gaps(raw)
+        track.world = pose.smooth(track.world, track.fps)
+        track.image = pose.smooth(track.image, track.fps)
+        span.set_attributes(
+            {
+                "rigforge.pose.frames": track.frame_count,
+                "rigforge.pose.detected_frames": int(raw.detected.sum()),
+                "rigforge.pose.width": track.width,
+                "rigforge.pose.height": track.height,
+            }
+        )
     done()
 
     # 3. Retarget and write the asset files.
     report, done = stage("writing")
-    canonical = load_canonical(RIG_DIR / "rigforge_skeleton.json")
-    skeleton: Skeleton = from_gltf(character.doc, canonical) if character is not None else canonical
-    motion = retarget.solve(track, skeleton)
+    with telemetry.stage("retarget", telemetry.RETARGET):
+        canonical = load_canonical(RIG_DIR / "rigforge_skeleton.json")
+        skeleton: Skeleton = from_gltf(character.doc, canonical) if character is not None else canonical
+        motion = retarget.solve(track, skeleton)
 
     detected = int(raw.detected.sum())
     extras = {
@@ -113,8 +133,10 @@ def run(source: Path, out_dir: Path, character: gltf.Glb | None, model_path: Pat
         "gaps": [list(gap) for gap in track.gaps],
     }
     motion_glb, motion_bvh = out_dir / "motion.glb", out_dir / "motion.bvh"
-    motion_glb.write_bytes(gltf.build_motion_glb(skeleton, motion, character, extras))
-    motion_bvh.write_text(bvh.write_bvh(skeleton, motion))
+    with telemetry.stage("export gltf", telemetry.EXPORT) as span:
+        motion_glb.write_bytes(gltf.build_motion_glb(skeleton, motion, character, extras))
+        motion_bvh.write_text(bvh.write_bvh(skeleton, motion))
+        span.set_attribute("rigforge.glb.bytes", motion_glb.stat().st_size)
     done()
 
     metadata = {
@@ -140,15 +162,19 @@ def process_video(
         tmp = Path(tmp_name)
         progress("transcoding", 0)
         source = tmp / "source"
-        storage.download(job.source_key, source)
-        character = load_character(job.character_id, storage, tmp)
+        with telemetry.stage("download source", telemetry.DOWNLOAD) as span:
+            storage.download(job.source_key, source)
+            character = load_character(job.character_id, storage, tmp)
+            span.set_attribute("rigforge.source.bytes", source.stat().st_size)
 
         outputs = run(source, tmp, character, model_path, progress)
 
         low, high = STAGES["uploading"]
         files = [outputs.preview, outputs.poster, outputs.motion_bvh, outputs.motion_glb]
-        for i, path in enumerate(files):
-            progress("uploading", int(low + (high - low) * i / len(files)))
-            storage.upload(path, f"assets/{job.asset_id}/{path.name}")
+        with telemetry.stage("upload outputs", telemetry.UPLOAD_OUTPUTS) as span:
+            for i, path in enumerate(files):
+                progress("uploading", int(low + (high - low) * i / len(files)))
+                storage.upload(path, f"assets/{job.asset_id}/{path.name}")
+            span.set_attribute("rigforge.outputs.bytes", sum(path.stat().st_size for path in files))
         log.info("job %s processed: %s timings=%s", job.id, outputs.metadata, outputs.timings)
         return outputs.metadata

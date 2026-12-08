@@ -1,0 +1,49 @@
+# Prometheus inside the cluster (deploy/observability/kustomization.yaml).
+# The same jobs as ../prometheus/prometheus.yml, except that container CPU,
+# memory and CFS throttling come from each kubelet's built-in cAdvisor, and
+# kube-state-metrics adds pod restarts, waiting reasons, replicas and limits.
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+rule_files:
+  - /etc/prometheus/rules/rigforge.yml
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+scrape_configs:
+  - job_name: otel-collector
+    static_configs:
+      - targets: ["otel-collector:8889"]
+  - job_name: redis
+    static_configs:
+      - targets: ["redis-exporter:9121"]
+  # Its namespace/pod/container labels describe the object, not the
+  # exporter's own pod, so they are kept as they are.
+  - job_name: kube-state-metrics
+    honor_labels: true
+    static_configs:
+      - targets: ["kube-state-metrics:8080"]
+  # The kubelet's cAdvisor endpoint on every node, reached through the API
+  # server's node proxy, so no node port has to be open to the pod network.
+  - job_name: cadvisor
+    scheme: https
+    tls_config:
+      ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    authorization:
+      credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+    kubernetes_sd_configs:
+      - role: node
+    relabel_configs:
+      - target_label: __address__
+        replacement: kubernetes.default.svc:443
+      - source_labels: [__meta_kubernetes_node_name]
+        target_label: __metrics_path__
+        replacement: /api/v1/nodes/$1/proxy/metrics/cadvisor
+      - source_labels: [__meta_kubernetes_node_name]
+        target_label: node
+    metric_relabel_configs:
+      # Only this project's pods, not the whole node.
+      - source_labels: [namespace]
+        regex: rigforge|observability
+        action: keep

@@ -1,0 +1,10 @@
+# scripts/smoke_test.sh https://rigforge.khademi.tech, images sha-94701f2, RIGFORGE_HOSTED_OBSERVABILITY=full
+  1s  extracting
+  5s  uploading
+  6s  done
+asset is ready: 156 frames, 5.2 s
+motion.glb: 601544 bytes
+motion.bvh: 70647 bytes
+cleaned up: asset deleted
+SMOKE TEST PASSED
+min MemAvailable in the VM during the job: 1530 MiB

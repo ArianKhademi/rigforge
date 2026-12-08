@@ -261,6 +261,9 @@ func (h *Handler) presignParts(c *gin.Context) {
 
 type recordRequest struct {
 	ETag string `json:"etag"`
+	// Attempt is the client's attempt number for this part (1 when the
+	// first PUT succeeded). Optional; it only feeds the retry metric.
+	Attempt int `json:"attempt"`
 }
 
 func (h *Handler) recordPart(c *gin.Context) {
@@ -293,6 +296,9 @@ func (h *Handler) recordPart(c *gin.Context) {
 	if err != nil {
 		httpx.Internal(c, err)
 		return
+	}
+	if req.Attempt > 1 {
+		partRetries.Add(c.Request.Context(), int64(req.Attempt-1))
 	}
 	c.JSON(http.StatusOK, partJSON(part))
 }
@@ -401,6 +407,9 @@ func (h *Handler) complete(c *gin.Context) {
 		httpx.Internal(c, err)
 		return
 	}
+
+	uploadBytes.Add(ctx, info.Size)
+	uploadsCompleted.Add(ctx, 1)
 
 	// The job row is committed; putting it on the stream is best effort here.
 	// If this fails (or the process dies right now) job.Dispatcher finds the

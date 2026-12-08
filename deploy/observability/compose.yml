@@ -1,0 +1,143 @@
+# The local observability stack, layered on top of the app's compose file:
+#
+#   docker compose -f docker-compose.yml -f deploy/observability/compose.yml up -d --build --wait
+#
+# (`make obs-up` runs exactly that.) Without this file nothing below exists
+# and the api and worker run with tracing off, as before.
+#
+#   api, worker --OTLP/HTTP--> otel-collector --> tempo        (traces)
+#                                             |-> prometheus   (metrics, and
+#                                             |                 span metrics)
+#                                             \-> loki         (logs)
+#   api, worker --------------> pyroscope                     (profiles)
+#   redis-exporter, cadvisor -> prometheus -> alertmanager    (alerts)
+#   grafana reads all of them: http://localhost:3000
+#
+# toxiproxy sits between the worker and MinIO so the load script can add
+# latency or cut connections to object storage (scripts/obs_load.py).
+#
+# Every config file is baked into a small image from this directory instead
+# of bind-mounted, so the stack runs the same from any checkout location.
+
+x-otel-env: &otel-env
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  # The overhead measurement restarts the api and worker with this set to
+  # "true", everything else unchanged.
+  OTEL_SDK_DISABLED: ${OTEL_SDK_DISABLED:-false}
+  RIGFORGE_ENVIRONMENT: local
+  RIGFORGE_VERSION: ${RIGFORGE_VERSION:-dev}
+  # Metrics every 10 s instead of the SDK default of 60 s.
+  OTEL_METRIC_EXPORT_INTERVAL: "10000"
+  LOG_FORMAT: json
+  # Set to an empty string to run without the profiler.
+  PYROSCOPE_SERVER_ADDRESS: ${PYROSCOPE_SERVER_ADDRESS-http://pyroscope:4040}
+
+services:
+  api:
+    build:
+      args:
+        VERSION: ${RIGFORGE_VERSION:-dev}
+    environment:
+      <<: *otel-env
+    depends_on:
+      otel-collector: { condition: service_started }
+      pyroscope: { condition: service_started }
+
+  worker:
+    environment:
+      <<: *otel-env
+      # Object storage through toxiproxy (a plain TCP proxy, so request
+      # signatures stay valid).
+      S3_ENDPOINT: http://toxiproxy:9000
+      # Short backoffs and a short visibility timeout so a fault run
+      # finishes in minutes; production keeps 60/300/900 s and 60 s.
+      JOB_BACKOFF_SECONDS: ${JOB_BACKOFF_SECONDS:-5,10,20}
+      JOB_VISIBILITY_TIMEOUT_MS: ${JOB_VISIBILITY_TIMEOUT_MS:-20000}
+    depends_on:
+      toxiproxy: { condition: service_started }
+      pyroscope: { condition: service_started }
+
+  toxiproxy:
+    build: ./deploy/observability/toxiproxy
+    ports: ["8474:8474"] # control API, used by scripts/obs_load.py
+    depends_on:
+      minio: { condition: service_healthy }
+
+  otel-collector:
+    build: ./deploy/observability/collector
+    ports:
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP (native runs of the worker send here)
+    depends_on: [tempo, loki]
+
+  tempo:
+    build: ./deploy/observability/tempo
+    # The image is distroless and runs as uid 10001; the named volume is
+    # created root-owned.
+    user: "0"
+    ports: ["3200:3200"]
+    volumes: ["tempodata:/var/tempo"]
+
+  loki:
+    build: ./deploy/observability/loki
+    ports: ["3100:3100"]
+    volumes: ["lokidata:/loki"]
+
+  pyroscope:
+    build: ./deploy/observability/pyroscope
+    ports: ["4040:4040"]
+    volumes: ["pyroscopedata:/data"]
+
+  prometheus:
+    build: ./deploy/observability/prometheus
+    ports: ["9090:9090"]
+    depends_on: [alertmanager]
+
+  alertmanager:
+    build: ./deploy/observability/alertmanager
+    ports: ["9093:9093"]
+
+  redis-exporter:
+    image: oliver006/redis_exporter:v1.99.0
+    command:
+      - --redis.addr=redis://redis:6379
+      # The job streams: length, consumer groups, pending entries and lag.
+      - --check-streams=jobs*
+      # The delayed-retry sorted set (its size is the retries waiting out
+      # their backoff).
+      - --check-single-keys=jobs:delayed
+    depends_on:
+      redis: { condition: service_started }
+
+  # Per-container CPU, memory and CFS throttling. Only Docker's own paths
+  # inside the Docker Desktop VM are mounted, nothing from the host.
+  cadvisor:
+    image: ghcr.io/google/cadvisor:0.61.1
+    command: [--docker_only=true, --housekeeping_interval=5s, --store_container_labels=true]
+    privileged: true
+    devices: ["/dev/kmsg"]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # cAdvisor reads Docker containers through containerd.
+      - /run/containerd/containerd.sock:/run/containerd/containerd.sock:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+
+  grafana:
+    build: ./deploy/observability/grafana
+    environment:
+      # Anonymous visitors can view; editing needs the admin login. Set
+      # GRAFANA_ADMIN_PASSWORD to choose the password; without it Grafana
+      # starts with admin/admin and asks for a new one at the first login.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    # Loopback only: the stack is for this machine.
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [prometheus, tempo, loki, pyroscope]
+
+volumes:
+  tempodata:
+  lokidata:
+  pyroscopedata:

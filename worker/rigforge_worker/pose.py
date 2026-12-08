@@ -78,7 +78,9 @@ def extract(video: Path, model_path: Path, on_progress: Callable[[float], None] 
 
     world, image, visibility, detected = [], [], [], []
     with vision.PoseLandmarker.create_from_options(options) as landmarker:
-        for index, frame in enumerate(media.read_frames(video, info.width, info.height)):
+        # Decoding the next frame overlaps with inference on this one.
+        frames = media.prefetch(media.read_frames(video, info.width, info.height))
+        for index, frame in enumerate(frames):
             mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(frame))
             # VIDEO mode needs strictly increasing timestamps in milliseconds.
             result = landmarker.detect_for_video(mp_image, int(round(index * 1000 / media.FPS)))

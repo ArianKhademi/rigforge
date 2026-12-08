@@ -1,0 +1,46 @@
+# Opt-in telemetry for the api and the worker. Without this component the
+# apps get no OTLP endpoint and install no telemetry (docs/conventions.md).
+# With it they send traces, metrics and logs to the Collector in the
+# "observability" namespace (deploy/observability/), and carry the pod
+# identity the conventions ask for through the downward API.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+
+configMapGenerator:
+  - name: rigforge-config
+    behavior: merge
+    literals:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector.observability.svc:4318
+      - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+      - OTEL_METRIC_EXPORT_INTERVAL=15000
+      - LOG_FORMAT=json
+
+patches:
+  - target:
+      kind: Deployment
+      name: (api|worker)
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: K8S_NAMESPACE
+          valueFrom: { fieldRef: { fieldPath: metadata.namespace } }
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: K8S_POD_NAME
+          valueFrom: { fieldRef: { fieldPath: metadata.name } }
+  - target:
+      kind: Deployment
+      name: api
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: K8S_CONTAINER_NAME, value: api }
+  - target:
+      kind: Deployment
+      name: worker
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: { name: K8S_CONTAINER_NAME, value: worker }
