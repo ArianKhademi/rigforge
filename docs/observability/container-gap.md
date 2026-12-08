@@ -284,7 +284,13 @@ Not measured here, so stated as what the profiles imply, not as numbers:
   off the CPU entirely; whether it is faster for one person at 720p was not
   measured.
 - **Apple silicon, native or in a Linux VM with an SME kernel**: the fast
-  path measured above.
+  path measured above. The hosted cluster is such a VM. After the merge,
+  the fastest `extract pose` span there was 3.968 s for the sample clip,
+  against 8.4–8.6 s on Docker Desktop's NEON path. That is a time the NEON
+  path cannot reach on these cores, so the SME kernels are in use there. The
+  other five jobs took 7.7–34.0 s, because another project's load test was
+  using the same Mac at the time. Treat this as evidence of the code path,
+  not as a benchmark ([evidence/phase3/hosted-after-merge.txt](evidence/phase3/hosted-after-merge.txt)).
 
 ## Conclusion
 

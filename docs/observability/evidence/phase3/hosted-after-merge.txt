@@ -1,0 +1,37 @@
+# Hosted after merge, 2026-12-08T08:20:29Z: RIGFORGE_IMAGE_TAG=sha-b284aff RIGFORGE_HOSTED_OBSERVABILITY=full scripts/hosted.sh up
+# Caveat: another project's load test was running in the Docker Desktop VM on the same Mac during these jobs (from 07:52 UTC), so wall times are contended.
+## hosted.sh smoke test (first job after the rollout)
+  0s  queued
+  1s  transcoding
+  9s  extracting
+  42s  uploading
+  43s  done
+SMOKE TEST PASSED
+public: https://rigforge.khademi.tech is up
+## five more public smoke tests: scripts/smoke_test.sh https://rigforge.khademi.tech
+  6s  extracting   22s  done SMOKE TEST PASSED 
+  4s  extracting   11s  uploading   13s  done SMOKE TEST PASSED 
+  2s  extracting   6s  uploading   8s  done SMOKE TEST PASSED 
+  66s  extracting   81s  done SMOKE TEST PASSED 
+  5s  extracting   23s  uploading   25s  done SMOKE TEST PASSED 
+## 'extract pose' span durations from the cluster's Tempo, last hour (trace id, start unix s, seconds)
+e38ccec77a5250b70d6903f27f0957a6 1796717733 33.955
+a9d990f1472b8e636e56c5fd296f7969 1796717791 16.32
+390bf06eff800832de5156c9efaa4c4f 1796717817 7.707
+d4328bfdeb61eab079f1501e56135915 1796717833 3.968
+cb5e72b223df60361f43d700ff08a451 1796717844 15.276
+4305210c8264b052cd92a794a645d89c 1796717930 16.114
+## worker CPU limit and kubelet cAdvisor CFS counters (Prometheus)
+{"limits":{"cpu":"3","memory":"3Gi"},"requests":{"cpu":"1","memory":"768Mi"}}
+container_cpu_cfs_periods_total worker-6c8ff6c7ff-t2klv 1036
+container_cpu_cfs_periods_total worker-86c4df8fcc-4vdmd 2923
+container_cpu_cfs_throttled_periods_total worker-6c8ff6c7ff-t2klv 2
+container_cpu_cfs_throttled_periods_total worker-86c4df8fcc-4vdmd 2
+## Grafana access (port-forward to svc/grafana)
+anonymous GET /api/search: 200
+anonymous POST /api/folders: 403
+anonymous GET /explore: 302 (redirect to login)
+admin with default password, GET /api/user: 401
+admin with the Secret's password, GET /api/user: 200
+## hosted VM CPU features
+sme2
