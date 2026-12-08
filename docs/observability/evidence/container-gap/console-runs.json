@@ -1,0 +1,24 @@
+{
+  "note": "Runs whose output was printed to the console only; values copied from that output on 2026-12-07.",
+  "native_efficiency_cores": {
+    "command": "taskpolicy -b worker/.venv/bin/python scripts/pose_bench.py docs/samples/power_jump.mp4",
+    "python_loop_s": 0.631, "import_s": 36.2, "load_s": 9.429, "decode_s": 2.169,
+    "detect_s": 11.868, "detect_ms_p50": 66.23, "parallelism": 0.8, "threads": 17
+  },
+  "native_default_while_vm_busy": [
+    {"python_loop_s": 0.216, "detect_s": 6.844, "detect_ms_p50": 44.57, "parallelism": 0.88},
+    {"python_loop_s": 0.198, "detect_s": 5.533, "detect_ms_p50": 34.02, "parallelism": 0.91}
+  ],
+  "container_single_thread_blas_env": {
+    "env": "OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+    "runs": [{"detect_s": 13.86, "detect_ms_p50": 71.64, "parallelism": 1.0, "threads": 29}],
+    "same_window_without_env": [{"detect_s": 13.212, "detect_ms_p50": 72.8, "parallelism": 1.01, "threads": 29}]
+  },
+  "sustained_python_loop_30x": {
+    "native": {"median": 0.269, "min": 0.239, "max": 0.549},
+    "container": {"median": 0.395, "min": 0.327, "max": 1.609}
+  },
+  "vm_cpu_features": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp",
+  "vm_cpu_part": "0x000",
+  "host": {"perflevel0": "4 Performance", "perflevel1": "6 Efficiency"}
+}

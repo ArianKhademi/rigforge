@@ -1,0 +1,292 @@
+{
+  "mode": "compare",
+  "version": "94701f2",
+  "image": "rigforge-worker",
+  "runs": 5,
+  "median_total_s": {
+    "native": 4.293,
+    "container": 8.832
+  },
+  "median_span_s": {
+    "native": {
+      "run local": 4.294,
+      "transcode": 0.35,
+      "extract pose": 3.907,
+      "retarget": 0.007,
+      "export gltf": 0.008
+    },
+    "container": {
+      "run local": 8.832,
+      "transcode": 0.324,
+      "extract pose": 8.484,
+      "retarget": 0.006,
+      "export gltf": 0.007
+    }
+  },
+  "results": {
+    "native": [
+      {
+        "out": "/Users/ariankhademi/Documents/Projects/Rigforge/tmp/obs/compare/native-0",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.349,
+          "extracting": 3.96,
+          "writing": 0.016
+        },
+        "total_seconds": 4.326,
+        "trace_id": "e61a23b0761182d71ea76b20d00c7521",
+        "spans": {
+          "transcode": 0.3486,
+          "extract pose": 3.9599,
+          "retarget": 0.008,
+          "export gltf": 0.0077,
+          "run local": 4.3255
+        }
+      },
+      {
+        "out": "/Users/ariankhademi/Documents/Projects/Rigforge/tmp/obs/compare/native-1",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.335,
+          "extracting": 3.908,
+          "writing": 0.015
+        },
+        "total_seconds": 4.258,
+        "trace_id": "ff88c1937ac10f13c95ca0868a4f73c8",
+        "spans": {
+          "transcode": 0.335,
+          "extract pose": 3.907,
+          "retarget": 0.0069,
+          "export gltf": 0.0079,
+          "run local": 4.2583
+        }
+      },
+      {
+        "out": "/Users/ariankhademi/Documents/Projects/Rigforge/tmp/obs/compare/native-2",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.379,
+          "extracting": 3.899,
+          "writing": 0.015
+        },
+        "total_seconds": 4.293,
+        "trace_id": "dba28ea743e4805e5be619e638ce1e0a",
+        "spans": {
+          "transcode": 0.3783,
+          "extract pose": 3.8994,
+          "retarget": 0.0067,
+          "export gltf": 0.008,
+          "run local": 4.2942
+        }
+      },
+      {
+        "out": "/Users/ariankhademi/Documents/Projects/Rigforge/tmp/obs/compare/native-3",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.35,
+          "extracting": 3.975,
+          "writing": 0.013
+        },
+        "total_seconds": 4.338,
+        "trace_id": "3d9248fdf05d22e93b88079a86c289ae",
+        "spans": {
+          "transcode": 0.3499,
+          "extract pose": 3.9745,
+          "retarget": 0.0065,
+          "export gltf": 0.0065,
+          "run local": 4.3387
+        }
+      },
+      {
+        "out": "/Users/ariankhademi/Documents/Projects/Rigforge/tmp/obs/compare/native-4",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.355,
+          "extracting": 3.895,
+          "writing": 0.015
+        },
+        "total_seconds": 4.265,
+        "trace_id": "268d7dc85791fb3975f25e12b025f686",
+        "spans": {
+          "transcode": 0.3541,
+          "extract pose": 3.8947,
+          "retarget": 0.007,
+          "export gltf": 0.0075,
+          "run local": 4.2648
+        }
+      }
+    ],
+    "container": [
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.361,
+          "extracting": 8.436,
+          "writing": 0.014
+        },
+        "total_seconds": 8.811,
+        "trace_id": "90fd9f0fc133f94ef91fc15d5619e35d",
+        "spans": {
+          "transcode": 0.361,
+          "extract pose": 8.4357,
+          "retarget": 0.0065,
+          "export gltf": 0.0069,
+          "run local": 8.8111
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.324,
+          "extracting": 8.551,
+          "writing": 0.014
+        },
+        "total_seconds": 8.889,
+        "trace_id": "9e2fca2fb5f750b50b1019b1a41735af",
+        "spans": {
+          "transcode": 0.3239,
+          "extract pose": 8.5504,
+          "retarget": 0.0065,
+          "export gltf": 0.0067,
+          "run local": 8.8887
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.313,
+          "extracting": 8.507,
+          "writing": 0.012
+        },
+        "total_seconds": 8.832,
+        "trace_id": "913755636f1fbc18baa687d61b292dfb",
+        "spans": {
+          "transcode": 0.3127,
+          "extract pose": 8.5067,
+          "retarget": 0.005,
+          "export gltf": 0.0068,
+          "run local": 8.8323
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.336,
+          "extracting": 8.485,
+          "writing": 0.015
+        },
+        "total_seconds": 8.836,
+        "trace_id": "778d45e43fba4c607bd8ded932cdaf1b",
+        "spans": {
+          "transcode": 0.3353,
+          "extract pose": 8.4841,
+          "retarget": 0.0072,
+          "export gltf": 0.0077,
+          "run local": 8.8355
+        }
+      },
+      {
+        "out": "/tmp/out",
+        "metadata": {
+          "duration_seconds": 5.2,
+          "width": 720,
+          "height": 720,
+          "fps": 30.0,
+          "frame_count": 156,
+          "detected_frames": 156,
+          "gaps": 0
+        },
+        "timings": {
+          "transcoding": 0.305,
+          "extracting": 8.395,
+          "writing": 0.014
+        },
+        "total_seconds": 8.714,
+        "trace_id": "af8f5f65f1c59602255c38d38bab41c0",
+        "spans": {
+          "run local": 8.7136,
+          "extract pose": 8.394,
+          "retarget": 0.0061,
+          "export gltf": 0.0079,
+          "transcode": 0.3044
+        }
+      }
+    ]
+  }
+}
