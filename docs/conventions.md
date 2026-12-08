@@ -43,6 +43,19 @@ Other attributes are namespaced `rigforge.*` (`rigforge.job.id`,
 `rigforge.video.*`). Ids such as `rigforge.job.id` live on spans and log
 lines only, never on metrics.
 
+Object-storage retries happen inside botocore, below the stage span, so the
+worker records them on that span (`worker/rigforge_worker/storage.py`):
+
+| Attribute or event | Meaning |
+| --- | --- |
+| `rigforge.s3.calls` | S3 API calls the stage made (GetObject, PutObject, UploadPart, ...) |
+| `rigforge.s3.attempts` | HTTP attempts over those calls, retries included |
+| `rigforge.s3.retries` | `attempts - calls`: 0 when nothing was retried |
+| `rigforge.s3.max_attempt` | the attempt number the call that needed most ended on (1 = no retry) |
+| event `s3.attempt_failed` | one per failed attempt: `rigforge.s3.attempt`, `rigforge.s3.operation`, and `http.response.status_code` or `error.type` |
+
+A TraceQL query for stages that needed retries: `{ span.rigforge.s3.retries > 0 }`.
+
 ## Prometheus labels
 
 Resource and span attributes map one to one onto label names. The OTel
