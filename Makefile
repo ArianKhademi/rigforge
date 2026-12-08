@@ -46,12 +46,16 @@ down: ## Stop the docker-compose stack (keeps volumes)
 OBS := $(COMPOSE) -f docker-compose.yml -f deploy/observability/compose.yml
 
 .PHONY: obs-up
-obs-up: ## The stack plus OTel Collector, Tempo, Prometheus, Grafana (http://localhost:3000)
+obs-up: ## The stack plus Collector, Tempo, Prometheus, Loki, Pyroscope, Alertmanager, Grafana (http://localhost:3000)
 	RIGFORGE_VERSION=$$(git rev-parse --short HEAD) $(OBS) up -d --build --wait
 
 .PHONY: obs-down
 obs-down: ## Stop the stack started by obs-up (keeps volumes)
 	$(OBS) down
+
+.PHONY: obs-check
+obs-check: ## Alert rule tests, Prometheus/Collector config validation, dashboards, compose and kustomize renders
+	scripts/obs_check.sh
 
 .PHONY: obs-load
 obs-load: ## Load and fault run against obs-up (scripts/obs_load.py; writes tmp/obs/)
@@ -89,7 +93,7 @@ character: ## Regenerate the default character (needs Blender, or `pip install b
 # ---- tests ----------------------------------------------------------------------
 
 .PHONY: test
-test: infra test-api test-worker test-web ## Run every test suite (starts the infra containers)
+test: infra test-api test-worker test-web obs-check ## Run every test suite (starts the infra containers)
 
 .PHONY: test-api
 test-api: ## Go: formatting, vet, unit and integration tests
@@ -132,6 +136,18 @@ build: ## Build the four images (tagged :dev)
 .PHONY: deploy-kind
 deploy-kind: ## Create a kind cluster, build and load the images, deploy, print the URL
 	scripts/deploy_kind.sh
+
+.PHONY: deploy-kind-obs
+deploy-kind-obs: ## deploy-kind plus the observability stack in-cluster (Grafana via port-forward)
+	RIGFORGE_KIND_VARIANT=kind-observability scripts/deploy_kind.sh
+
+.PHONY: deploy-kind-keda
+deploy-kind-keda: ## deploy-kind-obs plus KEDA scaling the workers on the job backlog
+	RIGFORGE_KIND_VARIANT=kind-autoscaling scripts/deploy_kind.sh
+
+.PHONY: keda-burst
+keda-burst: ## Burst of jobs on deploy-kind-keda, 1 fixed worker vs KEDA (writes tmp/obs/keda-*.json)
+	worker/.venv/bin/python scripts/keda_burst.py
 
 .PHONY: kind-status
 kind-status: ## Show the pods of the kind deployment
