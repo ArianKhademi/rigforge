@@ -1,0 +1,39 @@
+# Loki, single binary, local storage: the log store of the local stack.
+# Logs arrive over OTLP from the collector. Resource attributes listed below
+# become labels; everything else (trace_id, span_id, logger, ...) is kept as
+# structured metadata, queryable without inflating the label index.
+auth_enabled: false
+server:
+  http_listen_port: 3100
+  log_level: warn
+common:
+  path_prefix: /loki
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+schema_config:
+  configs:
+    - from: "2024-01-01"
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+limits_config:
+  allow_structured_metadata: true
+  retention_period: 72h
+  otlp_config:
+    resource_attributes:
+      attributes_config:
+        - action: index_label
+          attributes: [k8s_namespace, k8s_pod]
+compactor:
+  working_directory: /loki/compactor
+  retention_enabled: true
+  delete_request_store: filesystem
