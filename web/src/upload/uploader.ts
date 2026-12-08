@@ -25,7 +25,8 @@ export interface UploadApi {
   getUpload(id: string): Promise<UploadInfo>;
   reconcileUpload(id: string): Promise<UploadInfo>;
   presignParts(id: string, partNumbers: number[]): Promise<PresignedPart[]>;
-  recordPart(id: string, partNumber: number, etag: string): Promise<void>;
+  /** attempt: which try of this part's PUT succeeded (1 = the first). */
+  recordPart(id: string, partNumber: number, etag: string, attempt: number): Promise<void>;
   completeUpload(id: string, body: { name?: string; characterId?: string }): Promise<CompletedUpload>;
   abortUpload(id: string): Promise<void>;
 }
@@ -359,7 +360,7 @@ export class ResumableUpload {
         // state alone. The part is in the bucket, and the next resume adopts
         // it through reconcile instead of sending it again.
         signal.throwIfAborted();
-        await api.recordPart(uploadId, part, etag);
+        await api.recordPart(uploadId, part, etag, attempt);
         this.sentParts.push(part);
         this.persist(uploadId, this.current.parts.length, [...this.completedParts(), part]);
         this.dispatch({ type: "part_done", part });
