@@ -1,0 +1,77 @@
+# Rigforge alerts. Every rule carries an owner label (Alertmanager routes on
+# it) and a runbook. Thresholds are starting points sized for the current
+# traffic; docs/runbooks/<alert>.md says how each was chosen.
+groups:
+  - name: rigforge-pipeline
+    rules:
+      - alert: RigforgeDeadLetters
+        # The dead-letter stream grew by 2 or more entries in 15 minutes. Read
+        # from Redis, not from worker metrics, so it still works when every
+        # worker is down. One bad upload is a user error; several are not.
+        expr: delta(redis_stream_length{stream="jobs:dead"}[15m]) >= 2
+        labels:
+          severity: warning
+          owner: rigforge-pipeline
+        annotations:
+          summary: "{{ $value | printf \"%.0f\" }} jobs dead-lettered in the last 15 minutes"
+          runbook_url: docs/runbooks/RigforgeDeadLetters.md
+
+      - alert: RigforgeQueueBacklog
+        # Messages added to the jobs stream that no worker has picked up. Lag
+        # above zero for 10 minutes means work arrives faster than it drains
+        # or nothing is consuming.
+        expr: max by (stream) (redis_stream_group_lag{stream="jobs", group="workers"}) > 5
+        for: 10m
+        labels:
+          severity: warning
+          owner: rigforge-pipeline
+        annotations:
+          summary: "{{ $value }} jobs waiting for a worker for 10+ minutes"
+          runbook_url: docs/runbooks/RigforgeQueueBacklog.md
+
+      - alert: RigforgeStageLatencyRegression
+        # A stage's p95 over the last 15 minutes is 1.5x its p95 over the 6
+        # hours before, with at least 5 samples, so a single slow job cannot
+        # fire it.
+        expr: |
+          (
+            histogram_quantile(0.95, sum by (le, app_stage) (rate(rigforge_job_stage_duration_seconds_bucket{app_stage!="dequeue"}[15m])))
+            > 1.5 *
+            histogram_quantile(0.95, sum by (le, app_stage) (rate(rigforge_job_stage_duration_seconds_bucket{app_stage!="dequeue"}[6h] offset 15m)))
+          )
+          and on (app_stage)
+          sum by (app_stage) (increase(rigforge_job_stage_duration_seconds_count{app_stage!="dequeue"}[15m])) >= 5
+        for: 10m
+        labels:
+          severity: warning
+          owner: rigforge-pipeline
+        annotations:
+          summary: "p95 of stage {{ $labels.app_stage }} is {{ $value | humanizeDuration }}, 1.5x its 6-hour baseline"
+          runbook_url: docs/runbooks/RigforgeStageLatencyRegression.md
+
+      - alert: RigforgeRedisRestarted
+        # Redis restarted (its uptime went backwards) or cannot be scraped.
+        # Phase 1 showed a restart is invisible in traces and job outcomes;
+        # this is the signal for it.
+        expr: resets(redis_uptime_in_seconds[10m]) > 0 or redis_up == 0
+        labels:
+          severity: warning
+          owner: rigforge-pipeline
+        annotations:
+          summary: Redis restarted or is down
+          runbook_url: docs/runbooks/RigforgeRedisRestarted.md
+
+  - name: rigforge-kubernetes
+    rules:
+      - alert: RigforgeCrashLooping
+        # Needs kube-state-metrics (Kubernetes only).
+        expr: |
+          increase(kube_pod_container_status_restarts_total{namespace="rigforge"}[15m]) >= 3
+          or max by (namespace, pod, container) (kube_pod_container_status_waiting_reason{namespace="rigforge", reason="CrashLoopBackOff"}) == 1
+        for: 5m
+        labels:
+          severity: critical
+          owner: rigforge-pipeline
+        annotations:
+          summary: "{{ $labels.pod }}/{{ $labels.container }} is crash-looping"
+          runbook_url: docs/runbooks/RigforgeCrashLooping.md
