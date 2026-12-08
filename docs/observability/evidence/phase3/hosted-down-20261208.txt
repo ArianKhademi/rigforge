@@ -1,0 +1,84 @@
+Taking the hosted cluster down for the day (2026-12-08) behind a maintenance page.
+Times in the probe and agent log are US Eastern (UTC-5); the others say UTC.
+
+== before scripts/hosted.sh down, 2026-12-08T14:49:59Z
+NAME        STATUS     SSH                VMTYPE    ARCH       CPUS    MEMORY    DISK     DIR
+rigforge    Running    127.0.0.1:52186    vz        aarch64    4       4GiB      40GiB    ~/.lima/rigforge
+
+-- persistent volumes (local-path, on the VM's disk ~/.lima/rigforge)
+NAME              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-postgres-0   Bound    pvc-0d8e6530-2159-4370-8580-c12b24b71011   1Gi        RWO            local-path     <unset>                 63d
+redis-data        Bound    pvc-33991272-2be8-4fb1-b869-88bd880318ba   1Gi        RWO            local-path     <unset>                 63d
+
+-- rows per table (postgres-0)
+jobs|6|2026-10-19 16:54:07.474681+00
+uploads|9|
+assets|6|
+characters|0|
+schema_migrations|1|0001_init
+
+-- redis (appendonly yes): keys, stream group
+jobs
+name workers consumers 1 pending 0 last-delivered-id 1796717930708-0 entries-read 35 lag 0
+
+-- secrets
+secret/grafana-admin
+secret/rigforge-secrets-d76cfk9b5b
+
+-- telemetry backends use emptyDir (lost on stop, by design)
+loki: config= data={"sizeLimit":"2Gi"} 
+prometheus: config= rules= data={"sizeLimit":"4Gi"} 
+pyroscope: data={"sizeLimit":"2Gi"} tmp={} 
+tempo: config= data={"sizeLimit":"2Gi"} 
+
+-- images
+api ghcr.io/ariankhademi/rigforge-api:sha-b284aff
+issuer ghcr.io/ariankhademi/rigforge-issuer:sha-b284aff
+redis redis:7-alpine
+web ghcr.io/ariankhademi/rigforge-web:sha-b284aff
+worker ghcr.io/ariankhademi/rigforge-worker:sha-b284aff
+
+-- host memory
+vm.swapusage: total = 6144.00M  used = 4825.00M  free = 1319.00M  (encrypted)
+System-wide memory free percentage: 60%
+6175 rss=56MB /opt/homebrew/bin/limactl hostagent --pidfile
+6181 rss=2358MB /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine  
+56816 rss=4098MB /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine  
+
+== maintenance page: scripts/maintenance.sh on "Wednesday 9 December 2026" (LaunchAgent, waiting for port 80)
+== scripts/hosted.sh down: 14:50:25-14:50:55 UTC (limactl stop took 30.7 s)
+
+-- maintenance agent log (~/Library/Logs/rigforge-maintenance.log), first lines
+port 80 is busy ([Errno 48] Address already in use); waiting for it
+Tue Dec  8 09:50:25 2026 serving the maintenance page on port 80
+08/Dec/2026 09:50:25 rigforge.khademi.tech "GET /api/health HTTP/1.1" 503 -
+
+-- public probe: GET https://rigforge.khademi.tech/api/health through Cloudflare every ~0.7 s
+   (count, status, which origin answered)
+      9 200 app
+    447 503 maintenance
+   (456 requests from 09:50:19.14 to 09:55:18.51, the whole 5-minute probe)
+   around the switch:
+09:50:23.32 200 app
+09:50:24.00 200 app
+09:50:24.70 200 app
+09:50:25.41 503 maintenance
+09:50:26.26 503 maintenance
+
+-- public response after the stop
+status 503 HTTP/2
+content-type: text/html; charset=utf-8
+cache-control: no-store
+retry-after: 3600
+server: cloudflare
+
+== after the stop, 2026-12-08T14:51:18Z
+NAME        STATUS     SSH                VMTYPE    ARCH       CPUS    MEMORY    DISK     DIR
+rigforge    Stopped    127.0.0.1:52186    vz        aarch64    4       4GiB      40GiB    ~/.lima/rigforge
+VM disk kept:  15G used of the 40 GiB sparse file ~/.lima/rigforge/disk (holds k3s's datastore and both local-path PVCs)
+-- host memory
+vm.swapusage: total = 6144.00M  used = 4705.00M  free = 1439.00M  (encrypted)
+System-wide memory free percentage: 62%
+Virtualization.framework VM processes left (the rigforge one, pid 6181, rss 2358 MB before, is gone):
+56816 rss=3929MB (Docker Desktop VM)
+port 80: Python (the maintenance server)

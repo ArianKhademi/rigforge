@@ -341,11 +341,16 @@ spec:
           image: grafana/grafana:13.0.14
           env:
             # Anyone who can reach Grafana (it has no Ingress; port-forward
-            # only) can look at dashboards, but changing anything needs the
-            # admin login, whose password lives in a Secret created by
+            # only) can look at dashboards and explore the data, but changing
+            # anything needs the admin login, whose password lives in a Secret created by
             # scripts/grafana_admin.sh, never in this repository.
             - { name: GF_AUTH_ANONYMOUS_ENABLED, value: "true" }
             - { name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer }
+            # Viewers may use Explore, where the trace-to-logs, -metrics and
+            # -profiles links open; saving a dashboard or changing a data
+            # source still needs the admin login
+            # (docs/observability/grafana-access.md).
+            - { name: GF_USERS_VIEWERS_CAN_EDIT, value: "true" }
             - name: GF_SECURITY_ADMIN_USER
               valueFrom: { secretKeyRef: { name: grafana-admin, key: admin-user } }
             - name: GF_SECURITY_ADMIN_PASSWORD

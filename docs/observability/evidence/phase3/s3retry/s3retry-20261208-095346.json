@@ -1,0 +1,190 @@
+{
+  "mode": "s3retry",
+  "version": "0b66c09",
+  "toxicity": 0.5,
+  "results": [
+    {
+      "clip": "short_720",
+      "trace_id": "e688749ccfb159c8aa1af7348d5ddd52",
+      "job_id": "6d005be0-e5f8-4e19-8fea-88fbd95e6950",
+      "asset_id": "c698229c-94ad-45ea-ad08-9a272d965b6a",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.05902995800715871,
+      "client_e2e_s": 6.184016207989771,
+      "server_e2e_s": 6.1305108070373535,
+      "note": "S3 reset 50%",
+      "stages": {
+        "upload": 0.059,
+        "enqueue": 0.001,
+        "dequeue": 0.0013,
+        "download": 0.3584,
+        "transcode": 0.532,
+        "pose": 5.1658,
+        "retarget": 0.0079,
+        "export": 0.0043,
+        "upload_outputs": 0.0365
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 51,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "short_720",
+      "trace_id": "ce46ddb0cba60c070c7fac362a007e21",
+      "job_id": "080a690b-868b-4bb8-b57b-9ae2bb2399f4",
+      "asset_id": "326f876c-c866-40d5-a31b-d5e8d2db36f2",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.02003912499640137,
+      "client_e2e_s": 5.228984916990157,
+      "server_e2e_s": 5.209304094314575,
+      "note": "S3 reset 50%",
+      "stages": {
+        "upload": 0.02,
+        "enqueue": 0.0002,
+        "dequeue": 0.0016,
+        "download": 0.0068,
+        "transcode": 0.3424,
+        "pose": 4.7875,
+        "retarget": 0.0041,
+        "export": 0.0038,
+        "upload_outputs": 0.0199
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 50,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "short_720",
+      "trace_id": "d24ff8b7a109850a528da49849428d3d",
+      "job_id": "175311db-d8ed-4ef9-a9dd-357fb40a86b4",
+      "asset_id": "2a1d93d5-de18-44fe-ac8b-0362ccc9af9e",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.01690329101984389,
+      "client_e2e_s": 4.785507791006239,
+      "server_e2e_s": 4.767615079879761,
+      "note": "S3 reset 50%",
+      "stages": {
+        "upload": 0.0168,
+        "enqueue": 0.0002,
+        "dequeue": 0.0049,
+        "download": 0.0106,
+        "transcode": 0.2358,
+        "pose": 4.4234,
+        "retarget": 0.0178,
+        "export": 0.0052,
+        "upload_outputs": 0.0291
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 43,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    }
+  ],
+  "storage_spans": {
+    "e688749ccfb159c8aa1af7348d5ddd52": [
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 0.3584,
+        "rigforge.s3.attempts": "2",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "2",
+        "rigforge.s3.retries": "1",
+        "events": [
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796741607894739004,
+            "attrs": {
+              "rigforge.s3.attempt": "1",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          }
+        ]
+      },
+      {
+        "span": "upload outputs",
+        "service": "rigforge-worker",
+        "duration_s": 0.0365,
+        "rigforge.s3.attempts": "4",
+        "rigforge.s3.calls": "4",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      }
+    ],
+    "ce46ddb0cba60c070c7fac362a007e21": [
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 0.0068,
+        "rigforge.s3.attempts": "1",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      },
+      {
+        "span": "upload outputs",
+        "service": "rigforge-worker",
+        "duration_s": 0.0199,
+        "rigforge.s3.attempts": "4",
+        "rigforge.s3.calls": "4",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      }
+    ],
+    "d24ff8b7a109850a528da49849428d3d": [
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 0.0106,
+        "rigforge.s3.attempts": "1",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      },
+      {
+        "span": "upload outputs",
+        "service": "rigforge-worker",
+        "duration_s": 0.0291,
+        "rigforge.s3.attempts": "4",
+        "rigforge.s3.calls": "4",
+        "rigforge.s3.max_attempt": "1",
+        "rigforge.s3.retries": "0",
+        "events": []
+      }
+    ]
+  }
+}

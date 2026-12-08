@@ -54,7 +54,7 @@ status() {
   echo "Rigforge is running at $URL"
   if k get namespace observability >/dev/null 2>&1; then
     echo "Grafana: kubectl --context $CONTEXT -n observability port-forward svc/grafana 3001:3000"
-    echo "  (anonymous visitors can view; admin password: scripts/grafana_admin.sh explains how to read it)"
+    echo "  (anonymous visitors can view and use Explore; admin password: scripts/grafana_admin.sh explains how to read it)"
   fi
 }
 

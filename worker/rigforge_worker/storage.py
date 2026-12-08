@@ -112,6 +112,8 @@ class ObjectStorage:
             aws_secret_access_key=secret_access_key,
             config=BotoConfig(
                 s3={"addressing_style": "path"},
+                # In a client Config, max_attempts counts retries: botocore makes
+                # up to 6 attempts per call (docs/observability/evidence/phase3/s3retry).
                 retries={"max_attempts": 5, "mode": "standard"},
                 # Same reason as in the api's S3 client: only send the newer
                 # CRC checksums when an operation requires them (R2 compatibility).

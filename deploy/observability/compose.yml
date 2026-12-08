@@ -127,11 +127,15 @@ services:
   grafana:
     build: ./deploy/observability/grafana
     environment:
-      # Anonymous visitors can view; editing needs the admin login. Set
+      # Anonymous visitors can view and explore; saving needs the admin login. Set
       # GRAFANA_ADMIN_PASSWORD to choose the password; without it Grafana
       # starts with admin/admin and asks for a new one at the first login.
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      # Viewers may use Explore, where the trace-to-logs, -metrics and
+      # -profiles links open; they still cannot save a dashboard or change
+      # a data source (docs/observability/grafana-access.md).
+      GF_USERS_VIEWERS_CAN_EDIT: "true"
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
     # Loopback only: the stack is for this machine.
     ports: ["127.0.0.1:3000:3000"]

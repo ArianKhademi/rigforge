@@ -368,7 +368,13 @@ cluster stopped, 12.3 GiB available
   `rigforge.s3.retries`, `rigforge.s3.max_attempt`) and adds an
   `s3.attempt_failed` event per failed attempt
   ([docs/conventions.md](docs/conventions.md)). Covered by a test against a
-  local S3 stand-in that answers 503; not yet seen in a fault run.
+  local S3 stand-in that answers 503. Seen in a fault run on 2026-12-08
+  (toxiproxy resetting 50% or 80% of object-storage connections, 6 jobs):
+  3 jobs show retries on `download source`, one of them a 2.35 s download
+  with 3 attempts in a job that never failed. The call that did fail made 6
+  attempts, not the 5 assumed in problem 4: in a client `Config`,
+  `max_attempts: 5` counts retries
+  ([evidence/phase3/s3retry](docs/observability/evidence/phase3/s3retry/README.md)).
 
 Verdict after the follow-up: six of seven criteria pass. Criterion 3 still
 fails as written, for the reason given under it.

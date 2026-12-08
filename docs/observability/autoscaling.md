@@ -75,5 +75,5 @@ Back at one worker 89 s after the last job finished.
   workers would bring their own CPU and the speed-up would be closer to
   the replica count; they would also need to pull the image, so scale-up
   would take longer than 15 s.
-- The hosted 4 GB VM does not use the autoscaling component: it has room
+- The self-hosted single-node k3s cluster (a 4 GB Lima VM) does not use the autoscaling component: it has room
   for one worker.
