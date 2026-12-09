@@ -1,0 +1,446 @@
+{
+ "time": 1796856313,
+ "window_s": 116,
+ "note": "10 jobs (obs_load.py load --jobs 10 --concurrency 2), one per clip",
+ "queries": {
+  "process_job_buckets": {
+   "expr": "sum by (le) (increase(traces_span_metrics_duration_seconds_bucket{service_name=\"rigforge-worker\", span_name=\"process job\"}[116s]))",
+   "result": [
+    {
+     "labels": {
+      "le": "0.005"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.01"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.025"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.05"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.1"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.25"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.5"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "1.0"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "2.5"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "5.0"
+     },
+     "value": "4.0712349096720795"
+    },
+    {
+     "labels": {
+      "le": "10.0"
+     },
+     "value": "7.124661091926139"
+    },
+    {
+     "labels": {
+      "le": "20.0"
+     },
+     "value": "7.124661091926139"
+    },
+    {
+     "labels": {
+      "le": "40.0"
+     },
+     "value": "10.178087274180198"
+    },
+    {
+     "labels": {
+      "le": "80.0"
+     },
+     "value": "10.178087274180198"
+    },
+    {
+     "labels": {
+      "le": "160.0"
+     },
+     "value": "10.178087274180198"
+    },
+    {
+     "labels": {
+      "le": "320.0"
+     },
+     "value": "10.178087274180198"
+    },
+    {
+     "labels": {
+      "le": "640.0"
+     },
+     "value": "10.178087274180198"
+    },
+    {
+     "labels": {
+      "le": "+Inf"
+     },
+     "value": "10.178087274180198"
+    }
+   ]
+  },
+  "job_histogram_buckets": {
+   "expr": "sum by (le) (increase(rigforge_job_duration_seconds_bucket[116s]))",
+   "result": [
+    {
+     "labels": {
+      "le": "0.005"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.01"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.025"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.05"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.1"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.25"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "0.5"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "1.0"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "2.5"
+     },
+     "value": "0"
+    },
+    {
+     "labels": {
+      "le": "5.0"
+     },
+     "value": "4.140850186619686"
+    },
+    {
+     "labels": {
+      "le": "10.0"
+     },
+     "value": "7.373974953912656"
+    },
+    {
+     "labels": {
+      "le": "20.0"
+     },
+     "value": "7.373974953912656"
+    },
+    {
+     "labels": {
+      "le": "40.0"
+     },
+     "value": "10.534249934160938"
+    },
+    {
+     "labels": {
+      "le": "80.0"
+     },
+     "value": "10.534249934160938"
+    },
+    {
+     "labels": {
+      "le": "160.0"
+     },
+     "value": "10.534249934160938"
+    },
+    {
+     "labels": {
+      "le": "320.0"
+     },
+     "value": "10.534249934160938"
+    },
+    {
+     "labels": {
+      "le": "640.0"
+     },
+     "value": "10.534249934160938"
+    },
+    {
+     "labels": {
+      "le": "+Inf"
+     },
+     "value": "10.534249934160938"
+    }
+   ]
+  },
+  "process_job_p95_spanmetrics": {
+   "expr": "histogram_quantile(0.95, sum by (le) (increase(traces_span_metrics_duration_seconds_bucket{service_name=\"rigforge-worker\", span_name=\"process job\"}[116s])))",
+   "result": [
+    {
+     "labels": {},
+     "value": "36.666666666666664"
+    }
+   ]
+  },
+  "job_p95_histogram": {
+   "expr": "histogram_quantile(0.95, sum by (le) (increase(rigforge_job_duration_seconds_bucket[116s])))",
+   "result": [
+    {
+     "labels": {},
+     "value": "36.666666666666664"
+    }
+   ]
+  },
+  "stage_p95_spanmetrics": {
+   "expr": "histogram_quantile(0.95, sum by (le, app_stage) (increase(traces_span_metrics_duration_seconds_bucket{service_name=\"rigforge-worker\", app_stage=~\"download|transcode|pose|retarget|export|upload_outputs\"}[116s])))",
+   "result": [
+    {
+     "labels": {
+      "app_stage": "export"
+     },
+     "value": "0.0225"
+    },
+    {
+     "labels": {
+      "app_stage": "pose"
+     },
+     "value": "36.666666666666664"
+    },
+    {
+     "labels": {
+      "app_stage": "retarget"
+     },
+     "value": "0.01749999999999999"
+    },
+    {
+     "labels": {
+      "app_stage": "transcode"
+     },
+     "value": "2.1249999999999996"
+    },
+    {
+     "labels": {
+      "app_stage": "upload_outputs"
+     },
+     "value": "0.04375"
+    },
+    {
+     "labels": {
+      "app_stage": "download"
+     },
+     "value": "0.021249999999999998"
+    }
+   ]
+  },
+  "stage_p95_histogram": {
+   "expr": "histogram_quantile(0.95, sum by (le, app_stage) (increase(rigforge_job_stage_duration_seconds_bucket{app_stage=~\"download|transcode|pose|retarget|export|upload_outputs\"}[116s])))",
+   "result": [
+    {
+     "labels": {
+      "app_stage": "transcode"
+     },
+     "value": "2.1249999999999996"
+    },
+    {
+     "labels": {
+      "app_stage": "export"
+     },
+     "value": "0.0225"
+    },
+    {
+     "labels": {
+      "app_stage": "pose"
+     },
+     "value": "36.666666666666664"
+    },
+    {
+     "labels": {
+      "app_stage": "retarget"
+     },
+     "value": "0.017499999999999995"
+    },
+    {
+     "labels": {
+      "app_stage": "upload_outputs"
+     },
+     "value": "0.04375"
+    },
+    {
+     "labels": {
+      "app_stage": "download"
+     },
+     "value": "0.022503497975779527"
+    }
+   ]
+  },
+  "all_worker_spans_by_bucket": {
+   "expr": "sum by (le) (increase(traces_span_metrics_duration_seconds_bucket{service_name=\"rigforge-worker\"}[116s]))",
+   "result": [
+    {
+     "labels": {
+      "le": "0.005"
+     },
+     "value": "35.97946811961143"
+    },
+    {
+     "labels": {
+      "le": "0.01"
+     },
+     "value": "45.13974666637361"
+    },
+    {
+     "labels": {
+      "le": "0.025"
+     },
+     "value": "59.38906885022589"
+    },
+    {
+     "labels": {
+      "le": "0.05"
+     },
+     "value": "61.424686305061925"
+    },
+    {
+     "labels": {
+      "le": "0.1"
+     },
+     "value": "61.424686305061925"
+    },
+    {
+     "labels": {
+      "le": "0.25"
+     },
+     "value": "63.46030375989797"
+    },
+    {
+     "labels": {
+      "le": "0.5"
+     },
+     "value": "67.53153866957005"
+    },
+    {
+     "labels": {
+      "le": "1.0"
+     },
+     "value": "69.56715612440608"
+    },
+    {
+     "labels": {
+      "le": "2.5"
+     },
+     "value": "71.60277357924213"
+    },
+    {
+     "labels": {
+      "le": "5.0"
+     },
+     "value": "79.74524339858628"
+    },
+    {
+     "labels": {
+      "le": "10.0"
+     },
+     "value": "85.85209576309441"
+    },
+    {
+     "labels": {
+      "le": "20.0"
+     },
+     "value": "85.85209576309441"
+    },
+    {
+     "labels": {
+      "le": "40.0"
+     },
+     "value": "91.95894812760253"
+    },
+    {
+     "labels": {
+      "le": "80.0"
+     },
+     "value": "91.95894812760253"
+    },
+    {
+     "labels": {
+      "le": "160.0"
+     },
+     "value": "91.95894812760253"
+    },
+    {
+     "labels": {
+      "le": "320.0"
+     },
+     "value": "91.95894812760253"
+    },
+    {
+     "labels": {
+      "le": "640.0"
+     },
+     "value": "91.95894812760253"
+    },
+    {
+     "labels": {
+      "le": "+Inf"
+     },
+     "value": "91.95894812760253"
+    }
+   ]
+  }
+ }
+}

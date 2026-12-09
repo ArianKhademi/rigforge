@@ -1,6 +1,6 @@
 # RigforgeDeadLetters
 
-**Owner:** rigforge-pipeline · **Severity:** warning
+**Owner:** rigforge-pipeline · **Service:** `rigforge-worker` · **Severity:** warning
 
 ## What fired
 

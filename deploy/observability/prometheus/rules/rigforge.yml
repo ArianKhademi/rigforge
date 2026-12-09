@@ -1,6 +1,11 @@
 # Rigforge alerts. Every rule carries an owner label (Alertmanager routes on
-# it) and a runbook. Thresholds are starting points sized for the current
-# traffic; docs/runbooks/<alert>.md says how each was chosen.
+# it), a service_name label naming the service the alert is about (the label
+# docs/conventions.md maps service.name to, so a tool can join the alert to
+# that service's metrics, logs and traces) and a runbook. The pipeline rules
+# read Redis and the worker's stage histogram, whose series carry no
+# service_name, so they set it statically: rigforge-worker, the job consumer
+# whose work each one describes. Thresholds are starting points sized for the
+# current traffic; docs/runbooks/<alert>.md says how each was chosen.
 groups:
   - name: rigforge-pipeline
     rules:
@@ -12,6 +17,7 @@ groups:
         labels:
           severity: warning
           owner: rigforge-pipeline
+          service_name: rigforge-worker
         annotations:
           summary: "{{ $value | printf \"%.0f\" }} jobs dead-lettered in the last 15 minutes"
           runbook_url: docs/runbooks/RigforgeDeadLetters.md
@@ -25,6 +31,7 @@ groups:
         labels:
           severity: warning
           owner: rigforge-pipeline
+          service_name: rigforge-worker
         annotations:
           summary: "{{ $value }} jobs waiting for a worker for 10+ minutes"
           runbook_url: docs/runbooks/RigforgeQueueBacklog.md
@@ -45,6 +52,7 @@ groups:
         labels:
           severity: warning
           owner: rigforge-pipeline
+          service_name: rigforge-worker
         annotations:
           summary: "p95 of stage {{ $labels.app_stage }} is {{ $value | humanizeDuration }}, 1.5x its 6-hour baseline"
           runbook_url: docs/runbooks/RigforgeStageLatencyRegression.md
@@ -57,6 +65,7 @@ groups:
         labels:
           severity: warning
           owner: rigforge-pipeline
+          service_name: rigforge-worker
         annotations:
           summary: Redis restarted or is down
           runbook_url: docs/runbooks/RigforgeRedisRestarted.md
@@ -64,10 +73,21 @@ groups:
   - name: rigforge-kubernetes
     rules:
       - alert: RigforgeCrashLooping
-        # Needs kube-state-metrics (Kubernetes only).
+        # Needs kube-state-metrics (Kubernetes only). service_name comes from
+        # the crashing container, rigforge-<container>, so an api crash loop
+        # is not filed under the worker. Only rigforge-api and rigforge-worker
+        # also name telemetry; web, issuer, postgres and redis send none.
+        # k8s_namespace and k8s_pod copy kube-state-metrics' namespace and pod
+        # into the convention's names.
         expr: |
-          increase(kube_pod_container_status_restarts_total{namespace="rigforge"}[15m]) >= 3
-          or max by (namespace, pod, container) (kube_pod_container_status_waiting_reason{namespace="rigforge", reason="CrashLoopBackOff"}) == 1
+          label_replace(label_replace(label_replace(
+            (
+              increase(kube_pod_container_status_restarts_total{namespace="rigforge"}[15m]) >= 3
+              or max by (namespace, pod, container) (kube_pod_container_status_waiting_reason{namespace="rigforge", reason="CrashLoopBackOff"}) == 1
+            ),
+            "service_name", "rigforge-$1", "container", "(.+)"),
+            "k8s_namespace", "$1", "namespace", "(.+)"),
+            "k8s_pod", "$1", "pod", "(.+)")
         for: 5m
         labels:
           severity: critical

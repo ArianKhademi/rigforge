@@ -45,7 +45,9 @@ per process start). It also adds `otel_scope_name`.
 Histogram buckets (seconds): 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1,
 2.5, 5, 10, 20, 40, 80, 160, 320, 640. They span retarget (milliseconds)
 to pose on a long clip (tens of seconds) and a visibility-timeout queue
-wait.
+wait. The worker's histograms and the Collector's span metrics use the same
+bounds; the Collector's config writes them as durations (`5ms` ... `640s`),
+since it reads a bare number as nanoseconds.
 
 ## Infrastructure metrics
 

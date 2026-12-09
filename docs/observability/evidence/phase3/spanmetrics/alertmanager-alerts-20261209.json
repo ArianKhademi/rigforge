@@ -1,0 +1,16 @@
+[
+ {
+  "labels": {
+   "alertname": "RigforgeDeadLetters",
+   "db": "db0",
+   "instance": "redis-exporter:9121",
+   "job": "redis",
+   "owner": "rigforge-pipeline",
+   "service_name": "rigforge-worker",
+   "severity": "warning",
+   "stream": "jobs:dead"
+  },
+  "state": "active",
+  "startsAt": "2026-12-09T22:42:12.850Z"
+ }
+]

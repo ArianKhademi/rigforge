@@ -72,6 +72,12 @@ exporter's own normalisation:
 | `app.stage` | `app_stage` |
 | `rigforge.outcome` | `outcome` |
 
+Alert rules (`deploy/observability/prometheus/rules/rigforge.yml`) carry
+`service_name` too, even when the series they read have none (Redis,
+kube-state-metrics): set statically to the service the alert is about, or,
+for a crash loop, from the container. A crash-loop alert also has
+`k8s_namespace` and `k8s_pod`.
+
 ## Logs
 
 Status: the target format. The api already logs JSON lines (Go `slog`) and

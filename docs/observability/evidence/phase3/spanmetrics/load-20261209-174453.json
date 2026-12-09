@@ -1,0 +1,1169 @@
+{
+  "mode": "load",
+  "version": "69b4b7f",
+  "jobs": 10,
+  "concurrency": 2,
+  "wall_s": 91.39,
+  "outcomes": {
+    "done": 10,
+    "failed": 0
+  },
+  "server_e2e": {
+    "n": 10,
+    "min": 4.739,
+    "median": 8.699,
+    "p95": 39.046,
+    "max": 39.046
+  },
+  "server_e2e_by_clip": {
+    "short_360": {
+      "n": 1,
+      "min": 4.947,
+      "median": 4.947,
+      "p95": 4.947,
+      "max": 4.947
+    },
+    "short_720": {
+      "n": 1,
+      "min": 4.739,
+      "median": 4.739,
+      "p95": 4.739,
+      "max": 4.739
+    },
+    "short_1080": {
+      "n": 1,
+      "min": 4.78,
+      "median": 4.78,
+      "p95": 4.78,
+      "max": 4.78
+    },
+    "short_2160": {
+      "n": 1,
+      "min": 4.9,
+      "median": 4.9,
+      "p95": 4.9,
+      "max": 4.9
+    },
+    "medium_360": {
+      "n": 1,
+      "min": 8.616,
+      "median": 8.616,
+      "p95": 8.616,
+      "max": 8.616
+    },
+    "medium_720": {
+      "n": 1,
+      "min": 8.82,
+      "median": 8.82,
+      "p95": 8.82,
+      "max": 8.82
+    },
+    "medium_1080": {
+      "n": 1,
+      "min": 8.782,
+      "median": 8.782,
+      "p95": 8.782,
+      "max": 8.782
+    },
+    "long_360": {
+      "n": 1,
+      "min": 33.609,
+      "median": 33.609,
+      "p95": 33.609,
+      "max": 33.609
+    },
+    "long_720": {
+      "n": 1,
+      "min": 34.312,
+      "median": 34.312,
+      "p95": 34.312,
+      "max": 34.312
+    },
+    "long_1080": {
+      "n": 1,
+      "min": 39.046,
+      "median": 39.046,
+      "p95": 39.046,
+      "max": 39.046
+    }
+  },
+  "stages": {
+    "upload": {
+      "n": 10,
+      "min": 0.016,
+      "median": 0.027,
+      "p95": 0.051,
+      "max": 0.051
+    },
+    "enqueue": {
+      "n": 10,
+      "min": 0.0,
+      "median": 0.0,
+      "p95": 0.001,
+      "max": 0.001
+    },
+    "dequeue": {
+      "n": 10,
+      "min": 0.001,
+      "median": 0.001,
+      "p95": 0.002,
+      "max": 0.002
+    },
+    "download": {
+      "n": 10,
+      "min": 0.003,
+      "median": 0.004,
+      "p95": 0.016,
+      "max": 0.016
+    },
+    "transcode": {
+      "n": 10,
+      "min": 0.163,
+      "median": 0.419,
+      "p95": 1.59,
+      "max": 1.59
+    },
+    "pose": {
+      "n": 10,
+      "min": 4.298,
+      "median": 8.346,
+      "p95": 37.385,
+      "max": 37.385
+    },
+    "retarget": {
+      "n": 10,
+      "min": 0.004,
+      "median": 0.005,
+      "p95": 0.013,
+      "max": 0.013
+    },
+    "export": {
+      "n": 10,
+      "min": 0.003,
+      "median": 0.005,
+      "p95": 0.017,
+      "max": 0.017
+    },
+    "upload_outputs": {
+      "n": 10,
+      "min": 0.016,
+      "median": 0.019,
+      "p95": 0.04,
+      "max": 0.04
+    }
+  },
+  "stages_by_clip": {
+    "short_360": {
+      "upload": {
+        "n": 1,
+        "min": 0.026,
+        "median": 0.026,
+        "p95": 0.026,
+        "max": 0.026
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.002,
+        "median": 0.002,
+        "p95": 0.002,
+        "max": 0.002
+      },
+      "download": {
+        "n": 1,
+        "min": 0.013,
+        "median": 0.013,
+        "p95": 0.013,
+        "max": 0.013
+      },
+      "transcode": {
+        "n": 1,
+        "min": 0.245,
+        "median": 0.245,
+        "p95": 0.245,
+        "max": 0.245
+      },
+      "pose": {
+        "n": 1,
+        "min": 4.617,
+        "median": 4.617,
+        "p95": 4.617,
+        "max": 4.617
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.013,
+        "median": 0.013,
+        "p95": 0.013,
+        "max": 0.013
+      },
+      "export": {
+        "n": 1,
+        "min": 0.006,
+        "median": 0.006,
+        "p95": 0.006,
+        "max": 0.006
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.04,
+        "median": 0.04,
+        "p95": 0.04,
+        "max": 0.04
+      }
+    },
+    "short_720": {
+      "upload": {
+        "n": 1,
+        "min": 0.029,
+        "median": 0.029,
+        "p95": 0.029,
+        "max": 0.029
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.016,
+        "median": 0.016,
+        "p95": 0.016,
+        "max": 0.016
+      },
+      "transcode": {
+        "n": 1,
+        "min": 0.373,
+        "median": 0.373,
+        "p95": 0.373,
+        "max": 0.373
+      },
+      "pose": {
+        "n": 1,
+        "min": 4.314,
+        "median": 4.314,
+        "p95": 4.314,
+        "max": 4.314
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.005,
+        "median": 0.005,
+        "p95": 0.005,
+        "max": 0.005
+      },
+      "export": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.017,
+        "median": 0.017,
+        "p95": 0.017,
+        "max": 0.017
+      }
+    },
+    "short_1080": {
+      "upload": {
+        "n": 1,
+        "min": 0.02,
+        "median": 0.02,
+        "p95": 0.02,
+        "max": 0.02
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.003,
+        "median": 0.003,
+        "p95": 0.003,
+        "max": 0.003
+      },
+      "transcode": {
+        "n": 1,
+        "min": 0.341,
+        "median": 0.341,
+        "p95": 0.341,
+        "max": 0.341
+      },
+      "pose": {
+        "n": 1,
+        "min": 4.405,
+        "median": 4.405,
+        "p95": 4.405,
+        "max": 4.405
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "export": {
+        "n": 1,
+        "min": 0.003,
+        "median": 0.003,
+        "p95": 0.003,
+        "max": 0.003
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.019,
+        "median": 0.019,
+        "p95": 0.019,
+        "max": 0.019
+      }
+    },
+    "short_2160": {
+      "upload": {
+        "n": 1,
+        "min": 0.051,
+        "median": 0.051,
+        "p95": 0.051,
+        "max": 0.051
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.009,
+        "median": 0.009,
+        "p95": 0.009,
+        "max": 0.009
+      },
+      "transcode": {
+        "n": 1,
+        "min": 0.56,
+        "median": 0.56,
+        "p95": 0.56,
+        "max": 0.56
+      },
+      "pose": {
+        "n": 1,
+        "min": 4.298,
+        "median": 4.298,
+        "p95": 4.298,
+        "max": 4.298
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "export": {
+        "n": 1,
+        "min": 0.003,
+        "median": 0.003,
+        "p95": 0.003,
+        "max": 0.003
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.017,
+        "median": 0.017,
+        "p95": 0.017,
+        "max": 0.017
+      }
+    },
+    "medium_360": {
+      "upload": {
+        "n": 1,
+        "min": 0.016,
+        "median": 0.016,
+        "p95": 0.016,
+        "max": 0.016
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.003,
+        "median": 0.003,
+        "p95": 0.003,
+        "max": 0.003
+      },
+      "transcode": {
+        "n": 1,
+        "min": 0.163,
+        "median": 0.163,
+        "p95": 0.163,
+        "max": 0.163
+      },
+      "pose": {
+        "n": 1,
+        "min": 8.42,
+        "median": 8.42,
+        "p95": 8.42,
+        "max": 8.42
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "export": {
+        "n": 1,
+        "min": 0.005,
+        "median": 0.005,
+        "p95": 0.005,
+        "max": 0.005
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.016,
+        "median": 0.016,
+        "p95": 0.016,
+        "max": 0.016
+      }
+    },
+    "medium_720": {
+      "upload": {
+        "n": 1,
+        "min": 0.02,
+        "median": 0.02,
+        "p95": 0.02,
+        "max": 0.02
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.003,
+        "median": 0.003,
+        "p95": 0.003,
+        "max": 0.003
+      },
+      "transcode": {
+        "n": 1,
+        "min": 0.38,
+        "median": 0.38,
+        "p95": 0.38,
+        "max": 0.38
+      },
+      "pose": {
+        "n": 1,
+        "min": 8.403,
+        "median": 8.403,
+        "p95": 8.403,
+        "max": 8.403
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "export": {
+        "n": 1,
+        "min": 0.005,
+        "median": 0.005,
+        "p95": 0.005,
+        "max": 0.005
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.019,
+        "median": 0.019,
+        "p95": 0.019,
+        "max": 0.019
+      }
+    },
+    "medium_1080": {
+      "upload": {
+        "n": 1,
+        "min": 0.025,
+        "median": 0.025,
+        "p95": 0.025,
+        "max": 0.025
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "transcode": {
+        "n": 1,
+        "min": 0.459,
+        "median": 0.459,
+        "p95": 0.459,
+        "max": 0.459
+      },
+      "pose": {
+        "n": 1,
+        "min": 8.29,
+        "median": 8.29,
+        "p95": 8.29,
+        "max": 8.29
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "export": {
+        "n": 1,
+        "min": 0.005,
+        "median": 0.005,
+        "p95": 0.005,
+        "max": 0.005
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.016,
+        "median": 0.016,
+        "p95": 0.016,
+        "max": 0.016
+      }
+    },
+    "long_360": {
+      "upload": {
+        "n": 1,
+        "min": 0.028,
+        "median": 0.028,
+        "p95": 0.028,
+        "max": 0.028
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "transcode": {
+        "n": 1,
+        "min": 0.542,
+        "median": 0.542,
+        "p95": 0.542,
+        "max": 0.542
+      },
+      "pose": {
+        "n": 1,
+        "min": 33.013,
+        "median": 33.013,
+        "p95": 33.013,
+        "max": 33.013
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.007,
+        "median": 0.007,
+        "p95": 0.007,
+        "max": 0.007
+      },
+      "export": {
+        "n": 1,
+        "min": 0.016,
+        "median": 0.016,
+        "p95": 0.016,
+        "max": 0.016
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.022,
+        "median": 0.022,
+        "p95": 0.022,
+        "max": 0.022
+      }
+    },
+    "long_720": {
+      "upload": {
+        "n": 1,
+        "min": 0.029,
+        "median": 0.029,
+        "p95": 0.029,
+        "max": 0.029
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.004,
+        "median": 0.004,
+        "p95": 0.004,
+        "max": 0.004
+      },
+      "transcode": {
+        "n": 1,
+        "min": 1.3,
+        "median": 1.3,
+        "p95": 1.3,
+        "max": 1.3
+      },
+      "pose": {
+        "n": 1,
+        "min": 32.954,
+        "median": 32.954,
+        "p95": 32.954,
+        "max": 32.954
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.007,
+        "median": 0.007,
+        "p95": 0.007,
+        "max": 0.007
+      },
+      "export": {
+        "n": 1,
+        "min": 0.015,
+        "median": 0.015,
+        "p95": 0.015,
+        "max": 0.015
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.025,
+        "median": 0.025,
+        "p95": 0.025,
+        "max": 0.025
+      }
+    },
+    "long_1080": {
+      "upload": {
+        "n": 1,
+        "min": 0.047,
+        "median": 0.047,
+        "p95": 0.047,
+        "max": 0.047
+      },
+      "enqueue": {
+        "n": 1,
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "dequeue": {
+        "n": 1,
+        "min": 0.001,
+        "median": 0.001,
+        "p95": 0.001,
+        "max": 0.001
+      },
+      "download": {
+        "n": 1,
+        "min": 0.007,
+        "median": 0.007,
+        "p95": 0.007,
+        "max": 0.007
+      },
+      "transcode": {
+        "n": 1,
+        "min": 1.59,
+        "median": 1.59,
+        "p95": 1.59,
+        "max": 1.59
+      },
+      "pose": {
+        "n": 1,
+        "min": 37.385,
+        "median": 37.385,
+        "p95": 37.385,
+        "max": 37.385
+      },
+      "retarget": {
+        "n": 1,
+        "min": 0.008,
+        "median": 0.008,
+        "p95": 0.008,
+        "max": 0.008
+      },
+      "export": {
+        "n": 1,
+        "min": 0.017,
+        "median": 0.017,
+        "p95": 0.017,
+        "max": 0.017
+      },
+      "upload_outputs": {
+        "n": 1,
+        "min": 0.032,
+        "median": 0.032,
+        "p95": 0.032,
+        "max": 0.032
+      }
+    }
+  },
+  "slowest_stage_counts": {
+    "pose": 10
+  },
+  "slowest_stage_share_of_work": {
+    "n": 10,
+    "min": 0.879,
+    "median": 0.949,
+    "p95": 0.982,
+    "max": 0.982
+  },
+  "runs": [
+    {
+      "clip": "short_360",
+      "trace_id": "243a387ccb4e1fa2608c09e11fe2024d",
+      "job_id": "d384e720-fdd9-4eab-8c40-2d38866407b8",
+      "asset_id": "d111e5d0-7797-4142-877e-93bc696d7aa9",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.026112375024240464,
+      "client_e2e_s": 4.972128333000001,
+      "server_e2e_s": 4.947403907775879,
+      "note": "",
+      "stages": {
+        "enqueue": 0.0008,
+        "retarget": 0.0135,
+        "export": 0.0057,
+        "upload_outputs": 0.0404,
+        "dequeue": 0.0021,
+        "download": 0.0135,
+        "transcode": 0.2447,
+        "pose": 4.6167,
+        "upload": 0.0261
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 48,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "short_720",
+      "trace_id": "eb02721d909064be5a0b26aea9bbd93e",
+      "job_id": "ee9cdb6e-b332-4bac-96bd-704429f1ba3a",
+      "asset_id": "675f014f-5990-4c77-b37a-50c522633f52",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.02860133396461606,
+      "client_e2e_s": 4.766254458983894,
+      "server_e2e_s": 4.7385008335113525,
+      "note": "",
+      "stages": {
+        "enqueue": 0.0003,
+        "dequeue": 0.0012,
+        "download": 0.0162,
+        "transcode": 0.3735,
+        "pose": 4.3141,
+        "retarget": 0.0048,
+        "export": 0.0035,
+        "upload_outputs": 0.0172,
+        "upload": 0.0286
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 49,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "short_1080",
+      "trace_id": "4f6bb55ecb3887ad9bb5bba177d3afc9",
+      "job_id": "3b95fbbb-0b05-4e89-a229-fb5ab351d0dd",
+      "asset_id": "ae04d0b7-f57d-441a-9f65-5fbeadf73535",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.01981954200891778,
+      "client_e2e_s": 4.79998012498254,
+      "server_e2e_s": 4.780137062072754,
+      "note": "",
+      "stages": {
+        "dequeue": 0.0005,
+        "download": 0.003,
+        "transcode": 0.3414,
+        "pose": 4.4046,
+        "retarget": 0.0035,
+        "export": 0.0033,
+        "upload_outputs": 0.0187,
+        "upload": 0.0198,
+        "enqueue": 0.0002
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 48,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "short_2160",
+      "trace_id": "078e86e5666659a53c221161a94de1b6",
+      "job_id": "ef26b7d2-3a10-4379-9508-c15bbf0a3ec9",
+      "asset_id": "de34e09a-1b99-4025-94fb-e1f06446777d",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.05098495801212266,
+      "client_e2e_s": 4.9495660830289125,
+      "server_e2e_s": 4.900147199630737,
+      "note": "",
+      "stages": {
+        "enqueue": 0.0006,
+        "upload_outputs": 0.0169,
+        "dequeue": 0.0013,
+        "download": 0.0092,
+        "transcode": 0.5598,
+        "pose": 4.2976,
+        "retarget": 0.0035,
+        "export": 0.0032,
+        "upload": 0.0509
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 49,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "medium_360",
+      "trace_id": "f1f99badf8efa229b5f06c5e8400e548",
+      "job_id": "6846048e-ebc2-46ae-8eca-33236fdcdf9a",
+      "asset_id": "f670a2b2-158f-4aad-aa0f-10981b9bcc42",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.015724791039247066,
+      "client_e2e_s": 8.631460708042141,
+      "server_e2e_s": 8.615766048431396,
+      "note": "",
+      "stages": {
+        "dequeue": 0.0013,
+        "download": 0.0027,
+        "transcode": 0.1634,
+        "pose": 8.4199,
+        "retarget": 0.0039,
+        "export": 0.005,
+        "upload_outputs": 0.016,
+        "upload": 0.0157,
+        "enqueue": 0.0002
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 56,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "medium_720",
+      "trace_id": "3e0530d84d6c45b896c86f83500c3bc5",
+      "job_id": "d7dbbf1e-ec41-434b-a36e-f84f053fea55",
+      "asset_id": "fedc9ae2-99ac-4219-b90b-6342a985b010",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.020173249999061227,
+      "client_e2e_s": 8.841510583995841,
+      "server_e2e_s": 8.820255994796753,
+      "note": "",
+      "stages": {
+        "upload": 0.0201,
+        "dequeue": 0.0008,
+        "download": 0.0032,
+        "transcode": 0.3796,
+        "pose": 8.4026,
+        "retarget": 0.0045,
+        "export": 0.0053,
+        "upload_outputs": 0.019,
+        "enqueue": 0.0002
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 56,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "medium_1080",
+      "trace_id": "1220586abf8314c4ac132c041420bca4",
+      "job_id": "6811982d-1a60-42dc-bbb0-389c3e9393f2",
+      "asset_id": "ab4273ff-f83e-41f4-859b-f39be3de0a2e",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.025465750019066036,
+      "client_e2e_s": 8.808296333008911,
+      "server_e2e_s": 8.782421827316284,
+      "note": "",
+      "stages": {
+        "dequeue": 0.0012,
+        "download": 0.0036,
+        "transcode": 0.4594,
+        "pose": 8.2899,
+        "retarget": 0.0038,
+        "export": 0.0051,
+        "upload_outputs": 0.0156,
+        "upload": 0.0254,
+        "enqueue": 0.0002
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 56,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "long_360",
+      "trace_id": "4848648d4244cc96d154fa62effa0e18",
+      "job_id": "9e17742d-a091-45aa-8ab6-66700b1c332d",
+      "asset_id": "e9aa8c54-79ac-4dd4-aa83-1ab28b87eb11",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.027879666013177484,
+      "client_e2e_s": 33.637504791026004,
+      "server_e2e_s": 33.60917806625366,
+      "note": "",
+      "stages": {
+        "upload": 0.0278,
+        "enqueue": 0.0001,
+        "dequeue": 0.0011,
+        "download": 0.0039,
+        "transcode": 0.5416,
+        "pose": 33.0131,
+        "retarget": 0.0066,
+        "export": 0.0162,
+        "upload_outputs": 0.0225
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 109,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "long_720",
+      "trace_id": "e75412f68907aecb424f27a28cdd63b6",
+      "job_id": "d9a18b8f-9ebd-42de-9d61-864e60e9e212",
+      "asset_id": "998b42f6-7c39-48b7-8adf-29d561b7e025",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.02893024997320026,
+      "client_e2e_s": 34.342103915987536,
+      "server_e2e_s": 34.31246304512024,
+      "note": "",
+      "stages": {
+        "upload": 0.0289,
+        "enqueue": 0.0002,
+        "dequeue": 0.0006,
+        "download": 0.0044,
+        "transcode": 1.3003,
+        "pose": 32.9544,
+        "retarget": 0.0067,
+        "export": 0.0155,
+        "upload_outputs": 0.0249
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 110,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    },
+    {
+      "clip": "long_1080",
+      "trace_id": "36d878f24e070927c68deda237b5baea",
+      "job_id": "648003c0-d160-442f-912f-9e52f4eab49a",
+      "asset_id": "2d6f763d-cd82-408e-81bf-efeba58e2d67",
+      "status": "done",
+      "attempts": 1,
+      "error": null,
+      "upload_s": 0.04670429200632498,
+      "client_e2e_s": 38.97659441700671,
+      "server_e2e_s": 39.04578495025635,
+      "note": "",
+      "stages": {
+        "upload": 0.0467,
+        "enqueue": 0.0002,
+        "dequeue": 0.001,
+        "download": 0.007,
+        "transcode": 1.5896,
+        "pose": 37.3848,
+        "retarget": 0.0078,
+        "export": 0.0171,
+        "upload_outputs": 0.0321
+      },
+      "slowest_stage": "pose",
+      "outcomes": [
+        "success"
+      ],
+      "reclaimed": false,
+      "span_count": 119,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    }
+  ]
+}
