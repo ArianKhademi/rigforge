@@ -1,6 +1,9 @@
 # RigforgeCrashLooping
 
-**Owner:** rigforge-pipeline · **Severity:** critical
+**Owner:** rigforge-pipeline · **Service:** the crashing container's, `rigforge-<container>` (`rigforge-api`, `rigforge-worker`, ...) · **Severity:** critical
+
+The alert also carries `k8s_namespace` and `k8s_pod`, the names the logs use
+(see Check below).
 
 ## What fired
 

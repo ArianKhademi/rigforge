@@ -14,7 +14,7 @@ tests:
       - eval_time: 20m
         alertname: RigforgeDeadLetters
         exp_alerts:
-          - exp_labels: {severity: warning, owner: rigforge-pipeline, stream: "jobs:dead"}
+          - exp_labels: {severity: warning, owner: rigforge-pipeline, service_name: rigforge-worker, stream: "jobs:dead"}
             exp_annotations: {runbook_url: "docs/runbooks/RigforgeDeadLetters.md", summary: "2 jobs dead-lettered in the last 15 minutes"}
 
   - name: backlog fires after 10 minutes of lag
@@ -29,7 +29,7 @@ tests:
       - eval_time: 20m
         alertname: RigforgeQueueBacklog
         exp_alerts:
-          - exp_labels: {severity: warning, owner: rigforge-pipeline, stream: jobs}
+          - exp_labels: {severity: warning, owner: rigforge-pipeline, service_name: rigforge-worker, stream: jobs}
             exp_annotations: {runbook_url: "docs/runbooks/RigforgeQueueBacklog.md", summary: "8 jobs waiting for a worker for 10+ minutes"}
 
   - name: a Redis restart fires, steady uptime does not
@@ -46,7 +46,7 @@ tests:
       - eval_time: 12m
         alertname: RigforgeRedisRestarted
         exp_alerts:
-          - exp_labels: {severity: warning, owner: rigforge-pipeline}
+          - exp_labels: {severity: warning, owner: rigforge-pipeline, service_name: rigforge-worker}
             exp_annotations: {runbook_url: "docs/runbooks/RigforgeRedisRestarted.md", summary: "Redis restarted or is down"}
 
   - name: crash looping fires on 3 restarts
@@ -58,8 +58,20 @@ tests:
       - eval_time: 16m
         alertname: RigforgeCrashLooping
         exp_alerts:
-          - exp_labels: {severity: critical, owner: rigforge-pipeline, namespace: rigforge, pod: worker-1, container: worker}
+          - exp_labels: {severity: critical, owner: rigforge-pipeline, service_name: rigforge-worker, namespace: rigforge, pod: worker-1, container: worker, k8s_namespace: rigforge, k8s_pod: worker-1}
             exp_annotations: {runbook_url: "docs/runbooks/RigforgeCrashLooping.md", summary: "worker-1/worker is crash-looping"}
+
+  - name: an api crash loop is labelled as the api, not the worker
+    interval: 1m
+    input_series:
+      - series: 'kube_pod_container_status_waiting_reason{namespace="rigforge", pod="api-7d9f", container="api", reason="CrashLoopBackOff"}'
+        values: '0x5 1x10'
+    alert_rule_test:
+      - eval_time: 12m
+        alertname: RigforgeCrashLooping
+        exp_alerts:
+          - exp_labels: {severity: critical, owner: rigforge-pipeline, service_name: rigforge-api, namespace: rigforge, pod: api-7d9f, container: api, k8s_namespace: rigforge, k8s_pod: api-7d9f}
+            exp_annotations: {runbook_url: "docs/runbooks/RigforgeCrashLooping.md", summary: "api-7d9f/api is crash-looping"}
 
   - name: a stage p95 regression fires, a steady stage does not
     interval: 1m
@@ -87,5 +99,5 @@ tests:
       - eval_time: 445m
         alertname: RigforgeStageLatencyRegression
         exp_alerts:
-          - exp_labels: {severity: warning, owner: rigforge-pipeline, app_stage: transcode}
+          - exp_labels: {severity: warning, owner: rigforge-pipeline, service_name: rigforge-worker, app_stage: transcode}
             exp_annotations: {runbook_url: "docs/runbooks/RigforgeStageLatencyRegression.md", summary: "p95 of stage transcode is 4.775s, 1.5x its 6-hour baseline"}

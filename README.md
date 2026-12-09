@@ -395,7 +395,7 @@ flowchart LR
 
 **Loki, not OpenSearch.** The logs are only ever looked up by service, pod and trace id. Loki indexes just those labels and keeps the rest as structured metadata, so it runs as one small process next to Tempo with the same storage model. OpenSearch would bring a JVM with a 1 GiB default heap and a full-text index, on a 4 GB hosted VM, for queries this pipeline never makes.
 
-**Alerts.** Each alert has an `owner` label that Alertmanager routes on, and a runbook ([docs/runbooks](docs/runbooks)). All have promtool unit tests in CI.
+**Alerts.** Each alert has an `owner` label that Alertmanager routes on, a `service_name` label naming the service it is about (the label [conventions](docs/conventions.md) maps `service.name` to, so a tool can join an alert to that service's telemetry), and a runbook ([docs/runbooks](docs/runbooks)). All have promtool unit tests in CI.
 
 | Alert | Fires when |
 | --- | --- |

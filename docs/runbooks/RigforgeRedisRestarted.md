@@ -1,6 +1,6 @@
 # RigforgeRedisRestarted
 
-**Owner:** rigforge-pipeline · **Severity:** warning
+**Owner:** rigforge-pipeline · **Service:** `rigforge-worker` (Redis is its job queue and sends no telemetry of its own) · **Severity:** warning
 
 ## What fired
 
