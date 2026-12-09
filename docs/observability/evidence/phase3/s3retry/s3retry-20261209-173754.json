@@ -1,0 +1,211 @@
+{
+  "mode": "s3retry",
+  "version": "69b4b7f",
+  "toxicity": 1.0,
+  "results": [
+    {
+      "clip": "short_720",
+      "trace_id": "606c0cf9c4d26a2492a5fecceb05a5a4",
+      "job_id": "8b525084-9924-419b-9070-0174d9b290ad",
+      "asset_id": "3053d4f1-082f-48b3-96b9-76072e256d5c",
+      "status": "failed",
+      "attempts": 3,
+      "error": "ConnectionClosedError: Connection was closed before we received a valid response from endpoint URL: \"http://toxiproxy:9000/rigforge-dev/assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4\".",
+      "upload_s": 0.022535292024258524,
+      "client_e2e_s": 43.50545412499923,
+      "server_e2e_s": 43.47703289985657,
+      "note": "S3 reset 100%",
+      "stages": {
+        "upload": 0.0225,
+        "enqueue": 0.0003,
+        "dequeue": 0.0058,
+        "download": 27.12
+      },
+      "slowest_stage": "download",
+      "outcomes": [
+        "retry",
+        "retry",
+        "dead_letter"
+      ],
+      "reclaimed": false,
+      "span_count": 52,
+      "services": [
+        "rigforge-api",
+        "rigforge-loadgen",
+        "rigforge-worker"
+      ]
+    }
+  ],
+  "storage_spans": {
+    "606c0cf9c4d26a2492a5fecceb05a5a4": [
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 12.5703,
+        "rigforge.s3.attempts": "5",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "5",
+        "rigforge.s3.retries": "4",
+        "events": [
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855824758146885,
+            "attrs": {
+              "rigforge.s3.attempt": "1",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855825256706636,
+            "attrs": {
+              "rigforge.s3.attempt": "2",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855827210807553,
+            "attrs": {
+              "rigforge.s3.attempt": "3",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855831088307222,
+            "attrs": {
+              "rigforge.s3.attempt": "4",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855837315263835,
+            "attrs": {
+              "rigforge.s3.attempt": "5",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          }
+        ]
+      },
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 9.3329,
+        "rigforge.s3.attempts": "5",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "5",
+        "rigforge.s3.retries": "4",
+        "events": [
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855843438334713,
+            "attrs": {
+              "rigforge.s3.attempt": "1",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855844229817505,
+            "attrs": {
+              "rigforge.s3.attempt": "2",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855844815193172,
+            "attrs": {
+              "rigforge.s3.attempt": "3",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855847226303174,
+            "attrs": {
+              "rigforge.s3.attempt": "4",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855852764429593,
+            "attrs": {
+              "rigforge.s3.attempt": "5",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          }
+        ]
+      },
+      {
+        "span": "download source",
+        "service": "rigforge-worker",
+        "duration_s": 5.2167,
+        "rigforge.s3.attempts": "5",
+        "rigforge.s3.calls": "1",
+        "rigforge.s3.max_attempt": "5",
+        "rigforge.s3.retries": "4",
+        "events": [
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855863015518333,
+            "attrs": {
+              "rigforge.s3.attempt": "1",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855863095055458,
+            "attrs": {
+              "rigforge.s3.attempt": "2",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855863969426709,
+            "attrs": {
+              "rigforge.s3.attempt": "3",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855866994283752,
+            "attrs": {
+              "rigforge.s3.attempt": "4",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          },
+          {
+            "name": "s3.attempt_failed",
+            "time": 1796855868216299128,
+            "attrs": {
+              "rigforge.s3.attempt": "5",
+              "rigforge.s3.operation": "GetObject",
+              "error.type": "ConnectionClosedError"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

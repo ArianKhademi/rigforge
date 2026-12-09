@@ -12,6 +12,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
+from botocore.exceptions import ClientError
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
@@ -130,3 +131,22 @@ def test_no_retries_and_no_tracing(s3, tmp_path):
     # Without a recording span nothing is recorded and nothing breaks.
     s3.download("uploads/a.mp4", tmp_path / "a.mp4")
     assert FlakyS3.requests == ["GET"]
+
+
+def test_client_uses_standard_mode_with_the_stated_attempt_budget(s3):
+    assert s3.client.meta.config.retries == {"mode": "standard", "total_max_attempts": storage_mod.TOTAL_ATTEMPTS}
+
+
+def test_a_failing_download_stops_after_the_attempt_budget(s3, tracer, tmp_path):
+    tracer, exporter = tracer
+    FlakyS3.failures_left = 100  # every request fails
+    with pytest.raises(ClientError), tracer.start_as_current_span("download source"):
+        s3.download("uploads/a.mp4", tmp_path / "a.mp4")
+
+    assert FlakyS3.requests == ["GET"] * storage_mod.TOTAL_ATTEMPTS
+    [span] = exporter.get_finished_spans()
+    a = span.attributes
+    assert (a[storage_mod.CALLS], a[storage_mod.ATTEMPTS]) == (1, storage_mod.TOTAL_ATTEMPTS)
+    assert a[storage_mod.MAX_ATTEMPT] == storage_mod.TOTAL_ATTEMPTS
+    failed = [e for e in span.events if e.name == "s3.attempt_failed"]
+    assert len(failed) == storage_mod.TOTAL_ATTEMPTS

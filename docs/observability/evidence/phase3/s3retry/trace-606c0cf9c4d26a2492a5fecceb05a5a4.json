@@ -1,0 +1,1090 @@
+[
+ {
+  "service": "rigforge-loadgen",
+  "name": "upload and process",
+  "span_id": "8e6d8a30fe59c95a",
+  "parent": "",
+  "start": 1796855824730285000,
+  "end": 1796855868235049000,
+  "attrs": {
+   "rigforge.clip": "short_720"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-loadgen",
+  "name": "upload",
+  "span_id": "913e661674a4a5d4",
+  "parent": "8e6d8a30fe59c95a",
+  "start": 1796855824730314000,
+  "end": 1796855824752815000,
+  "attrs": {
+   "app.stage": "upload"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-loadgen",
+  "name": "PUT part",
+  "span_id": "d8a66cf679c6dd32",
+  "parent": "913e661674a4a5d4",
+  "start": 1796855824739005000,
+  "end": 1796855824744312000,
+  "attrs": {
+   "aws.s3.part_number": "1",
+   "rigforge.bytes": "346599"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "POST /api/uploads",
+  "span_id": "50990750886d3220",
+  "parent": "913e661674a4a5d4",
+  "start": 1796855824732056885,
+  "end": 1796855824736453718,
+  "attrs": {
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.16",
+   "network.peer.port": "49792",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.16",
+   "network.protocol.version": "1.1",
+   "pyroscope.profile.id": "50990750886d3220",
+   "http.response.body.size": "134",
+   "http.response.status_code": "201",
+   "http.request.method": "POST",
+   "url.path": "/api/uploads",
+   "server.address": "rigforge-api",
+   "http.route": "/api/uploads"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "POST /api/uploads/:id/parts",
+  "span_id": "2c1a0c0035aa2f2b",
+  "parent": "913e661674a4a5d4",
+  "start": 1796855824737606927,
+  "end": 1796855824738342302,
+  "attrs": {
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.16",
+   "network.peer.port": "49808",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.16",
+   "network.protocol.version": "1.1",
+   "pyroscope.profile.id": "2c1a0c0035aa2f2b",
+   "http.response.body.size": "622",
+   "http.response.status_code": "200",
+   "http.request.method": "POST",
+   "url.path": "/api/uploads/fadb14b9-9c38-415f-810c-8998a2c40686/parts",
+   "server.address": "rigforge-api",
+   "http.route": "/api/uploads/:id/parts"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "PUT /api/uploads/:id/parts/:n",
+  "span_id": "f2207f234793e4ea",
+  "parent": "913e661674a4a5d4",
+  "start": 1796855824745589719,
+  "end": 1796855824746742428,
+  "attrs": {
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.16",
+   "network.peer.port": "49822",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.16",
+   "network.protocol.version": "1.1",
+   "pyroscope.profile.id": "f2207f234793e4ea",
+   "http.response.body.size": "101",
+   "http.response.status_code": "200",
+   "http.request.method": "PUT",
+   "url.path": "/api/uploads/fadb14b9-9c38-415f-810c-8998a2c40686/parts/1",
+   "server.address": "rigforge-api",
+   "http.route": "/api/uploads/:id/parts/:n"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "POST /api/uploads/:id/complete",
+  "span_id": "a03cf1dc510fdabc",
+  "parent": "913e661674a4a5d4",
+  "start": 1796855824747602635,
+  "end": 1796855824752383552,
+  "attrs": {
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.16",
+   "network.peer.port": "49828",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.16",
+   "network.protocol.version": "1.1",
+   "pyroscope.profile.id": "a03cf1dc510fdabc",
+   "http.response.body.size": "97",
+   "http.response.status_code": "201",
+   "http.request.method": "POST",
+   "url.path": "/api/uploads/fadb14b9-9c38-415f-810c-8998a2c40686/complete",
+   "server.address": "rigforge-api",
+   "http.route": "/api/uploads/:id/complete"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "s3 CreateMultipartUpload",
+  "span_id": "1e57680bf092daf6",
+  "parent": "50990750886d3220",
+  "start": 1796855824732482719,
+  "end": 1796855824735813594,
+  "attrs": {
+   "rpc.system": "s3",
+   "rpc.method": "CreateMultipartUpload",
+   "aws.s3.key": "assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4",
+   "app.stage": "upload"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres INSERT",
+  "span_id": "8e5a92dfab9a84ea",
+  "parent": "50990750886d3220",
+  "start": 1796855824735966927,
+  "end": 1796855824736369094,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\tINSERT INTO uploads (id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\t\t\tpart_count, object_key, s3_upload_id, status)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)\n\t\tRETURNING created_at, updated_at",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "0fc6c85a6352406f",
+  "parent": "2c1a0c0035aa2f2b",
+  "start": 1796855824737669719,
+  "end": 1796855824737884427,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "s3 PresignUploadPart",
+  "span_id": "8d80edfce4ed855b",
+  "parent": "2c1a0c0035aa2f2b",
+  "start": 1796855824737917052,
+  "end": 1796855824738285052,
+  "attrs": {
+   "rpc.system": "s3",
+   "rpc.method": "PresignUploadPart",
+   "aws.s3.key": "assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4",
+   "app.stage": "upload",
+   "aws.s3.part_number": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "a10ff18ea7a756a4",
+  "parent": "f2207f234793e4ea",
+  "start": 1796855824745697260,
+  "end": 1796855824745924468,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres WITH",
+  "span_id": "d2326c1b94410a68",
+  "parent": "f2207f234793e4ea",
+  "start": 1796855824745959469,
+  "end": 1796855824746686094,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\tWITH touched AS (\n\t\t\tUPDATE uploads SET updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'\n\t\t\tRETURNING id\n\t\t)\n\t\tINSERT INTO upload_parts (upload_id, part_number, etag)\n\t\tSELECT id, $2, $3 FROM touched\n\t\tON CONFLICT (upload_id, part_number) DO UPDATE SET\n\t\t\tetag = EXCLUDED.etag,\n\t\t\trecorded_at = CASE WHEN upload_parts.etag = EXCLUDED.etag\n\t\t\t\tTHEN upload_parts.recorded_at ELSE now() END\n\t\tRETURNING part_number, etag, recorded_at",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "37a928e9255f0500",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824747654760,
+  "end": 1796855824747739927,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, user_id, asset_id, filename, content_type, size_bytes, part_size,\n\tpart_count, object_key, s3_upload_id, status, created_at, updated_at FROM uploads WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "9540c27edf782362",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824747755302,
+  "end": 1796855824747893885,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\tSELECT part_number, etag, recorded_at FROM upload_parts\n\t\tWHERE upload_id = $1 ORDER BY part_number",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "s3 CompleteMultipartUpload",
+  "span_id": "3a78d311a05de8b8",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824747911177,
+  "end": 1796855824750165635,
+  "attrs": {
+   "rpc.system": "s3",
+   "rpc.method": "CompleteMultipartUpload",
+   "aws.s3.key": "assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4",
+   "app.stage": "upload",
+   "rigforge.parts": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "s3 HeadObject",
+  "span_id": "4236f58f87889e79",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824750180760,
+  "end": 1796855824750764927,
+  "attrs": {
+   "rpc.system": "s3",
+   "rpc.method": "HeadObject",
+   "aws.s3.key": "assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4",
+   "app.stage": "upload",
+   "rigforge.object.size": "346599"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres BEGIN",
+  "span_id": "8959c8999250e118",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824750776760,
+  "end": 1796855824750838760,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "begin",
+   "db.response.returned_rows": "0"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres UPDATE",
+  "span_id": "1d249a4d944d7ac0",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824750843552,
+  "end": 1796855824750981593,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\t\tUPDATE uploads SET status = 'completed', updated_at = now()\n\t\t\tWHERE id = $1 AND status = 'uploading'",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres INSERT",
+  "span_id": "0c70254dc695eca0",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824750988927,
+  "end": 1796855824751059052,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\t\tINSERT INTO assets (id, user_id, name, source_key, source_size, content_type, status)\n\t\t\tVALUES ($1, $2, $3, $4, $5, $6, $7)\n\t\t\tRETURNING created_at, updated_at",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres INSERT",
+  "span_id": "e147e6ee05503b6a",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824751062635,
+  "end": 1796855824751239219,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "\n\t\tINSERT INTO jobs (id, asset_id, user_id, type, character_id, status, attempt, max_attempts)\n\t\tVALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n\t\tRETURNING created_at, updated_at",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres COMMIT",
+  "span_id": "5d76f31fc232d0f1",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824751247594,
+  "end": 1796855824751476594,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "commit",
+   "db.response.returned_rows": "0"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "jobs publish",
+  "span_id": "8bc0d12ef0189fe8",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824751492385,
+  "end": 1796855824751830427,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.operation.type": "send",
+   "messaging.destination.name": "jobs",
+   "rigforge.job.id": "8b525084-9924-419b-9070-0174d9b290ad",
+   "rigforge.job.attempt": "1",
+   "app.stage": "enqueue",
+   "messaging.message.id": "1796855824751-0"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres UPDATE",
+  "span_id": "e874d2cb17836210",
+  "parent": "a03cf1dc510fdabc",
+  "start": 1796855824751838552,
+  "end": 1796855824752289718,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "UPDATE jobs SET enqueued_at = now() WHERE id = $1 AND enqueued_at IS NULL",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "db115d1371defa13",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855824753926094,
+  "end": 1796855824754018261,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "23204d1fd5c29262",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855824754576094,
+  "end": 1796855824754783344,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "ee6c9bab39b17978",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855829755667055,
+  "end": 1796855829755930055,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "974f853daa95dedc",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855834755140543,
+  "end": 1796855834755637626,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "5559dacf65f80d2f",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855837332762502,
+  "end": 1796855837332966127,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "f1198e630954808c",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855839754329295,
+  "end": 1796855839754616753,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "f873fcc0846fab03",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855843433688880,
+  "end": 1796855843433887005,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "cded71019e722b1e",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855844754057839,
+  "end": 1796855844754239047,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "8c2d60b141dc66d5",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855849754312216,
+  "end": 1796855849754557133,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "6345326bf9aebfd7",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855852774573676,
+  "end": 1796855852774844301,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "06e5abf6fabc73ff",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855854755053969,
+  "end": 1796855854755623802,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "dequeue",
+  "span_id": "1483f29bd781c6ae",
+  "parent": "8bc0d12ef0189fe8",
+  "start": 1796855824751000000,
+  "end": 1796855824752210094,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.destination.name": "jobs",
+   "messaging.message.id": "1796855824751-0",
+   "messaging.consumer.group.name": "workers",
+   "rigforge.job.id": "8b525084-9924-419b-9070-0174d9b290ad",
+   "rigforge.job.attempt": "1",
+   "rigforge.job.reclaimed": false,
+   "rigforge.worker": "f584fdb6e4de-1",
+   "app.stage": "dequeue",
+   "messaging.operation.type": "receive",
+   "pyroscope.profile.id": "1483f29bd781c6ae"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "process job",
+  "span_id": "4401931edbd37623",
+  "parent": "8bc0d12ef0189fe8",
+  "start": 1796855824752325927,
+  "end": 1796855837332595210,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.destination.name": "jobs",
+   "messaging.message.id": "1796855824751-0",
+   "messaging.consumer.group.name": "workers",
+   "rigforge.job.id": "8b525084-9924-419b-9070-0174d9b290ad",
+   "rigforge.job.attempt": "1",
+   "rigforge.job.reclaimed": false,
+   "rigforge.worker": "f584fdb6e4de-1",
+   "messaging.operation.type": "process",
+   "pyroscope.profile.id": "4401931edbd37623",
+   "rigforge.outcome": "retry"
+  },
+  "status": "STATUS_CODE_ERROR",
+  "events": [
+   {
+    "name": "exception",
+    "time": 1796855837326732877,
+    "attrs": {
+     "exception.type": "botocore.exceptions.ConnectionClosedError",
+     "exception.message": "Connection was closed before we received a valid response from endpoint URL: \"http://toxiproxy:9000/rigforge-dev/assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4\".",
+     "exception.stacktrace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 540, in _make_request\n    response = conn.getresponse()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connection.py\", line 638, in getresponse\n    httplib_response = super().getresponse()\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1443, in getresponse\n    response.begin()\n  File \"/usr/local/lib/python3.11/http/client.py\", line 337, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 298, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/socket.py\", line 718, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nConnectionResetError: [Errno 104] Connection reset by peer\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/botocore/httpsession.py\", line 509, in send\n    urllib_response = conn.urlopen(\n                      ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py\", line 485, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/util.py\", line 38, in reraise\n    raise value.with_traceback(tb)\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793",
+     "exception.escaped": "False"
+    }
+   }
+  ]
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "download source",
+  "span_id": "3e3827da61e1e685",
+  "parent": "4401931edbd37623",
+  "start": 1796855824754658344,
+  "end": 1796855837324984627,
+  "attrs": {
+   "app.stage": "download",
+   "rigforge.s3.calls": "1",
+   "rigforge.s3.attempts": "5",
+   "rigforge.s3.retries": "4",
+   "rigforge.s3.max_attempt": "5"
+  },
+  "status": "STATUS_CODE_ERROR",
+  "events": [
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855824758146885,
+    "attrs": {
+     "rigforge.s3.attempt": "1",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855825256706636,
+    "attrs": {
+     "rigforge.s3.attempt": "2",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855827210807553,
+    "attrs": {
+     "rigforge.s3.attempt": "3",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855831088307222,
+    "attrs": {
+     "rigforge.s3.attempt": "4",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855837315263835,
+    "attrs": {
+     "rigforge.s3.attempt": "5",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "exception",
+    "time": 1796855837324951044,
+    "attrs": {
+     "exception.type": "botocore.exceptions.ConnectionClosedError",
+     "exception.message": "Connection was closed before we received a valid response from endpoint URL: \"http://toxiproxy:9000/rigforge-dev/assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4\".",
+     "exception.stacktrace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 540, in _make_request\n    response = conn.getresponse()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connection.py\", line 638, in getresponse\n    httplib_response = super().getresponse()\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1443, in getresponse\n    response.begin()\n  File \"/usr/local/lib/python3.11/http/client.py\", line 337, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 298, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/socket.py\", line 718, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nConnectionResetError: [Errno 104] Connection reset by peer\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/botocore/httpsession.py\", line 509, in send\n    urllib_response = conn.urlopen(\n                      ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py\", line 485, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/util.py\", line 38, in reraise\n    raise value.with_traceback(tb)\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793",
+     "exception.escaped": "False"
+    }
+   }
+  ]
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "retry",
+  "span_id": "ae8e53526e2b921c",
+  "parent": "4401931edbd37623",
+  "start": 1796855837330639419,
+  "end": 1796855837332568085,
+  "attrs": {
+   "app.stage": "settle",
+   "rigforge.outcome": "retry"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "dequeue",
+  "span_id": "b6ee4385b33e5dba",
+  "parent": "ae8e53526e2b921c",
+  "start": 1796855843429000000,
+  "end": 1796855843430953213,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.destination.name": "jobs",
+   "messaging.message.id": "1796855843429-0",
+   "messaging.consumer.group.name": "workers",
+   "rigforge.job.id": "8b525084-9924-419b-9070-0174d9b290ad",
+   "rigforge.job.attempt": "2",
+   "rigforge.job.reclaimed": false,
+   "rigforge.worker": "f584fdb6e4de-1",
+   "app.stage": "dequeue",
+   "messaging.operation.type": "receive",
+   "pyroscope.profile.id": "b6ee4385b33e5dba"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "process job",
+  "span_id": "95a01e1f008afca2",
+  "parent": "ae8e53526e2b921c",
+  "start": 1796855843431108713,
+  "end": 1796855852774522718,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.destination.name": "jobs",
+   "messaging.message.id": "1796855843429-0",
+   "messaging.consumer.group.name": "workers",
+   "rigforge.job.id": "8b525084-9924-419b-9070-0174d9b290ad",
+   "rigforge.job.attempt": "2",
+   "rigforge.job.reclaimed": false,
+   "rigforge.worker": "f584fdb6e4de-1",
+   "messaging.operation.type": "process",
+   "pyroscope.profile.id": "95a01e1f008afca2",
+   "rigforge.outcome": "retry"
+  },
+  "status": "STATUS_CODE_ERROR",
+  "events": [
+   {
+    "name": "exception",
+    "time": 1796855852768866926,
+    "attrs": {
+     "exception.type": "botocore.exceptions.ConnectionClosedError",
+     "exception.message": "Connection was closed before we received a valid response from endpoint URL: \"http://toxiproxy:9000/rigforge-dev/assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4\".",
+     "exception.stacktrace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 540, in _make_request\n    response = conn.getresponse()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connection.py\", line 638, in getresponse\n    httplib_response = super().getresponse()\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1443, in getresponse\n    response.begin()\n  File \"/usr/local/lib/python3.11/http/client.py\", line 337, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 298, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/socket.py\", line 718, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nConnectionResetError: [Errno 104] Connection reset by peer\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/botocore/httpsession.py\", line 509, in send\n    urllib_response = conn.urlopen(\n                      ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py\", line 485, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/util.py\", line 38, in reraise\n    raise value.with_traceback(tb)\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793",
+     "exception.escaped": "False"
+    }
+   }
+  ]
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "download source",
+  "span_id": "d39eb48d7fdfbdfe",
+  "parent": "95a01e1f008afca2",
+  "start": 1796855843434206338,
+  "end": 1796855852767152385,
+  "attrs": {
+   "app.stage": "download",
+   "rigforge.s3.calls": "1",
+   "rigforge.s3.attempts": "5",
+   "rigforge.s3.retries": "4",
+   "rigforge.s3.max_attempt": "5"
+  },
+  "status": "STATUS_CODE_ERROR",
+  "events": [
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855843438334713,
+    "attrs": {
+     "rigforge.s3.attempt": "1",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855844229817505,
+    "attrs": {
+     "rigforge.s3.attempt": "2",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855844815193172,
+    "attrs": {
+     "rigforge.s3.attempt": "3",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855847226303174,
+    "attrs": {
+     "rigforge.s3.attempt": "4",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855852764429593,
+    "attrs": {
+     "rigforge.s3.attempt": "5",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "exception",
+    "time": 1796855852767136176,
+    "attrs": {
+     "exception.type": "botocore.exceptions.ConnectionClosedError",
+     "exception.message": "Connection was closed before we received a valid response from endpoint URL: \"http://toxiproxy:9000/rigforge-dev/assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4\".",
+     "exception.stacktrace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 540, in _make_request\n    response = conn.getresponse()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connection.py\", line 638, in getresponse\n    httplib_response = super().getresponse()\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1443, in getresponse\n    response.begin()\n  File \"/usr/local/lib/python3.11/http/client.py\", line 337, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 298, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/socket.py\", line 718, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nConnectionResetError: [Errno 104] Connection reset by peer\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/botocore/httpsession.py\", line 509, in send\n    urllib_response = conn.urlopen(\n                      ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py\", line 485, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/util.py\", line 38, in reraise\n    raise value.with_traceback(tb)\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793",
+     "exception.escaped": "False"
+    }
+   }
+  ]
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "retry",
+  "span_id": "e7cf82f74ecfd3cb",
+  "parent": "95a01e1f008afca2",
+  "start": 1796855852772670676,
+  "end": 1796855852774490010,
+  "attrs": {
+   "app.stage": "settle",
+   "rigforge.outcome": "retry"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "GET /api/jobs/:id/events",
+  "span_id": "d0e7f3cdb1e0ac45",
+  "parent": "8e6d8a30fe59c95a",
+  "start": 1796855824753840010,
+  "end": 1796855868234957571,
+  "attrs": {
+   "url.scheme": "http",
+   "network.peer.address": "172.18.0.16",
+   "network.peer.port": "49830",
+   "user_agent.original": "Python-urllib/3.11",
+   "client.address": "172.18.0.16",
+   "network.protocol.version": "1.1",
+   "pyroscope.profile.id": "d0e7f3cdb1e0ac45",
+   "http.response.body.size": "3500",
+   "http.response.status_code": "200",
+   "http.request.method": "GET",
+   "url.path": "/api/jobs/8b525084-9924-419b-9070-0174d9b290ad/events",
+   "server.address": "rigforge-api",
+   "http.route": "/api/jobs/:id/events"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "2ed8fbc5b9c5ac03",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855859754801805,
+  "end": 1796855859755452180,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "da1435793fadaeeb",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855863004478958,
+  "end": 1796855863004910416,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "5b3c3b60f2ab6dbd",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855864754350501,
+  "end": 1796855864754819251,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-api",
+  "name": "postgres SELECT",
+  "span_id": "4bab1307629767ea",
+  "parent": "d0e7f3cdb1e0ac45",
+  "start": 1796855868232765544,
+  "end": 1796855868233110794,
+  "attrs": {
+   "db.system.name": "postgresql",
+   "db.query.text": "SELECT id, asset_id, user_id, type, character_id, status, progress, attempt, max_attempts,\n\terror, retry_at, enqueued_at, created_at, updated_at, started_at, finished_at FROM jobs WHERE id = $1 AND user_id = $2",
+   "db.response.returned_rows": "1"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "dequeue",
+  "span_id": "5676dbbff1ebe7eb",
+  "parent": "e7cf82f74ecfd3cb",
+  "start": 1796855862996000000,
+  "end": 1796855862998630250,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.destination.name": "jobs",
+   "messaging.message.id": "1796855862996-0",
+   "messaging.consumer.group.name": "workers",
+   "rigforge.job.id": "8b525084-9924-419b-9070-0174d9b290ad",
+   "rigforge.job.attempt": "3",
+   "rigforge.job.reclaimed": false,
+   "rigforge.worker": "086c03c7087e-1",
+   "app.stage": "dequeue",
+   "messaging.operation.type": "receive",
+   "pyroscope.profile.id": "5676dbbff1ebe7eb"
+  },
+  "status": "",
+  "events": []
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "process job",
+  "span_id": "1154181996b24ae1",
+  "parent": "e7cf82f74ecfd3cb",
+  "start": 1796855862998958792,
+  "end": 1796855868233659836,
+  "attrs": {
+   "messaging.system": "redis",
+   "messaging.destination.name": "jobs",
+   "messaging.message.id": "1796855862996-0",
+   "messaging.consumer.group.name": "workers",
+   "rigforge.job.id": "8b525084-9924-419b-9070-0174d9b290ad",
+   "rigforge.job.attempt": "3",
+   "rigforge.job.reclaimed": false,
+   "rigforge.worker": "086c03c7087e-1",
+   "messaging.operation.type": "process",
+   "pyroscope.profile.id": "1154181996b24ae1",
+   "rigforge.outcome": "dead_letter"
+  },
+  "status": "STATUS_CODE_ERROR",
+  "events": [
+   {
+    "name": "exception",
+    "time": 1796855868224256753,
+    "attrs": {
+     "exception.type": "botocore.exceptions.ConnectionClosedError",
+     "exception.message": "Connection was closed before we received a valid response from endpoint URL: \"http://toxiproxy:9000/rigforge-dev/assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4\".",
+     "exception.stacktrace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 540, in _make_request\n    response = conn.getresponse()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connection.py\", line 638, in getresponse\n    httplib_response = super().getresponse()\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1443, in getresponse\n    response.begin()\n  File \"/usr/local/lib/python3.11/http/client.py\", line 337, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 298, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/socket.py\", line 718, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nConnectionResetError: [Errno 104] Connection reset by peer\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/botocore/httpsession.py\", line 509, in send\n    urllib_response = conn.urlopen(\n                      ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py\", line 485, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/util.py\", line 38, in reraise\n    raise value.with_traceback(tb)\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793",
+     "exception.escaped": "False"
+    }
+   }
+  ]
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "download source",
+  "span_id": "4c6270c354b790f8",
+  "parent": "1154181996b24ae1",
+  "start": 1796855863005987792,
+  "end": 1796855868222693628,
+  "attrs": {
+   "app.stage": "download",
+   "rigforge.s3.calls": "1",
+   "rigforge.s3.attempts": "5",
+   "rigforge.s3.retries": "4",
+   "rigforge.s3.max_attempt": "5"
+  },
+  "status": "STATUS_CODE_ERROR",
+  "events": [
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855863015518333,
+    "attrs": {
+     "rigforge.s3.attempt": "1",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855863095055458,
+    "attrs": {
+     "rigforge.s3.attempt": "2",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855863969426709,
+    "attrs": {
+     "rigforge.s3.attempt": "3",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855866994283752,
+    "attrs": {
+     "rigforge.s3.attempt": "4",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "s3.attempt_failed",
+    "time": 1796855868216299128,
+    "attrs": {
+     "rigforge.s3.attempt": "5",
+     "rigforge.s3.operation": "GetObject",
+     "error.type": "ConnectionClosedError"
+    }
+   },
+   {
+    "name": "exception",
+    "time": 1796855868222650211,
+    "attrs": {
+     "exception.type": "botocore.exceptions.ConnectionClosedError",
+     "exception.message": "Connection was closed before we received a valid response from endpoint URL: \"http://toxiproxy:9000/rigforge-dev/assets/3053d4f1-082f-48b3-96b9-76072e256d5c/source.mp4\".",
+     "exception.stacktrace": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793, in urlopen\n    response = self._make_request(\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 540, in _make_request\n    response = conn.getresponse()\n               ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connection.py\", line 638, in getresponse\n    httplib_response = super().getresponse()\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 1443, in getresponse\n    response.begin()\n  File \"/usr/local/lib/python3.11/http/client.py\", line 337, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/http/client.py\", line 298, in _read_status\n    line = str(self.fp.readline(_MAXLINE + 1), \"iso-8859-1\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/socket.py\", line 718, in readinto\n    return self._sock.recv_into(b)\n           ^^^^^^^^^^^^^^^^^^^^^^^\nConnectionResetError: [Errno 104] Connection reset by peer\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.11/site-packages/botocore/httpsession.py\", line 509, in send\n    urllib_response = conn.urlopen(\n                      ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 847, in urlopen\n    retries = retries.increment(\n              ^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/retry.py\", line 485, in increment\n    raise reraise(type(error), error, _stacktrace)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/util/util.py\", line 38, in reraise\n    raise value.with_traceback(tb)\n  File \"/usr/local/lib/python3.11/site-packages/urllib3/connectionpool.py\", line 793",
+     "exception.escaped": "False"
+    }
+   }
+  ]
+ },
+ {
+  "service": "rigforge-worker",
+  "name": "dead_letter",
+  "span_id": "9cfcb374ca7dc600",
+  "parent": "1154181996b24ae1",
+  "start": 1796855868232679419,
+  "end": 1796855868233583878,
+  "attrs": {
+   "app.stage": "settle",
+   "rigforge.outcome": "dead_letter"
+  },
+  "status": "",
+  "events": []
+ }
+]

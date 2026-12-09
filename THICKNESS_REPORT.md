@@ -372,8 +372,10 @@ cluster stopped, 12.3 GiB available
   (toxiproxy resetting 50% or 80% of object-storage connections, 6 jobs):
   3 jobs show retries on `download source`, one of them a 2.35 s download
   with 3 attempts in a job that never failed. The call that did fail made 6
-  attempts, not the 5 assumed in problem 4: in a client `Config`,
-  `max_attempts: 5` counts retries
+  attempts, not the 5 assumed in problem 4: the client was already in
+  standard mode, but in a client `Config`, `max_attempts: 5` counts
+  retries. It now sets `total_max_attempts: 5`, and a re-run on 2026-12-09
+  with every connection reset stopped each download call at 5 attempts
   ([evidence/phase3/s3retry](docs/observability/evidence/phase3/s3retry/README.md)).
 
 Verdict after the follow-up: six of seven criteria pass. Criterion 3 still

@@ -43,7 +43,9 @@ from the pool after the download had found working ones.
   botocore reads `retries={"max_attempts": 5}` in a client `Config` as the number
   of retries and sets `total_max_attempts = 6` (botocore 1.43.108,
   `botocore/args.py`); only `AWS_MAX_ATTEMPTS` and the config file count the first
-  attempt. The runbook and the comment in `storage.py` now say so.
+  attempt. The client was in standard mode already (its resolved config was
+  `{'mode': 'standard', 'total_max_attempts': 6}`), so the extra attempt was
+  not legacy mode. The follow-up below sets the budget explicitly.
 
 TraceQL `{ span.rigforge.s3.retries > 0 }` over the last 15 minutes in Tempo
 returned exactly the three traces with retries (`d831c5f3…` 2, `afcbd3bb…` 5 and 2,
@@ -51,10 +53,43 @@ returned exactly the three traces with retries (`d831c5f3…` 2, `afcbd3bb…` 5
 
 Tempo's JSON gives int attributes as strings (`"6"`); they are ints on the span.
 
+## Follow-up: an explicit attempt budget (2026-12-09)
+
+The storage client now sets `retries={"mode": "standard", "total_max_attempts": 5}`
+(`TOTAL_ATTEMPTS` in `storage.py`): at most 5 HTTP attempts per call, the first
+request included, with standard mode's random backoff (up to 1, 2, 4, 8 s)
+between them. `total_max_attempts` counts the first request in a client
+`Config`; `max_attempts` there would count only retries, in any mode.
+
+- `make obs-up` at `69b4b7f` plus this change, without Grafana (another app held
+  port 3000; nothing here needs it). Docker VM (Docker Desktop 29.10.1,
+  13,958 MiB): 3,953 MiB available and 565 of 1,024 MiB swap used after the runs,
+  Signalyard's kind node and open-webui running alongside.
+- `obs_load.py s3retry --runs 1 --toxicity 1.0`: every object-storage connection
+  reset, so every call fails.
+
+| trace | job | stage span | calls | attempts | retries | max attempt | `s3.attempt_failed` events |
+|---|---|---|---|---|---|---|---|
+| `606c0cf9…` | dead-lettered (`retry`, `retry`, `dead_letter`) | download source, job attempt 1 (12.570 s, error) | 1 | 5 | 4 | 5 | GetObject, ConnectionClosedError (attempts 1–5) |
+| | | job attempt 2 (9.333 s, error) | 1 | 5 | 4 | 5 | attempts 1–5 |
+| | | job attempt 3 (5.217 s, error) | 1 | 5 | 4 | 5 | attempts 1–5 |
+
+Each call stopped at 5 attempts, as set; the job-level retry then took over and
+dead-lettered the job after its third attempt. TraceQL
+`{ span.rigforge.s3.max_attempt = 5 }` over the last hour returned only this
+trace. A run at `--toxicity 0.9` just before (3 jobs) hit only single retries:
+once a pooled connection survives the draw, later calls reuse it.
+
+The unit tests in `worker/tests/test_storage.py` check the same budget against
+a local S3 stand-in: the client's retry config, and a download that fails every
+time stopping after `TOTAL_ATTEMPTS` requests.
+
 ## Files
 
 - `s3retry-20261208-095346.json`, `s3retry-20261208-095441.json`: the script's
   output (per job: status, attempts, stages, storage spans with their events).
+- `s3retry-20261209-173754.json`, `trace-606c0cf9c4d26a2492a5fecceb05a5a4.json`:
+  the follow-up run and its trace.
 - `trace-<id>.json`: every span of the three traces with retries, from Tempo.
 - `../s3-retry-trace-anonymous-explore.jpg`: `d831c5f3…` in Grafana Explore as the
   anonymous Viewer, `download source` expanded: the span attributes and both events.

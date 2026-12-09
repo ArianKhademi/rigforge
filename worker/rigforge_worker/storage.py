@@ -23,6 +23,11 @@ ATTEMPTS = "rigforge.s3.attempts"  # HTTP attempts, retries included
 RETRIES = "rigforge.s3.retries"  # attempts beyond the first, over all calls
 MAX_ATTEMPT = "rigforge.s3.max_attempt"  # the attempt the slowest-to-succeed call ended on
 
+# HTTP attempts per storage call, the first included: 1 + 4 retries, with
+# standard mode's backoff (random, up to 1, 2, 4, 8 s) between them, so a
+# call gives up within about 15 s and the job-level retry takes over.
+TOTAL_ATTEMPTS = 5
+
 CONTENT_TYPES = {
     ".glb": "model/gltf-binary",
     ".bvh": "text/plain",
@@ -112,9 +117,11 @@ class ObjectStorage:
             aws_secret_access_key=secret_access_key,
             config=BotoConfig(
                 s3={"addressing_style": "path"},
-                # In a client Config, max_attempts counts retries: botocore makes
-                # up to 6 attempts per call (docs/observability/evidence/phase3/s3retry).
-                retries={"max_attempts": 5, "mode": "standard"},
+                # Standard retry mode, at most TOTAL_ATTEMPTS HTTP attempts per
+                # call. total_max_attempts counts the first request; a client
+                # Config's max_attempts would count only retries, in any mode
+                # (docs/observability/evidence/phase3/s3retry).
+                retries={"mode": "standard", "total_max_attempts": TOTAL_ATTEMPTS},
                 # Same reason as in the api's S3 client: only send the newer
                 # CRC checksums when an operation requires them (R2 compatibility).
                 request_checksum_calculation="when_required",
